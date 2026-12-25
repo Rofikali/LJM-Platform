@@ -15,7 +15,8 @@ LJM needs explicit organizational authority for contribution waivers, family/per
 - Treasurer(s) lead contribution payment confirmation and reconciliation. Secretary or President are the principal oversight authorities.
 - A payment reversal requires separate approval by Secretary or President. The initiator cannot approve their own reversal.
 - Secretary or President may independently issue, correct and void receipts, with explicit permissions and an immutable reasoned audit trail.
-- Secretary or President are designated authorities for daily-expense oversight, cheque signing and bill-payment authorization, subject to formal committee resolutions and the actual bank mandate.
+- Secretary or President provide daily-expense and bill-payment oversight within documented authority. Supported payment methods are cash and UPI only; cheque workflows are excluded.
+- Expense actions use granular prepare/record/submit/review/approve/execute/reconcile permissions. Committee-reserved matters require a separate recorded Committee decision; technical permission alone is insufficient.
 - Whole Committee approval is required before contribution-rate changes. Changes are prospective and preserve historical obligation snapshots.
 - Whole Committee quorum and voting threshold apply; their numeric values and procedure must be recorded in governing committee rules before implementation.
 - Current permissioned-operator scope is accounting-related work only, with individually granted permissions and resource scope.
@@ -33,21 +34,25 @@ The owner has identified the current office-holders as Secretary and President i
 ## Operating procedures still required
 
 - Expense preparation/recording, review, authorization limits and supporting voucher rules.
-- Current bank mandate, cheque signatory combination, amount thresholds, bill-payment execution and reconciliation.
+- Expense preparation/recording/review/approval/execution/reconciliation, cash/UPI evidence, permitted categories and amount limits. Cheque-signing and cheque workflows are excluded.
 - Payment reversal partial/full cases, evidence and emergency procedure.
 - Receipt numbering, correction/void reason codes and audit.
-- Whole Committee quorum, voting threshold, notice, minutes and effective-date procedure.
+- Whole Committee quorum, voting threshold, notice, minutes and effective-date procedure. Committee-reserved decisions must arise from a Committee meeting or documented Committee group discussion; exact numeric rules remain unspecified.
 - Deletion delegation by category, approval evidence, legal holds and backup expiry.
 - Privacy/grievance intake, official contact channel and response procedure.
 - Photograph consent wording, authorized guardian verification where relevant, permitted channels, withdrawal and removal.
 
 ## Retention decision
 
+Exact category-specific retention periods have not been specified. Do not invent fixed durations or automate deletion. Until formally approved after qualified legal/accounting review, use minimisation, restricted access, purpose limitation, legal-hold protection and annual review.
+
 Use category-specific retention schedules for family/person profiles, financial obligations/payments/receipts, committee approvals, audit/security logs, sessions, media/permission records and backups. At each annual review, classify records as retain, minimize/anonymize or delete, considering purpose, applicable law, accounting requirements, disputes, security needs and legal holds.
 
 Do not automatically delete all records after one year. Do not delete financial evidence or audit history merely because a calendar year ends. Exact periods and deletion approval delegation require qualified Indian legal/accounting review. Deletion must be previewed, reason-coded, dependency-checked and audited. Disaster-recovery backups are distinct from an end-user restore feature.
 
 ## Public content and media
+
+Provisional recommendation: use a minimal public-content allowlist, publish only organization-level information and approved activities/notices, prefer non-identifying imagery, require documented purpose/channel-specific permission for identifiable people, avoid identifiable children's imagery by default, and provide withdrawal/removal controls. Recommended interim privacy routing is Secretary first-line and President escalation, pending formal designation and an official organization-controlled channel.
 
 Public content may include approved organization description/history, public activities/events, general public contact/location information and official notices. Avoid family rosters, private addresses/phone numbers, individual payment status, receipts, donor lists or contribution histories.
 
