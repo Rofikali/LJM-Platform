@@ -1,47 +1,44 @@
 # Product specification
 
-Status: Product direction and privileged-only login boundary accepted; operational policies require M0 approval.
+Status: Product direction and privileged-only login boundary accepted; core governance authorities recorded; detailed procedures and legal/privacy decisions remain M0 gates.
 
 ## Purpose
-LJM (Lokampur Jame Masjid) manages families and people, internal staff access, monthly family contributions, receipts, collection reports and auditable administrative changes.
+LJM (Lokampur Jame Masjid) manages internal family/person records, privileged staff access, family contributions, receipts, collection reports and auditable organizational administration.
 
 ## Confirmed decisions
-- Family is the financial unit.
-- One obligation per applicable family per calendar month.
-- Initial amount ₹100/month/family (10,000 paise); full-year constant-rate baseline ₹1,200.
-- Calendar year January 1–December 31.
-- Persons belong to families; person, family and login account are separate records.
-- **Only superuser, admin, treasurer and permissioned operator accounts may log in.**
-- No member, family-admin, family, viewer, auditor or public-user login; no public self-registration and no member portal.
-- Public visitors can browse approved public website content without an account.
-- Only eligible authenticated staff accounts with exact permission and resource scope may perform create, update, modify, delete/archive, approve, record payments, issue/void receipts, export, or change settings.
-- Initial server-side JSON storage behind repository interfaces.
-- Modular monolith: Nuxt 4, Vue 3, TypeScript, Tailwind, Nitro.
-- Vitest and Playwright.
+- Family is the financial unit; ₹100 per family per applicable month; January–December calendar year.
+- Joining month starts the obligation; no earlier-month back-billing.
+- Unpaid contributions carry forward indefinitely until paid or formally waived; no interest or penalty by default.
+- Only superuser, admin, treasurer and permissioned operator accounts may log in. No member/family/viewer/auditor/public-user login, public self-registration or member portal.
+- Family/person information is verified by Secretary or President before authoritative creation/change.
+- Superuser approves contribution waivers/write-offs.
+- Treasurer-led payment confirmation and reconciliation with Secretary or President as principal oversight authorities.
+- Secretary or President issue, correct and void receipts.
+- Whole Committee approval is required for contribution-rate changes.
+- Permissioned operators are limited to accounting-related tasks for the current phase and receive only explicit permissions/scope.
+- Public visitors browse approved public content without an account.
+- Every action requires server-side authorization, exact permission and resource scope.
 
 ## Roles and authentication
-- **Superuser:** initial owner-designated primary system administrator; appoints/revokes privileged operators and manages system governance. Financial permissions remain separate.
-- **Admin:** explicitly granted administrative capabilities.
-- **Treasurer:** explicitly granted financial capabilities; no automatic system administration.
-- **Permissioned operator:** narrowly scoped permissions assigned by an authorized grantor.
-- Authentication is allowlist-based. The server must reject every account that is not active and assigned to one of these four eligible categories. Role labels supplied by the client are never trusted.
-- The sign-in route is for authorized staff only. It must not expose public registration or member/family account creation.
-- Family/person records are managed by staff; the people represented in those records do not thereby receive accounts.
+Superuser manages system governance and approves waivers/write-offs; Admin has explicitly granted administrative capabilities; Treasurer has explicitly granted financial capabilities; Permissioned operator has narrow accounting-related permissions for the current phase. Office titles do not automatically grant technical permissions. Individual appointments and scopes are recorded privately.
 
 ## Scope
-Public pages: Home, About, Activities, Gallery, Contact, Privacy, Terms, and a restricted staff Sign in entry.
+Public pages: Home, About, Activities, Gallery, Contact, Privacy, Terms and restricted staff Sign in.
 Private staff console: dashboard, families, persons, obligations, payments, receipts, reports, users, roles, audit, settings.
 No member portal or authenticated family experience.
-Core features: privileged authentication, staff-managed family records, family-level authorization, partial/multiple/full/advance payments, reversals, receipts, monthly/annual reporting, audit, backups.
+Core features: privileged authentication, staff-managed family records, family obligations, partial/multiple payments, reconciliation, reversals, receipts, annual retention review and audited deletion for eligible records.
+
+## Retention and media
+Annual retention review; no blanket annual deletion. Category-specific periods require legal/accounting review. Controlled deletion may be implemented after authority and legal holds are specified. User-facing restore/undelete is deferred and excluded from current scope. Public media requires documented approval/permission and removal process.
 
 ## Out of scope initially
-Payment gateway and automatic UPI settlement; public member/payment directory; general ledger/tax filing; member/family login; public registration; native apps; microservices, Kubernetes, Redis, AI features, C/C++/Rust/native modules; multi-instance JSON persistence.
+Payment gateway and automatic UPI settlement; public member/payment directory; member/family login; public registration; end-user restore/undelete; native apps; microservices, Kubernetes, Redis, AI features, C/C++/Rust/native modules; multi-instance JSON persistence.
 
 ## Key journeys
-Authorized staff account is appointed → account receives scoped permissions → staff creates/maintains family and person records → monthly obligations are generated → authorized treasurer/operator records payment → authorized staff issues receipt → authorized staff runs scoped reports → erroneous payment is reversed with reason and required approval.
+Eligible staff account appointed → permissions/scope assigned → Secretary or President verifies family/person information → staff creates/maintains records → obligations generated → Treasurer records/confirms and reconciles payment → Secretary or President issues/corrects/voids receipt → authorized reports generated → errors corrected through audited reversal/adjustment.
 
 ## Success criteria
-No unauthorized account can authenticate; no cross-family data leakage; integer paise; unique monthly obligations; idempotent payment writes; reversal traceability; audit coverage; verified restore; no PII/secrets in Git; all release gates passed.
+No unauthorized account can authenticate; no cross-scope leakage; integer paise; unique monthly obligations; idempotent payment writes; reversal traceability; audit coverage; annual retention review; no PII/secrets in Git; all release gates passed.
 
 ## M0 blockers
-Waiver authority/workflow; family-record verification; payment confirmation/reversal/receipt void authority; dual approval; rate change approval; retention; privacy contact and lawful organizational authority; minimum data fields and public disclosure policy.
+Named staff appointments and exact permission scopes; verification minimum fields/procedure; payment reversal/dual-control details; receipt authority details; committee quorum/voting/evidence; retention periods/deletion approvals; official privacy contact; final public content/media allowlist and approval process; legal review.
