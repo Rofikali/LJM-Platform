@@ -1,38 +1,47 @@
 # Product specification
 
-Status: Product direction accepted; operational policies require M0 approval.
+Status: Product direction and privileged-only login boundary accepted; operational policies require M0 approval.
 
 ## Purpose
-LJM (Lokampur Jame Masjid) manages families and people, family-scoped access, monthly family contributions, receipts, collection reports and auditable administrative changes.
+LJM (Lokampur Jame Masjid) manages families and people, internal staff access, monthly family contributions, receipts, collection reports and auditable administrative changes.
 
 ## Confirmed decisions
 - Family is the financial unit.
 - One obligation per applicable family per calendar month.
 - Initial amount ₹100/month/family (10,000 paise); full-year constant-rate baseline ₹1,200.
 - Calendar year January 1–December 31.
-- Multiple people belong to one family; person, family and login account are separate records.
-- Administrators and authenticated members use the platform. Only superuser/admin or accounts with explicit permissions may create, update, modify, delete/archive, approve, record payments, issue/void receipts, export, or change settings. Members/viewers are read-only by default and scoped to authorized records. Anonymous visitors see approved public content only.
+- Persons belong to families; person, family and login account are separate records.
+- **Only superuser, admin, treasurer and permissioned operator accounts may log in.**
+- No member, family-admin, family, viewer, auditor or public-user login; no public self-registration and no member portal.
+- Public visitors can browse approved public website content without an account.
+- Only eligible authenticated staff accounts with exact permission and resource scope may perform create, update, modify, delete/archive, approve, record payments, issue/void receipts, export, or change settings.
 - Initial server-side JSON storage behind repository interfaces.
 - Modular monolith: Nuxt 4, Vue 3, TypeScript, Tailwind, Nitro.
 - Vitest and Playwright.
 
-## Roles/stakeholders
-Super Admin, Admin, Treasurer/Collector, Family Admin, Member, Viewer/Auditor. Final authority and separation of duties require M0 approval.
+## Roles and authentication
+- **Superuser:** initial owner-designated primary system administrator; appoints/revokes privileged operators and manages system governance. Financial permissions remain separate.
+- **Admin:** explicitly granted administrative capabilities.
+- **Treasurer:** explicitly granted financial capabilities; no automatic system administration.
+- **Permissioned operator:** narrowly scoped permissions assigned by an authorized grantor.
+- Authentication is allowlist-based. The server must reject every account that is not active and assigned to one of these four eligible categories. Role labels supplied by the client are never trusted.
+- The sign-in route is for authorized staff only. It must not expose public registration or member/family account creation.
+- Family/person records are managed by staff; the people represented in those records do not thereby receive accounts.
 
 ## Scope
-Public pages: Home, About, Activities, Gallery, Contact, Privacy, Terms, Login. Optional public directory is off by default and requires a separately approved field allowlist and publication/consent process.
-Private admin: dashboard, families, persons, obligations, payments, receipts, reports, users, roles, audit, settings.
-Member portal: family overview, permitted people, obligations, payments, receipts, profile and security.
-Core features: authentication, family-level authorization, partial/multiple/full/advance payments, reversals, receipts, monthly/annual reporting, audit, backups.
+Public pages: Home, About, Activities, Gallery, Contact, Privacy, Terms, and a restricted staff Sign in entry.
+Private staff console: dashboard, families, persons, obligations, payments, receipts, reports, users, roles, audit, settings.
+No member portal or authenticated family experience.
+Core features: privileged authentication, staff-managed family records, family-level authorization, partial/multiple/full/advance payments, reversals, receipts, monthly/annual reporting, audit, backups.
 
 ## Out of scope initially
-Payment gateway and automatic UPI settlement; public member/payment directory (unless a separately approved, privacy-reviewed minimal directory is introduced); general ledger/tax filing; native apps; microservices, Kubernetes, Redis, AI features, C/C++/Rust/native modules; multi-instance JSON persistence.
+Payment gateway and automatic UPI settlement; public member/payment directory; general ledger/tax filing; member/family login; public registration; native apps; microservices, Kubernetes, Redis, AI features, C/C++/Rust/native modules; multi-instance JSON persistence.
 
 ## Key journeys
-Create family → add people → grant approved account access → generate monthly obligations → record payments → issue receipts → member views own family data → reverse erroneous payment with reason → generate authorized reports.
+Authorized staff account is appointed → account receives scoped permissions → staff creates/maintains family and person records → monthly obligations are generated → authorized treasurer/operator records payment → authorized staff issues receipt → authorized staff runs scoped reports → erroneous payment is reversed with reason and required approval.
 
 ## Success criteria
-No cross-family data leakage; integer paise; unique monthly obligations; idempotent payment writes; reversal traceability; audit coverage; verified restore; no PII/secrets in Git; all release gates passed.
+No unauthorized account can authenticate; no cross-family data leakage; integer paise; unique monthly obligations; idempotent payment writes; reversal traceability; audit coverage; verified restore; no PII/secrets in Git; all release gates passed.
 
 ## M0 blockers
-Joining-month policy; arrears/waiver rules; family invitations; payment confirmation/reversal/receipt void authority; dual approval; rate change approval; retention; privacy contact and lawful organizational authority.
+Waiver authority/workflow; family-record verification; payment confirmation/reversal/receipt void authority; dual approval; rate change approval; retention; privacy contact and lawful organizational authority; minimum data fields and public disclosure policy.
