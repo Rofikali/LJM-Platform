@@ -19,7 +19,7 @@ LJM needs explicit organizational authority for contribution waivers, family/per
 - Whole Committee approval is required before contribution-rate changes. Changes are prospective and preserve historical obligation snapshots.
 - Whole Committee quorum and voting threshold apply; their numeric values and procedure must be recorded in governing committee rules before implementation.
 - Current permissioned-operator scope is accounting-related work only, with individually granted permissions and resource scope.
-- Appointments may be established through election, hiring or Board/Whole Committee appointment as appropriate to governing rules. Appointment and technical permission grant are separate.
+- Provisional recommendation only: appointments may be established through election, hiring or Board/Whole Committee appointment where permitted by governing rules. Confirm the actual route and instrument before treating this as organizational policy. Appointment and technical permission grant are separate.
 - Conduct a retention review at least annually. Annual review is not automatic annual deletion.
 - Permanent deletion may be approved by Whole Committee or Secretary/President within a formally approved delegation, subject to retention schedules and legal holds.
 - End-user restore/undelete is deferred and excluded from the current release.
