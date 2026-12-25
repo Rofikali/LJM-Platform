@@ -44,14 +44,18 @@ M1 is a non-production engineering foundation. It may establish a reproducible t
 
 Nuxt 4 / Vue 3 / strict TypeScript / Tailwind / Nitro / pnpm / Vitest / Playwright remain the selected direction. No C, C++, Rust or native modules.
 
-The M1 branch now aligns:
-- AGENTS.md — corrected login boundary and family-centric data rules; removed stale authenticated-member instruction.
-- docs/M0_DATA_FIELDS_SPEC.md — HOF name, minimum necessary HOF details and family-member count; no default individual roster.
+The M0/M1 branches now align:
+- AGENTS.md — privileged staff-only login; no authenticated members or member portal.
+- docs/M0_DATA_FIELDS_SPEC.md — HOF name, only necessary HOF details and family-member count; no default individual roster.
+- docs/M0_DECISION_REGISTER.md and docs/M0_OWNER_DECISIONS_FOLLOWUP.md — current Committee continuity, retain-by-default and deletion instruction authority.
+- docs/M0_PERMISSION_MATRIX.md and docs/RBAC.md — HOF/family permissions, explicit team/person delegation and deletion authorization.
+- docs/PUBLIC_WEBSITE_SPEC.md — public website and restricted staff console only; no member portal.
 - docs/DATA_MODEL.md — no Person-per-member entity; adds Committee term and explicit delegation concepts.
-- docs/ARCHITECTURE.md — public website and restricted staff console only; no member portal.
-- docs/PRODUCT_SPEC.md — aligns scope, governance and retention with owner direction.
+- docs/ARCHITECTURE.md and docs/PRODUCT_SPEC.md — align product scope, governance and retention with owner direction.
+- docs/RETENTION_SCHEDULE.md — no automatic deletion/expiry; explicit Committee/Secretary/President instruction and legal-hold checks.
+- docs/ROADMAP.md, docs/API_SPEC.md, docs/JSON_STORAGE.md and docs/REPOSITORY_STRUCTURE.md — remove person-roster/member-portal assumptions.
 - docs/M1_FOUNDATION_PLAN.md — records M1 constraints and acceptance criteria.
-- README.md — corrected product description and current status.
+- README.md and next.md — corrected product description and durable checkpoint.
 
 Current M1 work is still documentation/specification only. No application package, frozen lockfile, full application CI or passing build has yet been verified. Do not mark M1 complete until exact Node/pnpm versions, install, lockfile, lint, format, typecheck, tests, build and CI evidence are present.
 
