@@ -38,7 +38,6 @@ Current documentation branch: docs/m0-governance-workflows
 - Expense operations use separate prepare/record/submit/review/approve/execute/reconcile permissions.
 - Committee-reserved actions require a recorded Committee decision; individual technical permission cannot bypass it.
 - Whole Committee approval is required for contribution-rate changes; quorum and voting threshold apply, but numeric values and procedure are not yet recorded.
-- Appointments may be by election, hiring or Board/Whole Committee appointment, as appropriate to governing rules.
 - Annual retention review is required; no automatic annual deletion. Permanent deletion may be approved by Whole Committee or Secretary/President within formal delegation; exact periods remain open.
 - Secretary, President or a specifically designated person may serve as privacy/grievance contact.
 - Secretary or President has final approval authority for public photographs, with documented consent/permission and removal controls.
@@ -54,7 +53,8 @@ The owner identified the current Secretary and President. Personal names, contac
 - Cash and UPI only; cheque workflows excluded.
 - Granular permissions cover each action from preparation to reconciliation.
 - Committee-reserved matters require decisions in meetings or documented Committee group discussions and a durable evidence reference.
-- Appointment template and privacy routing are provisional recommendations.
+- Appointment route (election/hiring/Board or Whole Committee appointment) and record template are provisional recommendations; verify governing rules and actual instruments.
+- Privacy routing is provisional: Secretary first-line, President escalation.
 - Retention periods remain unspecified; no fixed period or automatic deletion is assumed.
 - Interim privacy routing recommendation: Secretary first-line, President escalation, pending formal designation and official organization-controlled channel.
 
