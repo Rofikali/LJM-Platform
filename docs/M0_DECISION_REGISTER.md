@@ -1,8 +1,8 @@
 # M0 decision register
 
-Status: In review — core contribution, arrears, privileged-login and several governance authorities are owner-approved. Operational detail, named appointments, legal notice and retention schedules remain open.
+Status: In review — core contribution, privileged-login and governance authorities are owner-approved. Named-person role mapping, exact operating procedures, retention periods and numeric committee rules remain open.
 
-This register separates owner-approved decisions from recommendations requiring confirmation. A proposal is not organizational policy until explicitly approved.
+This register separates owner-approved decisions from details that still require a formal organizational record. Do not treat an unspecified value as approved.
 
 ## Product surfaces
 
@@ -17,21 +17,26 @@ Public pages are anonymously browseable but contain approved public content only
 
 ## Decision ledger
 
-| ID | Topic | Decision / recommended control | Status |
+| ID | Topic | Decision / control | Status |
 |---|---|---|---|
 | M0-01 | Accountable data owner | Owner is initial primary system administrator and accountable data owner; may appoint admins, treasurers and permissioned operators. System and financial authority are separate. | Accepted — 2026-12-25 |
 | M0-02 | Joining during year | Obligation begins in joining calendar month; no earlier-month back-billing. | Accepted — 2026-12-25 |
 | M0-03 | Arrears | Unpaid contributions carry forward indefinitely until paid or formally waived; no interest, late fee, compounding or penalty. Optional penalty mode disabled pending separate approval. | Default accepted — 2026-12-25 |
-| M0-04 | Waiver / write-off | Superuser approves contribution waivers/write-offs. Record obligation references, amount/period, reason, actor, timestamp and immutable audit event. Never erase original obligation/payment history. | Authority accepted — 2026-12-25; workflow details open |
-| M0-05 | Family/person verification | Secretary or President verifies information before staff creates or materially changes an authoritative record. Record verifier, date, verification method/source category and outcome. Do not collect ID-document copies by default. | Authority accepted — 2026-12-25; procedure/minimum fields open |
-| M0-06 | Treasurer/operator appointments | Accounting-related work only for now. Treasurer handles assigned accounting operations. Permissioned operators receive only explicit accounting-related permissions and scopes. Individual appointments, scopes and dates are recorded privately before account activation. | Scope accepted — 2026-12-25; named appointments open |
-| M0-07 | Payment confirmation/reversal/reconciliation | Treasurer(s), with Secretary or President as principal oversight authorities. Treasurer records/confirms payments against evidence and reconciles. Reversals preserve original transaction, reason, evidence and audit. Recommend distinct-account approval for reversals. | Role authority accepted — 2026-12-25; exact workflow open |
-| M0-08 | Receipts | Secretary or President may issue, correct and void receipts. Use unique, non-reusable numbers; preserve original receipt and reason. | Authority accepted — 2026-12-25; independent/dual approval detail open |
-| M0-09 | Rate changes | Whole Committee approval required before rate change. Record decision evidence/minutes, approved amount, effective calendar month and reason. Prospective only. | Authority accepted — 2026-12-25; quorum/voting/notice open |
-| M0-10 | Retention/deletion | Conduct annual review. Support controlled deletion of eligible records; do not automatically delete all records annually. Retain financial, receipt, decision and audit evidence where required for accounting, legal, dispute or security purposes. Restore is deferred and excluded from current release. Exact category periods require legal/accounting review. | Annual review and restore deferral accepted — 2026-12-25; periods/deletion authority open |
-| M0-11 | Privacy/grievance contact | Recommend official LJM-controlled contact channel, Secretary as first-line contact and President as escalation. Publish only verified organization-controlled details; do not invent or publish a private personal number. | Recommendation; owner/committee confirmation |
-| M0-12 | Public content/gallery | Recommend approved organization history, public activities/events, general public contact/location information, official notices and non-identifying premises/activity images. No family rosters, personal contact/address data, payment status, receipts or donor lists. Identifiable adult images require documented permission; minors require parent/guardian authorization and heightened review. Committee approves identifiable media; Secretary maintains approval/removal record. | Recommendation; owner/committee confirmation |
-| M0-13 | Login eligibility | Only superuser, admin, treasurer and permissioned operator accounts may log in. No member, family, viewer, auditor or public-user login and no public self-registration. | Accepted — 2026-12-25 |
+| M0-04 | Waiver / write-off | Superuser approves contribution waivers/write-offs. Preserve original obligation/payment history and audit the decision. | Authority accepted; workflow details open |
+| M0-05 | Family/person verification | Secretary or President verifies information before staff creates or materially changes an authoritative record. Record verifier, date, method/source category and outcome. | Authority accepted; procedure/minimum fields open |
+| M0-06 | Appointments and operators | Roles may be filled through election, hiring or appointment by the Board/Whole Committee, as applicable to the office and governing rules. Each appointment needs recorded authority, role, term, effective date and delegated scope. Accounting operators remain accounting-only. | Appointment routes accepted; individual role mapping/scope register remains private and incomplete |
+| M0-07 | Daily accounting and bill payment | Secretary or President are the designated organizational authorities for daily-expense recording oversight, cheque-signing authority and bill-payment authorization, subject to the actual committee resolution and bank mandate. Record preparer, payee, purpose, evidence, payment method, approver and reconciliation. Exact signing combination, limits and whether either may act alone must match the approved bank mandate; do not infer from title. | Role direction accepted; operational limits/bank mandate evidence open |
+| M0-08 | Payment confirmation/reversal/reconciliation | Treasurer(s) lead payment confirmation and reconciliation. Secretary or President provide oversight. A payment reversal requires separate approval by the Secretary or President; preserve original transaction, reason, evidence and immutable audit. No self-approval. | Separate approval requirement accepted; exact partial/full and emergency workflow open |
+| M0-09 | Receipts | Secretary or President may issue, correct and void receipts. Either may independently perform correction or void, with explicit permission and a reason/audit trail. Use unique, non-reusable numbers; preserve original receipt. | Independent authority accepted; detailed exception handling open |
+| M0-10 | Rate changes | Whole Committee approval required before a contribution-rate change. Record decision evidence/minutes, approved amount, reason and prospective effective calendar month. | Whole Committee authority accepted; numeric quorum, voting threshold and notice/evidence rules must be stated in governing committee rules |
+| M0-11 | Retention/deletion | Conduct annual category-based retention review; no automatic annual deletion. Permanent deletion authority may be Whole Committee or Secretary/President under a formally approved delegation and category policy. Record request, review, authorization, reason, affected records and audit evidence. End-user restore remains deferred. | Annual review and authority options accepted; exact category periods, delegation boundary and legal holds open |
+| M0-12 | Privacy/grievance contact | Secretary or President may serve as the official privacy/grievance contact, or a specific person may be designated. Publish only verified official organization-controlled contact details. | Authority options accepted; named contact and official channel to be confirmed |
+| M0-13 | Public content/gallery | Publish approved organizational content only. Final approval for public photographs rests with the Secretary or President. Obtain and retain documented consent/permission appropriate to the subject and purpose before publication; record asset, consent basis, approver, channels, date and removal route. Avoid identifiable children by default; where genuinely necessary, require parent/guardian authorization and heightened review. | Secretary/President approval authority accepted; detailed consent form, scope, withdrawal and removal procedure open |
+| M0-14 | Login eligibility | Only superuser, admin, treasurer and permissioned operator accounts may log in. No member, family, viewer, auditor or public-user login and no public self-registration. | Accepted — 2026-12-25 |
+
+## Named appointment information — private register only
+
+The name **Putul-Babu** was supplied for the appointment register. The specific office/role, appointment instrument, term, and accounting/system permissions have not yet been mapped. Do not infer that this person is Treasurer, Secretary, President, cheque signatory or an application administrator. Keep the name and appointment evidence in an access-restricted organizational register, not this public repository. Before account activation, verify identity and record the formal appointment and exact permissions.
 
 ## Accepted financial invariants
 
@@ -50,21 +55,23 @@ Public pages are anonymously browseable but contain approved public content only
 - Public site is anonymous-read-only and displays approved organizational content only.
 - No public personal directory or individual payment-status disclosure.
 - Family/person and financial records are restricted to eligible staff with exact permissions and scope.
-- Public image publication requires recorded approval/permission basis, purpose, publication scope and removal route. Avoid identifiable children; obtain parent/guardian authorization if publication is genuinely necessary.
-- Privacy contact must be an official organizational channel, not an invented or personal contact detail.
+- Public image publication requires prior Secretary or President approval and a documented permission/consent basis, purpose, publication scope and removal route.
+- Privacy contact may be Secretary, President or a specifically designated person; publish only verified official contact details.
 
 ## M0 exit gate
 
 M0 is complete only when:
 1. Accountable data owner and privileged login boundary are documented.
-2. Waiver, family verification, payment, receipt and rate-change authorities and detailed workflows are unambiguous.
-3. Named staff appointments and exact accounting permission scopes are recorded privately.
-4. Retention periods, deletion authority, legal holds and privacy/grievance contact are approved.
-5. Minimum data fields, public content allowlist, media approval/consent and removal process are approved.
-6. Decisions are reflected in ADRs, product, RBAC, payment and privacy documents.
+2. Named appointments, office mapping, terms and exact accounting/system permission scopes are recorded privately.
+3. Daily expense, cheque-signing, bill-payment, payment reversal and receipt procedures are documented against actual committee resolutions and bank mandates.
+4. Whole Committee quorum, numeric voting threshold, notice and evidence/minute rules are recorded.
+5. Retention periods by category, permanent-deletion delegation, legal holds and backup expiry are approved after legal/accounting review.
+6. Privacy/grievance contact and official channel are confirmed.
+7. Minimum data fields, public content allowlist, photo consent, approval and removal procedures are approved.
+8. Decisions are reflected in ADRs, product, RBAC, payment and privacy documents.
 
 Until then, use documentation and synthetic prototypes only. Do not import live member data, collect real photographs or deploy production financial workflows.
 
 ## Approval record
 
-Record approver role, date, exact decision, effective date where relevant, and evidence/reference. Do not put private member details, personal contact information or confidential committee minutes in this public repository.
+Record approver role, date, exact decision, effective date where relevant, and evidence/reference. Do not put private member details, personal contact information, confidential committee minutes, or named appointment records in this public repository.
