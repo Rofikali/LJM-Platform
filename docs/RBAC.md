@@ -31,7 +31,7 @@ An office title alone does not grant a technical permission. Each person must ha
 
 ## Named appointments
 
-A name has been supplied for the private appointment register, but its role mapping and permission scope are not established in this public document. Keep names, appointment evidence, terms and personal contact details in an access-restricted register. Do not grant permissions based on an unverified name or office title.
+The owner has identified the office-holders for the private appointment register: Secretary and President. Their names are deliberately excluded from this public repository. Keep the name-to-office mapping, appointment evidence, terms and exact permission grants in an access-restricted register. Do not grant technical permissions or infer cheque-signing authority from an office title.
 
 ## Treasurer and permissioned-operator boundary
 
