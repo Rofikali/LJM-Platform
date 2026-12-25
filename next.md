@@ -1,12 +1,12 @@
 # Durable checkpoint — LJM Platform
 
-Updated: 2026-12-25
+Updated: 2026-12-25 — M0 workflow specification expansion
 
 ## Repository
 
 https://github.com/Rofikali/LJM-Platform  
 Default branch: main  
-Current documentation branch: docs/privileged-only-login
+Current documentation branch: docs/m0-governance-workflows
 
 ## Verified repository state before this checkpoint update
 
@@ -17,7 +17,7 @@ Current documentation branch: docs/privileged-only-login
 - Owner authority and role separation PR #6 merged.
 - Default no-penalty arrears decision PR #7 merged.
 - Least-privilege/privacy visibility PR #8 merged.
-- PR #9 is open and contains privileged-only authentication plus governance/privacy documentation changes. Review and merge remain pending.
+- PR #10 was superseded by a clean documentation branch based on current main because its source branch diverged from main. The new PR will contain the consolidated M0 specifications.
 - No application implementation, production member data or deployment exists.
 
 ## Owner-approved decisions
@@ -32,7 +32,9 @@ Current documentation branch: docs/privileged-only-login
 - Treasurer leads contribution payment confirmation and reconciliation; Secretary or President are principal oversight authorities.
 - Payment reversals require separate approval by Secretary or President; no self-approval.
 - Secretary or President may independently issue, correct and void receipts.
-- Secretary or President are designated authorities for daily-expense oversight, cheque signing and bill-payment authorization, subject to formal committee resolutions and the actual bank mandate.
+- Cash and UPI are the only supported payment methods; cheque workflows are excluded.
+- Expense operations use separate prepare/record/submit/review/approve/execute/reconcile permissions.
+- Committee-reserved actions require a recorded Committee decision; individual technical permission cannot bypass it.
 - Whole Committee approval is required for contribution-rate changes; quorum and voting threshold apply, but numeric values and procedure are not yet recorded.
 - Appointments may be by election, hiring or Board/Whole Committee appointment, as appropriate to governing rules.
 - Annual retention review is required; no automatic annual deletion. Permanent deletion may be approved by Whole Committee or Secretary/President within formal delegation; exact periods remain open.
@@ -43,19 +45,28 @@ Current documentation branch: docs/privileged-only-login
 
 ## Private appointment information
 
-A person name was supplied for the private appointment register. The role/office, appointment instrument, term and exact permissions are not yet mapped. Keep the name and evidence in an access-restricted organizational register; do not add personal appointment details to the public repository or infer permissions from the name.
+The owner identified the current Secretary and President. Personal names, contact details, appointment instruments and confidential committee records remain in restricted organizational storage and must not be committed to this public repository. Use the public appointment template only.
+
+## Owner-approved and provisional controls
+
+- Cash and UPI only; cheque workflows excluded.
+- Granular permissions cover each action from preparation to reconciliation.
+- Committee-reserved matters require decisions in meetings or documented Committee group discussions and a durable evidence reference.
+- Appointment template and privacy routing are provisional recommendations.
+- Retention periods remain unspecified; no fixed period or automatic deletion is assumed.
+- Interim privacy routing recommendation: Secretary first-line, President escalation, pending formal designation and official organization-controlled channel.
 
 ## Remaining M0 details
 
-1. Confirm role/office mapping, term and exact permissions for each appointed person in the private register.
-2. Document expense preparer/recorder/reviewer, approval limits, bill-payment execution, current bank signatory mandate and cheque-signature combinations.
-3. Define partial/full reversal and emergency procedures.
-4. Record numeric Whole Committee quorum, voting threshold, notice and minute/evidence rules.
-5. Approve retention periods by category, legal holds, backup expiry and exact deletion delegation after legal/accounting review.
-6. Designate the privacy/grievance contact and establish the official organization-controlled channel.
-7. Finalize photo consent wording, subject/guardian verification, permitted channels, withdrawal and removal procedure.
-8. Confirm minimum family/person fields and verification procedure.
-9. Obtain qualified Indian legal/accounting review before live data collection.
+1. Verify appointment method, instrument, term/effective dates and individual grants privately.
+2. Approve expense categories, role-specific grants, limits and Committee-reserved categories.
+3. Define partial/full reversal and emergency cash/UPI procedures.
+4. Establish numeric Committee quorum, voting threshold, notice and minutes/evidence rules.
+5. Approve category-specific retention periods, legal holds, backup expiry and deletion delegation after legal/accounting review.
+6. Formally designate privacy/grievance contact and establish official channel.
+7. Finalize consent wording, guardian verification, publication channels, withdrawal and removal procedure.
+8. Confirm minimum family/person fields and verification process.
+9. Obtain qualified Indian legal/accounting review before live data.
 
 ## Architecture baseline
 
@@ -66,7 +77,7 @@ A person name was supplied for the private appointment register. The role/office
 
 ## Next actions
 
-1. Review PR #9 diff, conflicts and checks; do not force merge or bypass safeguards.
+1. Review the new consolidated M0 documentation PR and its checks; do not force merge or bypass safeguards.
 2. Keep appointment names, private contact details, consent evidence and confidential committee minutes outside the public repository.
 3. Complete the remaining M0 details above and obtain qualified Indian legal/accounting review.
 4. Do not import member data, collect identifiable photographs or deploy production financial workflows until M0 and later release gates pass.
