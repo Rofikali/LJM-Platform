@@ -1,119 +1,79 @@
 # Durable checkpoint — LJM Platform
 
-Updated: 2026-12-25 — owner-directed M0 decisions follow-up
+Updated: 2026-12-25 — owner-directed M0 decisions and M1 foundation alignment
 
-## Repository
+## Repository and pull requests
 
-https://github.com/Rofikali/LJM-Platform
+Repository: https://github.com/Rofikali/LJM-Platform
 Default branch: main
-Current documentation branch: docs/m0-owner-decisions-followup (owner-directed M0 follow-up + initial documentation CI)
+M0 branch: docs/m0-owner-decisions-followup
+M1 branch: m1/engineering-foundation
 
-## Verified repository state before this checkpoint update
+- PR #12 — M0 owner-decision follow-up; open, not merged. Head before M1 stack: f07b3e6ae6adc8ae94ed12a76a8d805abe32244c. Base: main at dd74d40fe73ded4cb649db1aec80987ce916f181.
+- PR #13 — M1 engineering foundation; open, not merged; deliberately stacked on PR #12. The latest M1 head must be read from GitHub after this checkpoint commit.
+- PR #13 must not merge before PR #12 is reviewed and merged.
+- Branch-protection/required-check configuration remains unverified. A read attempt was denied by GitHub integration permissions; do not claim protection is enabled.
 
-- Documentation baseline PR #1 merged.
-- Public website/design reference PR #3 merged.
-- M0 decision register PR #4 merged.
-- Joining-month decision PR #5 merged.
-- Owner authority and role separation PR #6 merged.
-- Default no-penalty arrears decision PR #7 merged.
-- Least-privilege/privacy visibility PR #8 merged.
-- PR #9 is merged (merge commit 3eb014dc7048f9446c3d0f5b114c9529218ac293).
-- PR #10 was closed as superseded because its source branch diverged from main.
-- PR #11 was merged at `dd74d40fe73ded4cb649db1aec80987ce916f181` on 2026-12-25. Its 18-file documentation-only change is now on main. The earlier checkpoint incorrectly described it as open; this has been corrected.
-- No application implementation, production member data or deployment exists.
+## Owner-directed governance baseline (2026-12-25)
 
-## Owner-approved decisions
-
-- Family is the contribution unit; ₹100 per family per applicable month; January–December calendar year.
-- A family's obligation and contribution history begin in its joining calendar month, not the organization's original start date and not its first payment date; no earlier-month back-billing.
-- Unpaid contributions carry forward indefinitely until paid or formally waived; no interest, late fee, compounding or penalty by default.
-- Owner is initial primary system administrator and accountable data owner.
-- Only superuser, admin, treasurer and permissioned operator accounts may log in; no member/family/viewer/auditor/public-user login or public registration.
-- Superuser approves contribution waivers/write-offs.
-- Secretary or President verifies family/person information before authoritative creation/change.
-- Treasurer leads contribution payment confirmation and reconciliation; Secretary or President are principal oversight authorities.
-- Payment reversals require separate approval by Secretary or President; no self-approval.
-- Secretary or President may independently issue, correct and void receipts.
-- Cash and UPI are the only supported payment methods; cheque workflows are excluded.
-- Expense operations use separate prepare/record/submit/review/approve/execute/reconcile permissions. Only the Secretary and President may authorize expenses; other account categories do not gain approval authority by default.
-- Committee-reserved actions require a recorded Committee decision; individual technical permission cannot bypass it.
-- Whole Committee approval is required for contribution-rate changes; quorum and voting threshold apply, but numeric values and procedure are not yet recorded.
-- Annual retention review is required; no automatic annual deletion. Permanent deletion may be approved by Whole Committee or Secretary/President within formal delegation; exact periods remain open.
-- Proposed privacy routing is Secretary first-line and President escalation; formal designation and an organization-controlled channel remain pending.
-- Secretary or President has final approval authority for public photographs. Owner directed proceeding with documented consent/permission, purpose/channel limitation, child-safety defaults and withdrawal/removal controls as the M0 drafting baseline.
-- Permissioned operators are limited to accounting-related work for the current phase.
-- Public site is anonymously browseable for approved public content only.
-
-## Private appointment information
-
-The owner identified the current Secretary and President. Personal names, contact details, appointment instruments and confidential committee records remain in restricted organizational storage and must not be committed to this public repository. Use the public appointment template only.
-
-## Owner-approved and provisional controls
-
+- Current President and Secretary have been identified by the owner. Their personal names, appointment evidence and contact details remain in a private restricted register and must not be committed to this public repository.
+- Current Committee and office-holder authority continues until a successor Committee formally takes over. On succession, close the old authority period and record the new Committee/effective date; preserve historical approvals and audit links.
+- Retain records by default. No automatic deletion or expiry. Deletion requires an explicit instruction by the Committee, Secretary or President, with authority, scope, reason and audit evidence recorded. Legal holds and mandatory retention duties block deletion. Prefer archive/restrict-access over deletion.
+- Initial family registry is family-centric: HOF name, only necessary HOF details, and family-member count. Do not create a full member roster or Person-per-member records by default.
+- No member/family login, public registration, member portal or public family directory.
+- Only Superuser, Admin, Treasurer and explicitly permissioned Operator accounts may log in.
+- Only Secretary and President may authorize organizational expenses; explicit scoped technical permission is also required. Whether either may approve alone or joint approval applies to some categories remains open.
+- Decisions may be made by the Committee, a specifically designated team or an explicitly authorized person within documented delegation. Whole-Committee-reserved matters cannot be delegated away.
 - Cash and UPI only; cheque workflows excluded.
-- Granular permissions cover each action from preparation to reconciliation.
-- Committee-reserved matters require decisions in meetings or documented Committee group discussions and a durable evidence reference.
-- Appointment route (election/hiring/Board or Whole Committee appointment) and record template are provisional recommendations; verify governing rules and actual instruments.
-- Privacy routing is provisional: Secretary first-line, President escalation, pending formal designation and an official organization-controlled channel.
-- Retention periods remain unspecified; no fixed period or automatic deletion is assumed.
+- Qualified legal/accounting review is deferred to a later stage; it is not represented as completed.
 
-## Owner direction recorded on 2026-12-25
+## Existing financial and operational invariants
 
-- Appointment method, instrument, term/effective dates and individual grants: use the proposed private-register model as a provisional recommendation; owner will revise it later.
-- Expense authorization: only Secretary and President. Whether either can approve alone or joint approval is required for particular categories remains unspecified.
-- Committee procedure: proceed with the documented meeting/group-discussion protocol as a proposed baseline; formal quorum/voting/notice/electronic-validity rules still need organizational confirmation.
-- Retention: proceed with category-based review framework; exact periods and deletion/backup rules remain subject to legal/accounting review and formal approval.
-- Privacy contact: proposed Secretary-first-line, President-escalation routing; formal designation and official organization-controlled channel remain pending.
-- Public media: proceed with documented consent, purpose/channel controls, child-safety defaults and withdrawal/removal framework; final wording and operational details remain pending.
-- Contribution history: starts from the family's joining calendar month, regardless of when its first payment is received.
+- Family is the contribution unit; baseline ₹100 per family per applicable month; calendar year January–December.
+- Obligation history begins in the family's joining month; no earlier-month back-billing.
+- Unpaid contributions carry forward indefinitely until paid or formally waived; no interest, late fee, compounding or penalty by default.
+- Superuser approves contribution waivers/write-offs.
+- Treasurer leads payment confirmation/reconciliation; payment reversals require separate Secretary/President approval and no self-approval.
+- Secretary or President may issue, correct or void receipts with explicit permission and audit.
+- Money is integer paise; payment and audit history are immutable through linked correction/reversal records.
+- No real personal or financial data, private photographs, credentials, tokens, backups or production exports in Git.
 
-## Remaining M0 details
+## M1 scope and current evidence
 
-1. Verify appointment method, instrument, term/effective dates and individual grants privately.
-2. Approve expense categories, role-specific grants, limits and Committee-reserved categories.
-3. Approve minimum family/person fields, verification evidence and which optional contact fields are necessary.
-4. Formally approve full/partial reversal and emergency cash/UPI procedures.
-5. Establish numeric Committee quorum, voting threshold, notice and minutes/evidence rules.
-6. Approve category-specific retention periods, legal holds, backup expiry and deletion delegation after legal/accounting review.
-7. Formally designate privacy/grievance contact and establish official channel.
-8. Finalize consent wording, guardian verification, publication channels, withdrawal and removal procedure.
-9. Obtain qualified Indian legal/accounting review before live data.
+M1 is a non-production engineering foundation. It may establish a reproducible toolchain, lint/typecheck/test/build CI, secret hygiene, synthetic fixtures and optional Docker development support. It does not authorize M2 domain persistence, M3 production identity, M4 real family data, M5 real payments, M7 destructive retention operations or M9 deployment.
 
-## New M0 specification documents
+Nuxt 4 / Vue 3 / strict TypeScript / Tailwind / Nitro / pnpm / Vitest / Playwright remain the selected direction. No C, C++, Rust or native modules.
 
-- `docs/M0_PERMISSION_MATRIX.md` — granular permission catalogue, role templates, server-side authorization and separation-of-duty rules.
-- `docs/APPOINTMENT_REGISTER_TEMPLATE.md` — blank private appointment and access-register template.
-- `docs/EXPENSE_WORKFLOW.md` — cash/UPI expense lifecycle, evidence and approval gates.
-- `docs/COMMITTEE_DECISION_PROTOCOL.md` — Committee meeting/group-discussion evidence model and software gate.
-- `docs/RETENTION_SCHEDULE.md` — category framework with periods explicitly left unspecified.
-- `docs/PUBLIC_MEDIA_STANDARD.md` — public content allowlist, consent, child-safety and removal workflow.
-- `docs/M0_DATA_FIELDS_SPEC.md` — minimum-data field proposal and privacy classification.
-- `docs/REVERSAL_WORKFLOW.md` — proposed full/partial reversal lifecycle and invariants.
-- `docs/DATA_MODEL.md` — aligned entities with no member login/portal and cash/UPI-only payments.
-- `docs/ROADMAP.md` and `docs/PRODUCT_SPEC.md` — aligned with public website + privileged staff console scope.
+The M1 branch now aligns:
+- AGENTS.md — corrected login boundary and family-centric data rules; removed stale authenticated-member instruction.
+- docs/M0_DATA_FIELDS_SPEC.md — HOF name, minimum necessary HOF details and family-member count; no default individual roster.
+- docs/DATA_MODEL.md — no Person-per-member entity; adds Committee term and explicit delegation concepts.
+- docs/ARCHITECTURE.md — public website and restricted staff console only; no member portal.
+- docs/PRODUCT_SPEC.md — aligns scope, governance and retention with owner direction.
+- docs/M1_FOUNDATION_PLAN.md — records M1 constraints and acceptance criteria.
+- README.md — corrected product description and current status.
 
-## Architecture baseline
+Current M1 work is still documentation/specification only. No application package, frozen lockfile, full application CI or passing build has yet been verified. Do not mark M1 complete until exact Node/pnpm versions, install, lockfile, lint, format, typecheck, tests, build and CI evidence are present.
 
-- Nuxt 4, Vue 3, TypeScript, Tailwind, Nitro; Vitest + Playwright.
-- Modular monolith with domain/application/adapter/infrastructure boundaries.
-- Server-side JSON is prototype-only; SQLite is required before production multi-admin financial writes.
-- Synthetic fixtures only until privacy, access, backup/restore and security gates pass.
+## Remaining formal M0 confirmations
 
-## Next actions
+1. Expense categories, monetary limits, budget authority, Committee-reserved thresholds and cash/UPI execution assignments.
+2. Independent vs joint Secretary/President expense approval by category.
+3. Delegation register and exact matters reserved to the Whole Committee.
+4. Committee quorum, voting/tie/recusal, notice, minutes approval and electronic group-discussion evidence rules.
+5. Full/partial reversal and emergency procedures; cash count and UPI reconciliation standards.
+6. Official privacy/grievance designation and organization-controlled contact channel.
+7. Final photo/guardian consent wording, approved publication channels and withdrawal/takedown operations.
+8. Category-specific retention obligations, legal holds and backup expiry after qualified review.
+9. Exact necessary HOF details, family-member count verification/change procedure and HOF succession/change evidence.
+10. Qualified Indian legal/accounting review before live data, production financial operations or identifiable public media.
+11. Branch protection and required-check configuration; current integration cannot verify it.
 
-1. This branch adds a dependency-free documentation validator and a GitHub Actions workflow. Its first PR run must pass before considering the documentation gate operational. Branch-protection settings remain unverified; configure required status checks only after verifying the workflow's exact check name.
-2. Keep appointment names, private contact details, consent evidence and confidential committee minutes outside the public repository.
-3. Complete the remaining M0 details above and obtain qualified Indian legal/accounting review.
-4. Do not import member data, collect identifiable photographs or deploy production financial workflows until M0 and later release gates pass.
+## Safety and release gates
 
-## Documentation CI baseline
-
-- `scripts/validate_docs.py` checks the docs index, indexed paths, Markdown UTF-8/final-newline/trailing-whitespace hygiene and key M0 invariants.
-- `.github/workflows/docs-validation.yml` runs on relevant documentation pull requests and pushes to `main`, with read-only contents permission and a pinned checkout action.
-- This is a narrow documentation gate, not application CI, security scanning, legal validation or production-release approval.
-- Workflow run #1 failed only on two pre-existing trailing-space lines in `next.md`; those lines were removed. Workflow run #2 completed successfully on the updated PR head (run ID `51804372293`). Keep the successful run tied to the exact latest head before merge.
-- Branch protection is not yet verified or configured.
-
-## Safety
-
-Never commit PII, photos, payments, secrets or backups. Never deploy multi-instance JSON storage. Never claim milestone completion without evidence.
+- Keep actual office-holder identities, appointment instruments, private Committee minutes, consent evidence and contact details out of the public repository.
+- Do not create individual family-member profiles by default.
+- Do not enable automatic deletion or expiry.
+- Do not collect real data or process live payments during M1.
+- Do not deploy or merge stacked PR #13 before PR #12 and required checks.
+- No milestone is complete without reproducible test evidence and updated checkpoint.
