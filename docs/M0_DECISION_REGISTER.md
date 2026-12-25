@@ -46,7 +46,7 @@ The following are recommended defaults, not claims about existing bylaws or past
 
 ## Named appointment information — private register only
 
-The owner has identified the current office-holders for the private appointment register: Putul-Babu — Secretary; Mobin-Da — President. Their names and role mapping are intentionally kept out of this public repository. The appointment route (election, hiring or Board/Whole Committee appointment), supporting instrument, term/effective dates, and exact accounting/system permissions still need to be recorded privately. Do not infer cheque-signing or application permissions from the office title alone. Before account activation or financial authority is relied on, verify the formal appointment and the current bank mandate.
+The owner has identified the current Secretary and President for the private appointment register. Their personal names and name-to-office mapping are intentionally excluded from this public repository and must remain in access-restricted organizational records. The appointment route (election, hiring or Board/Whole Committee appointment), supporting instrument, term/effective dates, and exact accounting/system permissions still need to be recorded privately. Do not infer cheque-signing or application permissions from the office title alone. Before account activation or financial authority is relied on, verify the formal appointment and the current bank mandate.
 
 ## Accepted financial invariants
 
