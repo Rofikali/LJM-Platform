@@ -21,8 +21,8 @@ Permission keys are stable identifiers. Implementation may refine naming only th
 |---|---|---|
 | Platform | `system.read`, `system.manage` | System-wide configuration; highly restricted |
 | Accounts | `users.read`, `users.create`, `users.update`, `users.suspend`, `roles.read`, `roles.assign` | Never self-elevate |
-| Families | `families.read`, `families.create`, `families.update`, `families.archive` | Record scope applies |
-| Persons | `persons.read`, `persons.create`, `persons.update`, `persons.deactivate` | Secretary/President verification evidence required |
+| Families | `families.read`, `families.create`, `families.update`, `families.archive`, `families.verify` | Record scope applies |
+| Persons | `persons.read`, `persons.create`, `persons.update`, `persons.deactivate`, `persons.verify` | Secretary/President verification evidence required |
 | Obligations | `obligations.read`, `obligations.generate`, `obligations.adjust.request`, `obligations.adjust.approve`, `waivers.approve`, `writeoffs.approve` | Superuser approves waivers/write-offs; preserve historical snapshots |
 | Payments | `payments.read`, `payments.record`, `payments.confirm`, `payments.reconcile`, `payments.reversal.request`, `payments.reversal.approve` | Cash/UPI only; no self-approval |
 | Expenses | `expenses.read`, `expenses.prepare`, `expenses.record`, `expenses.submit`, `expenses.review`, `expenses.approve`, `expenses.execute`, `expenses.reconcile`, `expenses.evidence.attach` | Cash/UPI only |
