@@ -43,7 +43,7 @@ Current documentation branch: docs/privileged-only-login
 
 ## Private appointment information
 
-A person name was supplied for the private appointment register. The role/office, appointment instrument, term and exact permissions are not yet mapped. Keep the name and evidence in an access-restricted organizational register; do not add personal appointment details to the public repository or infer permissions from the name.
+The owner has identified the current office-holders for the private appointment register: Secretary and President. Their personal names are intentionally excluded from this public repository. Appointment route, supporting instrument, term/effective dates and exact permissions still need private documentation. Do not infer cheque-signing or application permissions from office title alone.
 
 ## Remaining M0 details
 
