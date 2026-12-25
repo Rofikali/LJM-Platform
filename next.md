@@ -17,7 +17,8 @@ Current documentation branch: docs/privileged-only-login
 - Owner authority and role separation PR #6 merged.
 - Default no-penalty arrears decision PR #7 merged.
 - Least-privilege/privacy visibility PR #8 merged.
-- PR #9 is open and contains privileged-only authentication plus governance/privacy documentation changes. Review and merge remain pending.
+- PR #9 merged; it contains privileged-only authentication and the initial governance/privacy documentation baseline.
+- A follow-up PR is being prepared for the owner-confirmed Secretary/President office-holder mapping; personal names remain excluded from the public repository.
 - No application implementation, production member data or deployment exists.
 
 ## Owner-approved decisions
@@ -66,7 +67,7 @@ The owner has identified the current office-holders for the private appointment 
 
 ## Next actions
 
-1. Review PR #9 diff, conflicts and checks; do not force merge or bypass safeguards.
+1. Review the follow-up office-holder mapping documentation PR and its checks; do not force merge or bypass safeguards.
 2. Keep appointment names, private contact details, consent evidence and confidential committee minutes outside the public repository.
 3. Complete the remaining M0 details above and obtain qualified Indian legal/accounting review.
 4. Do not import member data, collect identifiable photographs or deploy production financial workflows until M0 and later release gates pass.
