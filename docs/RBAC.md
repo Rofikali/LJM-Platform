@@ -35,3 +35,34 @@ Authenticate; check account/session; check permission; verify family scope; veri
 
 ## Separation of duties
 The owner-approved separation between system administration and financial authority is mandatory. Role combinations and dual approval for reversals, receipt voids, role elevation and backup export remain M0 decisions. Where dual approval is required, the second approver must be a distinct account; one person cannot approve the same action twice.
+
+
+## Owner-proposed access model: least privilege and read-only viewers
+
+All create, update, modify, delete/archive, approval, payment, receipt, export and settings operations require an authenticated account with the exact permission for that operation and the applicable resource scope. There is no blanket "member can edit" capability.
+
+- **Primary superuser / system administrator:** manages system configuration, security, user and role administration, and appointment/revocation of operators. Financial permissions remain separate and must be explicitly granted.
+- **Admin:** can perform only the CRUD and management actions explicitly granted to that account. Global scope is not implied by the role label.
+- **Permissioned operator:** receives narrowly scoped permissions (for example, families.create, persons.update, payments.record) and only the family/region/resource scope required.
+- **Treasurer/collector:** financial operations only where explicitly granted; no automatic system or role administration.
+- **Member/family account:** read-only access to its own authorized family records by default. Any profile self-service edit must be a separately granted, field-limited permission.
+- **Viewer/auditor:** read-only access to explicitly assigned records and fields; no create, update, delete, payment, receipt-void, role, settings, or export permission unless a separate export permission is granted.
+- **Anonymous public visitor:** can read only the approved public website and explicitly published public records. No account or private API access.
+
+### Field-level visibility classes
+
+1. **Public content:** approved organization information and approved public gallery media.
+2. **Public directory (optional, off by default):** only records explicitly approved for publication. Candidate fields: display name, approved image, and broad locality/area. Exact residential address and phone number are excluded by default.
+3. **Authenticated viewer/member fields:** only the fields explicitly authorized for the viewer's assigned scope. Payment status (paid, unpaid, partially paid) is financial personal information and is not public by default.
+4. **Restricted administrative/financial fields:** exact address/contact, full family roster, obligation ledger, payment amount, receipts, bank/UPI references, audit events and private notes. Visible only to explicitly permissioned roles.
+
+Public publication of a person's name, image, locality, or payment status requires a documented purpose and appropriate notice/consent or organizational approval. A public payment-status badge must not be enabled by default. Prefer aggregate, non-identifying public collection summaries where public transparency is needed.
+
+### Enforcement requirements
+
+- Enforce permissions and field-level projections in server APIs; do not fetch private fields and merely hide them in the UI.
+- Deny by default. Missing permission or missing scope means no access.
+- List, detail, search, export, image/media and report endpoints must apply the same scope and field filters.
+- Never treat a hidden button, route middleware, obscure URL or client-supplied role/family ID as authorization.
+- Audit privileged mutations, permission grants/revocations, financial actions and changes to public visibility.
+- Public and viewer experiences must not reveal private records through counts, search suggestions, error messages, URLs, metadata, cached responses or image paths.

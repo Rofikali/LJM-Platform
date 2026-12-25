@@ -9,7 +9,7 @@ Collect only what is necessary for family membership, contact, contribution, rec
 Identity (names and internal IDs); contact (phone/email/address); family links; account/session metadata; financial obligations/payments/receipts; optional media; audit/security events.
 
 ## Purpose and access
-Use information for LJM membership administration, contribution collection, receipts, reports and security. Restrict by role and family scope. Public pages never expose private member data.
+Use information for LJM membership administration, contribution collection, receipts, reports and security. Restrict by role, permission, field classification and family/resource scope. Deny by default. Public pages never expose private member data. Admin/superuser or explicitly permissioned accounts alone may mutate records. Members/viewers are read-only unless a specific field-limited self-service permission is granted. Exact residential addresses, phone numbers, family rosters, receipts, financial references and payment status are private by default. Public directory publication requires a documented purpose and appropriate notice/consent or organizational approval.
 
 ## Notice and authority
 Before real collection, publish a plain-language notice naming the responsible organization/contact, purpose, data categories, sharing, retention, safeguards and request process. Confirm lawful organizational authority and applicable Indian privacy obligations with qualified advice; this document is not legal advice.
