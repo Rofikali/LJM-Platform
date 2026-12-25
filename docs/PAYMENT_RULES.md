@@ -1,12 +1,29 @@
 # Payment and contribution rules
 
-Status: Core model accepted. Joining-month applicability and the no-penalty carry-forward default are owner-approved. Optional penalty settings and detailed waiver/reversal authority still require separate approval.
+Status: Core contribution, joining-month and default arrears policies are owner-approved. Governance role authorities are recorded; exact reversal controls and operator appointments remain to be finalized.
 
 ## Obligations
-One family obligation per applicable calendar month. Initial rate ₹100 = 10,000 paise. January–December; constant-rate full-year baseline ₹1,200. Persist expected amount as snapshot so future policy changes do not rewrite history. Generate idempotently; unique familyId+year+month. For a family joining during a calendar year, the first obligation is the joining calendar month. Example: a family joining in July owes from July onward; January–June are not back-billed. This does not itself decide arrears for obligations validly raised after joining.
+One family obligation per applicable calendar month. Initial rate ₹100 = 10,000 paise. January–December; constant-rate full-year baseline ₹1,200. Persist expected amount as snapshot so future policy changes do not rewrite history. Generate idempotently; unique familyId+year+month. For a family joining during a calendar year, the first obligation is the joining calendar month; no earlier months are back-billed.
 
-## Payment recording
-Every confirmed payment references a valid obligation and family, has positive integer paise, method, paidAt, server recordedAt, authenticated recorder, idempotency key, and unique receipt number. Enforce family scope and permission. Persist payment and audit event as one logical transaction.
+## Payment recording and confirmation
+A treasurer with explicit permission records/confirms money actually received and links it to the correct family/obligation. Capture method, received date/time, server-recorded timestamp, recorder, reference/evidence metadata and idempotency key. Do not store full bank credentials, UPI PINs or unnecessary sensitive payment data. A receipt is not proof of bank settlement by itself.
+
+Secretary or President are principal oversight authorities. Permissioned accounting operators may assist only within explicit accounting permissions and scope; appointment does not grant reversal approval, receipt void or general administration.
+
+## Reconciliation
+Treasurer performs cash/UPI/bank reconciliation and records discrepancies, date, evidence reference, preparer and review status. Secretary or President provide oversight. Never silently overwrite a mismatch; preserve the original record and create an adjustment workflow.
+
+## Reversal/correction
+Never edit/delete a confirmed payment. Record reversal/adjustment with amount, reason, evidence, initiator, approver, timestamp and immutable audit. Preserve original payment and receipt history. Owner identified Treasurer and Secretary or President as main responsible roles. Recommended separation: Treasurer initiates; distinct Secretary or President account approves. Final dual-control details, partial/full reversal cases and emergency procedure remain M0 decisions. No one approves their own reversal.
+
+## Receipts
+Secretary or President are authorized roles for issue, correction and void, subject to explicit permission. Receipt numbers are unique and non-reusable. Corrections/voids preserve original receipt, reason, actor, timestamp and linked transaction; never hard-delete or reuse a number. Confirm whether either office-holder may act independently or a second approval is required.
+
+## Waivers and write-offs
+Superuser is the approving authority. Record affected obligations, amount/period, reason, decision actor, timestamp and audit event. A waiver changes amount due through an explicit adjustment; it does not erase original obligation, payment or receipt history.
+
+## Contribution-rate changes
+A change requires Whole Committee approval before taking effect. Preserve decision evidence/minutes, approved rate, reason, approval date and effective calendar month. Apply prospectively; never rewrite historical obligation snapshots. Quorum, voting threshold and notice remain to be defined.
 
 ## Derived status
 received = sum(confirmed payment amounts) − valid reversals.
@@ -19,12 +36,8 @@ Multiple payments can settle one obligation: ₹40 + ₹60 = ₹100. Each confir
 ## Advance/overpayment
 If ₹150 is received against ₹100, report ₹100 settled and ₹50 unallocated credit. Do not silently allocate to another month.
 
-## Reversal/correction
-Never edit/delete a confirmed payment. Record reversal/adjustment with reason, actor, timestamp and approval. Preserve original receipt and mark void/corrected where policy permits. Full/partial reversal and dual approval threshold require M0 decision.
-
 ## Arrears policy
-Default policy: carry unpaid contributions forward indefinitely as outstanding until paid or formally waived. No interest, late fee, compounding or penalty applies under this default. Do not silently erase, age off, or backdate an outstanding obligation.
+Default: unpaid contributions carry forward indefinitely until paid or formally waived. No interest, late fee, compounding or penalty applies. Do not silently erase, age off or backdate an outstanding obligation. Optional penalty mode remains disabled pending separate explicit owner approval and complete legal review.
 
-The product may expose an optional alternative policy setting, penalty_enabled, but it must be disabled by default. Enabling it requires a separate explicit owner approval and a fully specified policy: legal review, penalty basis and formula, rate/amount, cap, grace period, effective date, prospective-only application, notice, exemptions/waivers, rounding, and audit requirements. Never infer or invent a penalty amount or calculate penalties while the option is disabled. Changing policy must not retroactively alter historical balances without an audited correction process.
-
-Formal waivers/write-offs require an authorized decision, reason, actor, timestamp, amount and audit event. The exact authority and workflow remain subject to M0 approval. Reports separate original obligations, confirmed collections, reversals/refunds, penalties (only if explicitly enabled), waivers/write-offs, unallocated credit and outstanding. Collections are not profit. Treasurer reconciles cash/UPI/bank references; a receipt is not independent bank settlement evidence.
+## Reporting invariants
+Separate original obligations, confirmed collections, reversals/refunds, waivers/write-offs, unallocated credit and outstanding. Collections are not profit. Reconciliation and receipt controls preserve audit history.
