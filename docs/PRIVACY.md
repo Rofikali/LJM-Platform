@@ -1,6 +1,6 @@
 # Privacy and data governance
 
-Status: Framework and owner-approved governance authority options. Official contact details, category-specific retention periods and detailed consent/deletion procedures must be confirmed before collecting real personal data. This document is not legal advice.
+Status: Privacy baseline and public-media safeguards are documented. Exact retention periods, official contact channel and final legal notice require formal approval and qualified review before live personal data is collected. This document is not legal advice.
 
 ## Data minimization and purpose
 
@@ -30,7 +30,7 @@ Public content may include approved organization description/history, public eve
 
 ## Privacy and grievance contact
 
-The owner has approved these role options: Secretary, President or a specifically designated person may serve as the official privacy/grievance contact. Before launch:
+Recommended interim routing: Secretary as first-line privacy/grievance contact and President as escalation contact, unless the Committee formally designates another person. This is a recommendation, not a confirmed appointment. Before launch:
 - Formally designate the responsible person and effective term.
 - Establish and test an official organization-controlled email, phone or postal channel.
 - Publish only verified official contact details; do not publish a staff member's private contact without a documented decision and lawful basis.
@@ -45,6 +45,8 @@ The Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025 have phased 
 
 ## Retention, annual review and deletion
 
+- Exact retention durations by category are not specified. Do not invent fixed durations, encode arbitrary deadlines or enable automatic deletion as if approved policy exists.
+- Until a schedule is formally approved, minimise collection, restrict access, retain only while a documented purpose or legal/accounting requirement remains, and preserve records subject to disputes or legal holds.
 - Conduct and record a retention review at least once every year.
 - Annual review does not mean automatic annual deletion. For each category, decide retain, minimize/anonymize or delete based on purpose, applicable law, accounting obligations, disputes, security needs and legal holds.
 - Maintain separate schedules for family/person profiles, financial obligations/payments/receipts, committee approvals, audit/security logs, sessions, media/consent records and backups.

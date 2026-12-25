@@ -1,6 +1,6 @@
 # Roles and access control
 
-Status: Owner-approved privileged-only authentication and governance authority boundaries. Individual appointment records and exact permission grants remain private M0 requirements.
+Status: Privileged-only authentication is owner-approved. This document defines a proposed granular permission catalogue and enforcement contract; individual grants, scope and approval limits remain subject to private appointment records and formal decisions.
 
 ## Authentication eligibility
 
@@ -14,11 +14,11 @@ Only four account categories may authenticate: superuser, admin, treasurer and p
 | Contribution waiver/write-off approval | Superuser only |
 | Verify family/person information | Secretary or President |
 | Create/update family/person records | Eligible staff with explicit permission; record prior verification by Secretary or President |
-| Daily expense recording oversight, cheque signing and bill-payment authorization | Secretary or President within formal committee resolution and bank mandate; technical execution requires explicit permission and audit |
+| Daily expense and bill-payment oversight | Secretary or President within documented authority; cash/UPI only; explicit action permission and audit; Committee decision additionally required for reserved matters |
 | Accounting operations by delegated operators | Treasurer or permissioned operator with explicit accounting-only permission and scope |
 | Record/confirm received contribution payment | Treasurer with payments.record/confirm and scope |
-| Reconcile cash/UPI/bank records | Treasurer with payments.reconcile; Secretary/President oversight |
-| Initiate payment reversal | Treasurer with payments.reverse.request |
+| Reconcile cash/UPI records | Treasurer with payments.reconcile; Secretary/President oversight |
+| Initiate payment reversal | Treasurer with payments.reversal.request |
 | Approve payment reversal | Secretary or President, separately from initiator; no self-approval |
 | Issue/correct/void receipts | Secretary or President; either may independently correct or void with explicit permission, reason and audit |
 | Change contribution rate | Whole Committee approval; staff configures only after approval evidence is recorded |
@@ -27,7 +27,7 @@ Only four account categories may authenticate: superuser, admin, treasurer and p
 | Approve public photographs | Secretary or President; documented consent/permission and publication scope required |
 | Export financial/member data | Explicit export permission, minimum scope and audit |
 
-An office title alone does not grant a technical permission. Each person must have an eligible account, explicit permission, appropriate scope and active appointment. Election, hiring or Board/Whole Committee appointment may establish an office or engagement, but the appointment instrument, term and delegated powers must be recorded. If an office-holder does not have an eligible account, an eligible operator may execute only a documented decision within granted permissions; never use shared credentials.
+An office title alone does not grant a technical permission. Each person must have an eligible account, explicit permission, appropriate scope and active appointment. Provisional appointment routes (election, hiring or Board/Whole Committee appointment) must be confirmed against governing rules before use. The actual appointment instrument, term and delegated powers must be recorded. If an office-holder does not have an eligible account, an eligible operator may execute only a documented decision within granted permissions; never use shared credentials.
 
 ## Named appointments
 
@@ -45,9 +45,44 @@ For the current phase, permissioned operators are limited to accounting-related 
 
 Do not implicitly grant reversal approval, receipt void, role assignment, system management, settings management or unrestricted export. Record each appointment and scope in a private register.
 
-## Permission vocabulary
+## Granular permission catalogue
 
-system.manage; users.read/create/update/suspend; roles.read/assign; families.read/create/update/archive; persons.read/create/update/deactivate; obligations.read/generate; payments.read/record/confirm/reconcile/reversal.request/reversal.approve; expenses.read/record; bills.read/record/approve/pay; cheques.prepare/sign; receipts.read/issue/correct/void; reports.read/export; audit.read; settings.manage; backups.manage; data.retention.review; data.delete.request; data.delete.approve; media.read/approve/publish/remove.
+Assign grants individually. These names are a proposed implementation vocabulary, not a claim that every person has every grant.
+
+| Domain | Permission keys |
+|---|---|
+| Platform | `system.read`, `system.manage` |
+| Accounts | `users.read`, `users.create`, `users.update`, `users.suspend`, `roles.read`, `roles.assign` |
+| Family | `families.read`, `families.create`, `families.update`, `families.archive` |
+| Person | `persons.read`, `persons.create`, `persons.update`, `persons.deactivate` |
+| Obligations | `obligations.read`, `obligations.generate`, `obligations.adjust.request`, `obligations.adjust.approve` |
+| Contributions | `payments.read`, `payments.record`, `payments.confirm`, `payments.reconcile`, `payments.reversal.request`, `payments.reversal.approve` |
+| Expenses | `expenses.read`, `expenses.prepare`, `expenses.record`, `expenses.submit`, `expenses.review`, `expenses.approve`, `expenses.execute`, `expenses.reconcile` |
+| Bills | `bills.read`, `bills.record`, `bills.submit`, `bills.review`, `bills.approve`, `bills.pay` |
+| Receipts | `receipts.read`, `receipts.issue`, `receipts.correct`, `receipts.void` |
+| Reports | `reports.read`, `reports.financial.read`, `reports.export` |
+| Audit | `audit.read`, `audit.export` |
+| Configuration | `settings.read`, `settings.manage`, `backups.manage` |
+| Retention | `data.retention.review`, `data.delete.request`, `data.delete.approve` |
+| Media | `media.read`, `media.submit`, `media.approve`, `media.publish`, `media.remove` |
+
+Cheque-related permissions and cheque workflows are deliberately excluded. Supported payment methods are cash and UPI only.
+
+### Permission assignment invariants
+
+- Deny by default; role labels are convenience bundles, not authority.
+- Each grant has actor, grantor, reason, scope, start/end dates and review date.
+- Separate maker/checker steps where practical. No self-approval for payment reversals.
+- Committee-reserved matters require a separate recorded Committee decision even when the actor has the technical permission.
+- A technical permission never creates organizational authority, changes bylaws or substitutes for a Committee resolution.
+- Revoke or suspend access promptly when appointment ends, duties change, or risk is identified.
+- Keep individual name-to-office mapping and exact grants in a private, access-restricted register.
+
+## Additional explicit permission keys
+
+- Family/person verification: `families.verify`, `persons.verify`.
+- Waiver/write-off approval: `waivers.approve`, `writeoffs.approve` (Superuser authority only).
+- Committee-decision permissions: `committee.decisions.read`, `committee.decisions.record`, `committee.decisions.attachEvidence`, `committee.decisions.verify`. The organization must designate the authorized recorder and verifier under its formal rules. Where practical, recording and verification should be separate. A stored decision reference is evidence metadata, not an automated legal finding that quorum, notice or voting rules were satisfied.
 
 ## Mandatory request checks
 
@@ -59,7 +94,8 @@ Authenticate active eligible account; validate session; check exact permission; 
 - Treasurer leads contribution payment recording and reconciliation; Secretary or President provide oversight.
 - A payment reversal requires a separate Secretary or President approval; the initiator cannot approve their own reversal.
 - Secretary or President may independently issue/correct/void receipts, subject to explicit permission; preserve original receipt, reason, actor and timestamp.
-- Daily expense, cheque and bill-payment actions must match formal committee resolutions and the bank's current signatory mandate. Do not infer cheque-signing authority from application role.
+- Expense/bill actions use granular permissions and the cash/UPI-only workflow. No cheque preparation, signing, clearing or reconciliation exists.
+- A Committee-reserved action requires a recorded decision from a Committee meeting or documented Committee group discussion. A permission alone is insufficient; no undocumented individual override.
 - Rate changes require Whole Committee approval evidence and prospective effective date.
 - Permanent deletion requires Whole Committee or Secretary/President authority within a documented delegation, category schedule and legal-hold check.
 - Public photographs require Secretary or President final approval and documented consent/permission basis.
