@@ -4,8 +4,8 @@ Updated: 2026-12-25 — owner-directed M0 decisions follow-up
 
 ## Repository
 
-https://github.com/Rofikali/LJM-Platform  
-Default branch: main  
+https://github.com/Rofikali/LJM-Platform
+Default branch: main
 Current documentation branch: docs/m0-owner-decisions-followup (owner-directed M0 follow-up + initial documentation CI)
 
 ## Verified repository state before this checkpoint update
