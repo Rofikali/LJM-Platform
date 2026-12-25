@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Dependency-free validation for the LJM Platform documentation baseline."""
+
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+errors: list[str] = []
+
+
+def fail(message: str) -> None:
+    errors.append(message)
+
+
+# Validate the documentation index and all indexed paths.
+index = ROOT / "docs" / "README.md"
+if not index.is_file():
+    fail("Missing docs/README.md")
+else:
+    for number, line in enumerate(index.read_text(encoding="utf-8").splitlines(), 1):
+        match = re.match(r"^\s*\d+\.\s+(.+?)\s*$", line)
+        if not match:
+            continue
+        target = match.group(1).strip().strip("`")
+        candidate = ROOT / "docs" / target
+        if not candidate.exists():
+            fail(f"docs/README.md:{number}: indexed path does not exist: {target}")
+
+# Validate UTF-8, final newline, and whitespace hygiene in tracked Markdown docs.
+for path in sorted((ROOT / "docs").rglob("*.md")) + [ROOT / "README.md", ROOT / "next.md"]:
+    if not path.is_file():
+        continue
+    try:
+        content = path.read_text(encoding="utf-8")
+    except UnicodeDecodeError:
+        fail(f"{path.relative_to(ROOT)}: not valid UTF-8")
+        continue
+    rel = path.relative_to(ROOT)
+    if content and not content.endswith("\n"):
+        fail(f"{rel}: missing final newline")
+    for line_no, line in enumerate(content.splitlines(), 1):
+        if line.rstrip(" \t") != line:
+            fail(f"{rel}:{line_no}: trailing whitespace")
+
+# Guard a small set of high-impact M0 invariants against accidental drift.
+register = (ROOT / "docs" / "M0_DECISION_REGISTER.md").read_text(encoding="utf-8")
+expenses = (ROOT / "docs" / "EXPENSE_WORKFLOW.md").read_text(encoding="utf-8")
+payments = (ROOT / "docs" / "PAYMENT_RULES.md").read_text(encoding="utf-8")
+checks = {
+    "family contribution starts in joining month": "joining calendar month" in register.lower(),
+    "no earlier-month back-billing": "no earlier-month back-billing" in register.lower(),
+    "only Secretary and President authorize expenses": "only the secretary and president" in expenses.lower(),
+    "cash and UPI only": "cash" in payments.lower() and "upi" in payments.lower(),
+    "no penalty by default": "no interest" in payments.lower() and "penalty" in payments.lower(),
+    "no member/family login": "no member" in register.lower() and "no public self-registration" in register.lower(),
+}
+for description, passed in checks.items():
+    if not passed:
+        fail(f"M0 invariant missing or changed: {description}")
+
+if errors:
+    print("Documentation validation failed:")
+    for error in errors:
+        print(f"- {error}")
+    sys.exit(1)
+
+print("Documentation validation passed.")
+print("Validated documentation index, Markdown hygiene, and core M0 policy invariants.")

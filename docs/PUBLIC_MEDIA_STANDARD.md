@@ -1,6 +1,6 @@
 # Public content and photograph approval standard
 
-Status: Provisional publication baseline based on owner-approved Secretary/President final approval authority. The final consent text, official contact channel and operational designation still require confirmation.
+Status: Proposed publication baseline. On 2026-12-25 the owner directed us to proceed with these safeguards as the M0 drafting baseline. Secretary/President final approval authority is owner-approved; final consent text, official contact channel and operational designation still require formal confirmation.
 
 ## 1. Public content allowlist
 
@@ -70,6 +70,10 @@ Store privately: asset ID; secure storage location; hash/version; event/date; pu
 
 Recommended interim routing: Secretary first-line, President escalation, unless a different person is formally designated. Do not publish personal mobile numbers or personal email addresses by default. Establish and test an organization-controlled channel before launch.
 
-## 8. Public repository rule
+## 8. Adoption boundary
+
+The owner has approved proceeding with this consent, publication, child-safety and withdrawal/removal framework for documentation. This does not authorize publication of any real person's image. Before publishing identifiable media, the organization must approve the final consent wording, channels, verification method, official request channel and operational removal responsibility. Keep the default of not publishing identifiable children's images unless the specific documented exception requirements are met.
+
+## 9. Public repository rule
 
 Do not commit identifiable member photographs, consent forms, personal contact details, appointment records or confidential committee minutes. Use synthetic fixtures and generic templates only.

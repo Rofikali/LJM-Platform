@@ -1,6 +1,6 @@
 # Committee decision and approval protocol
 
-Status: Proposed recordkeeping and software-control baseline. The owner confirmed that Committee-required decisions must occur through Committee meetings or group discussions, not through undocumented individual instructions. Numeric quorum, voting thresholds, notice rules and exact governing procedures remain unspecified.
+Status: Proposed recordkeeping and software-control baseline. On 2026-12-25 the owner directed us to proceed with this proposed protocol as the M0 drafting baseline. Committee-required decisions must occur through Committee meetings or documented Committee group discussions, not undocumented individual instructions. This document is not yet evidence of formal Committee adoption. Numeric quorum, voting thresholds, notice rules and exact governing procedures remain unspecified.
 
 ## 1. Purpose
 
@@ -79,6 +79,10 @@ The platform must not invent:
 
 Before enforcing these, the organization must formally record its governing rules and obtain legal/organizational review as appropriate.
 
-## 8. Privacy and integrity
+## 8. Adoption boundary
+
+The owner has approved proceeding with this protocol as the proposed platform baseline. Before production enforcement, the Whole Committee must formally confirm the governing procedure, including quorum, voting, notice, electronic group-discussion validity, attendance, conflicts/recusal and minutes approval. Until then, the platform may validate that a decision record and evidence reference exist, but must not claim that an unverified record satisfies legal or constitutional quorum/voting requirements.
+
+## 9. Privacy and integrity
 
 Store minutes and attendance evidence in restricted storage. Public repository records only the policy and schema, not actual confidential Committee records. Record access to decision evidence. Preserve immutable audit history and prevent an individual administrator from editing a Committee decision without a correction record and authorized process.

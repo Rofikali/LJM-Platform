@@ -1,61 +1,69 @@
-# Data retention schedule — pending formal approval
+# Data retention and deletion control — pending legal schedule
 
-Status: Framework only. Exact retention periods have not been specified by the owner or Committee. This document intentionally assigns no arbitrary number of months or years and does not authorize automatic deletion.
+Status: Owner-directed retain-by-default policy. No automatic deletion or expiry. The owner has directed that a record may be deleted only after an explicit instruction by the Committee, Secretary or President. Exact statutory/accounting retention periods and backup expiry remain deferred for later qualified review; this document assigns no arbitrary duration.
 
 ## 1. Governing principles
 
-- Annual review is mandatory; annual review is not annual deletion.
-- Retain only for a documented purpose and applicable legal/accounting requirement.
-- Preserve records subject to disputes, investigations, claims, audit needs or legal holds.
-- Minimise or anonymise information when identifiable data is no longer needed and the record can lawfully be retained in reduced form.
-- Deletion requires authority, preview, dependency check, reason, audit and evidence.
-- Backups are a separate recovery control; deletion from primary storage does not imply immediate erasure from immutable backups. Backup expiry must be separately defined.
+- Retain organizational records by default. Do not automatically delete or expire records.
+- No record is deleted merely because a year has passed or an annual review occurred.
+- Deletion requires an explicit instruction by the Committee, Secretary or President. Record the issuing authority, scope, reason, affected category/records, effective date and evidence reference.
+- The application must separately verify the actor's active authority and explicit technical permission before execution.
+- Legal holds, disputes, investigations, claims, audit needs and mandatory legal/accounting retention duties block deletion.
+- Prefer archive, access restriction or minimization where deletion is not necessary or not yet lawful.
+- Financial corrections use linked adjustments/reversals, not deletion of original transactions.
+- Backups are a separate recovery control. Do not purge backup copies until an approved backup policy and expiry process exist.
 - User-facing restore/undelete remains out of current release scope.
 
-## 2. Schedule template
+## 2. Category inventory (durations intentionally unspecified)
 
-| Category | Purpose | Proposed review action | Exact period |
+| Category | Purpose | Default treatment | Exact period |
 |---|---|---|---|
-| Family/person profile | Active administration and verification | Review necessity; correct, minimise or archive when no longer active | Not specified |
-| Contribution obligations | Accounting history and dispute resolution | Preserve financial history subject to applicable requirements | Not specified |
-| Payments and reversals | Evidence of collection, refunds and reconciliation | Preserve immutable transaction chain | Not specified |
-| Receipts | Proof of recorded transaction and audit trail | Preserve original and correction/void history | Not specified |
-| Expenses and bills | Accounting, budget and audit evidence | Preserve evidence and approvals | Not specified |
-| Committee decisions/minutes | Governance authority and approval evidence | Restricted retention; preserve linked decision records | Not specified |
-| Appointment and permission grants | Authority, accountability and access review | Retain while active and as required for historical accountability | Not specified |
-| Authentication/session logs | Security, fraud investigation and incident response | Minimise; define a risk-based expiry after legal review | Not specified |
-| Audit/security events | Accountability and incident investigation | Protect against alteration; define period after review | Not specified |
-| Media and consent records | Publication authority and withdrawal | Remove public asset when authorization withdrawn; retain minimal evidence as justified | Not specified |
-| Grievance/incident records | Respond, resolve and demonstrate handling | Restricted access; apply legal hold where relevant | Not specified |
-| Backups | Disaster recovery | Define rotation, expiry, encryption and deletion propagation | Not specified |
+| Family/HOF record | Family administration and verification | Retain; review access and necessity | Not specified |
+| Family-member count history | Preserve authorized changes and family context | Retain change/audit history | Not specified |
+| Contribution obligations | Accounting history and dispute resolution | Retain immutable history | Not specified |
+| Payments and reversals | Collection, refunds and reconciliation | Retain immutable transaction chain | Not specified |
+| Receipts | Evidence of recorded transactions | Retain original and correction/void history | Not specified |
+| Expenses and bills | Accounting, budget and audit evidence | Retain approvals and evidence | Not specified |
+| Committee/team/delegation decisions | Governance authority and approval evidence | Retain decision and supersession history | Not specified |
+| Appointment and permission grants | Authority, accountability and access review | Retain authority periods and revocation history | Not specified |
+| Authentication/session logs | Security, fraud and incident response | Retain; minimize access and define expiry only after review | Not specified |
+| Audit/security events | Accountability and incident investigation | Retain; protect against alteration | Not specified |
+| Media and permission records | Publication authority and withdrawal | Remove public publication when approval is withdrawn; preserve necessary permission/removal evidence | Not specified |
+| Grievance/incident records | Respond, resolve and demonstrate handling | Restrict access; preserve where a hold or duty applies | Not specified |
+| Backups | Disaster recovery | Preserve until approved backup rotation/expiry policy exists | Not specified |
 
-## 3. Annual review procedure
+## 3. Annual review (not automatic deletion)
 
-1. Identify data categories, systems, copies, exports and processors.
-2. Identify each category's purpose and legal/accounting basis.
-3. Check current legal requirements and open disputes/holds.
-4. Decide retain, minimise/anonymise, archive or delete.
-5. Identify approver under formal delegation.
-6. Record decision date, rationale, category, scope, evidence and next review.
-7. Verify deletion execution and relevant backup expiry where approved.
-8. Report unresolved categories to the Whole Committee.
+1. Inventory categories, systems, copies, exports and processors.
+2. Identify the purpose and any applicable legal/accounting duty.
+3. Check for open disputes, investigations, claims, audit requirements and legal holds.
+4. Recommend retain, restrict, archive, minimize/anonymize or deletion.
+5. If deletion is recommended, obtain an explicit instruction from the Committee, Secretary or President.
+6. Record authority, scope, reason, affected records, evidence and execution result.
+7. Report unresolved or legally uncertain cases for qualified review.
 
-## 4. Deletion control
+## 4. Deletion authorization and execution
 
-A deletion request must include requester, category, scope, reason, dependency analysis, legal-hold check and proposed action. An authorized approver must approve before execution. Deletion must be idempotent, auditable and resistant to partial failure. Financial records must not be hard-deleted merely to correct a mistake; use adjustment records.
+A deletion request must include requester, category, exact scope, reason, dependency analysis, legal-hold/mandatory-retention check and proposed action.
 
-The owner has identified the Whole Committee or Secretary/President under a formally approved delegation as possible authorities. The exact delegation, category boundaries and thresholds remain unapproved.
+Deletion may be authorized only by:
+- the Committee; or
+- the Secretary; or
+- the President.
 
-## 5. Legal and accounting review required
+The system must verify that the instruction is authentic, within the authority of the issuing body/office, and applies to the specified records. The executing account must also have a separate explicit technical permission. Record the instruction/evidence reference, approving authority, executor, timestamp, reason and outcome in an append-only audit event. Do not provide automatic expiry, unattended bulk deletion or a user-facing undelete feature.
 
-Before setting durations, obtain qualified Indian legal/accounting review for applicable organizational, tax, accounting, privacy, limitation, employment/contract and dispute obligations. Do not assume one universal retention duration applies to every category. Confirm applicable commencement and rules at the time the platform launches.
+If a legal hold or mandatory retention obligation may apply, block deletion pending qualified review. This owner instruction does not override applicable law or legal preservation duties.
 
-## 6. Release gate
+## 5. Deferred legal/accounting review
 
-No production personal-data collection until the organization approves:
-- category-specific durations;
-- legal-hold procedure;
-- deletion delegation and evidence;
-- backup expiry and restoration policy;
-- processor/copy handling;
-- privacy notice and grievance process.
+The owner deferred qualified Indian legal/accounting review to a later stage. Before enabling real personal-data collection, production financial operations or destructive deletion, obtain review of applicable organizational, tax, accounting, privacy, limitation, contract and dispute obligations. Confirm rules and commencement dates at that time. Do not infer one universal retention duration.
+
+## 6. Adoption and release boundary
+
+This document records the owner's retain-by-default and named deletion-authority direction. It does not set legal retention durations, authorize automatic deletion or establish backup expiry. Until those matters are reviewed and formally approved:
+- retain records by default;
+- disable destructive bulk-delete operations;
+- use archive/restrict-access where appropriate;
+- block deletion where legal/mandatory retention is uncertain;
+- preserve backups under the existing safe recovery policy.

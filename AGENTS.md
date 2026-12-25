@@ -1,37 +1,46 @@
 # Agent operating contract
 
 ## Mission
-Build LJM (Lokampur Jame Masjid) as a family membership and contribution platform. Documentation is authoritative until superseded by a reviewed ADR.
+Build LJM (Lokampur Jame Masjid) as a family-centric contribution and organizational administration platform. Documentation is authoritative until superseded by a reviewed ADR.
 
-## Locked requirements
-- Contribution unit: family, not individual person.
+## Locked owner requirements
+- Contribution unit is the family, not each individual member.
 - Initial rate: ₹100/month/family = 10,000 paise; constant-rate annual baseline ₹1,200.
-- Calendar cycle: January–December.
-- Administrators and authenticated members access the system.
-- Nuxt 4, Vue 3, TypeScript, Tailwind, Nitro; pnpm; Vitest + Playwright.
-- JSON server-side prototype behind repository interfaces; SQLite required before production multi-admin financial writes.
+- Calendar cycle: January–December; obligation history begins in the family's joining month.
+- Initial family registry stores the Head of Family (HOF) name, only necessary HOF details, and a family-member count. Do not create a full individual roster by default.
+- Only Superuser, Admin, Treasurer and explicitly permissioned Operator accounts may log in. No member/family login, public self-registration or member portal.
+- Current Committee authority continues until a successor Committee formally takes over. Preserve historical authority and approvals.
+- Retain records by default. No automatic deletion or expiry. Deletion requires explicit instruction by the Committee, Secretary or President, recorded authority, reason and audit evidence; legal holds and mandatory retention duties block deletion.
+- Only Secretary and President may authorize organizational expenses. Technical permission remains a separate requirement.
+- Decisions may be made by the Committee, a specifically designated team or an explicitly authorized person within documented delegation. Committee-reserved matters cannot be delegated away.
+- Cash and UPI only; cheque workflows excluded.
+- Nuxt 4, Vue 3, strict TypeScript, Tailwind, Nitro, pnpm, Vitest and Playwright.
+- No C, C++, Rust or native modules for this project phase.
 
 ## Non-negotiable rules
-1. Documentation-first; no feature code until M0 business decisions are approved.
+1. Documentation-first; M1 is a non-production engineering foundation. Later milestones remain gated.
 2. Never commit real names, phone numbers, family data, payment records, photographs, credentials, tokens, backups, or production exports.
-3. No public member directory or public payment data.
-4. Enforce permissions and family scope on every server operation.
+3. Never create a member directory, member portal, member login or public payment data.
+4. Enforce authentication, exact permission and resource scope on every protected server operation.
 5. Store money as integer paise, never floating point.
-6. Posted payments are immutable; reverse/adjust with reason and audit trail.
-7. Preserve financial history; archive families rather than deleting referenced records.
-8. JSON writes require validation, serialized writes, atomic persistence, recovery, and tested backups. Process-local locks do not protect multi-instance deployments.
-9. Do not represent JSON as production-safe for concurrent administrators. Require SQLite before production multi-admin financial operations.
-10. Avoid microservices, Kubernetes, Redis, C/C++/Rust/native code, and paid dependencies unless a documented decision proves necessity.
-11. Never bypass CI, security checks, review gates, or branch protection. No force push or premature merge.
-12. Minimize dependencies; pin versions; review security and licenses.
+6. Posted payments are immutable; correct with linked reversal/adjustment and audit.
+7. Preserve financial and governance history. Archive/restrict before considering deletion; never cascade-delete referenced financial records.
+8. No automatic data deletion or expiry. Require explicit Committee/Secretary/President instruction, authority/scope validation, legal-hold checks and audit.
+9. JSON writes require validation, serialized writes, atomic persistence, recovery and tested backups. Process-local locks do not protect multi-instance deployments.
+10. Do not represent JSON as production-safe for concurrent administrators. Require SQLite before production multi-admin financial operations.
+11. Avoid microservices, Kubernetes, Redis, C/C++/Rust/native code and paid dependencies unless a reviewed decision proves necessity.
+12. Never bypass CI, security checks, review gates or branch protection. No force push or premature merge.
+13. Minimize dependencies; pin versions; review security and licenses.
 
 ## Architecture rules
 - Strict TypeScript and runtime validation at trust boundaries.
 - Modular monolith; presentation → application → domain; infrastructure implements inward-facing ports.
-- Domain logic must not import Nuxt/Vue, HTTP, or filesystem APIs.
+- Domain logic must not import Nuxt/Vue, HTTP or filesystem APIs.
 - Persist UTC ISO-8601 timestamps; model obligation year/month explicitly.
+- HOF data belongs to the family record in the initial model. Do not create Person records for each family member.
+- Any future collection of an individual's data requires a separate documented necessity, authority, notice, access and retention review.
 - Private media only; validate actual file content, size and dimensions; strip EXIF where feasible.
-- Do not log credentials, session tokens, or unnecessary PII.
+- Do not log credentials, session tokens or unnecessary PII.
 
 ## Required workflow
 Read README, docs index, ROADMAP, next.md and relevant ADRs. Identify milestone and acceptance criteria. Implement focused changes with tests. Run lint, typecheck, unit, integration, security, E2E and build checks as applicable. Record exact evidence and limitations. Update docs and next.md. Open a reviewable PR with risk, rollback and test evidence. Do not merge until all required gates pass.
