@@ -1,6 +1,6 @@
 # Data retention schedule — pending formal approval
 
-Status: Framework only. Exact retention periods have not been specified by the owner or Committee. This document intentionally assigns no arbitrary number of months or years and does not authorize automatic deletion.
+Status: Proposed category-based retention framework. On 2026-12-25 the owner directed us to proceed with this approach. Exact retention periods have not been specified by the owner or Committee. This document intentionally assigns no arbitrary number of months or years and does not authorize automatic deletion.
 
 ## 1. Governing principles
 
@@ -50,7 +50,11 @@ The owner has identified the Whole Committee or Secretary/President under a form
 
 Before setting durations, obtain qualified Indian legal/accounting review for applicable organizational, tax, accounting, privacy, limitation, employment/contract and dispute obligations. Do not assume one universal retention duration applies to every category. Confirm applicable commencement and rules at the time the platform launches.
 
-## 6. Release gate
+## 6. Adoption boundary
+
+The owner has approved using this category-based framework as the M0 drafting baseline. This does not approve any duration, legal basis, deletion delegation or backup-expiry period. Obtain qualified Indian legal/accounting review and formal organizational approval before configuring automated retention or deletion.
+
+## 7. Release gate
 
 No production personal-data collection until the organization approves:
 - category-specific durations;
