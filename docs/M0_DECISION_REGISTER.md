@@ -1,6 +1,6 @@
 # M0 decision register
 
-Status: **In review — proposals are not approved organizational policy.**
+Status: **In review — joining-month policy explicitly approved by the owner; remaining proposals are not approved organizational policy.**
 
 This register consolidates the decisions required before implementation. The owner/operator must explicitly approve, reject, or amend each proposal. No policy is considered accepted merely because a recommended default is documented here.
 
@@ -20,7 +20,7 @@ Public content must never expose private family rosters, contact details, paymen
 | ID | Topic | Recommended starting policy | Status / approval needed |
 |---|---|---|---|
 | M0-01 | Accountable data owner | The LJM governing body formally names one accountable data owner and at least one authorized operator; do not infer a person or office. | **Open — owner must name** |
-| M0-02 | New family joining during year | Begin obligation in the joining calendar month; do not backdate earlier months. This is simple and transparent but must be confirmed by LJM. | **Proposed — owner approval** |
+| M0-02 | New family joining during year | Begin obligation in the joining calendar month; do not backdate earlier months. A family joining in July owes from July onward, with no January–June arrears for that year. | **Accepted by owner — 2026-12-25** |
 | M0-03 | Arrears | Carry unpaid obligations forward as outstanding; do not silently waive, compound, or convert them into penalties. | **Proposed — owner approval** |
 | M0-04 | Waiver / write-off | Only a designated governing authority may approve, with reason, amount, period, actor, timestamp and audit record. | **Proposed — authority and process approval** |
 | M0-05 | Family account invitations | Admin creates/invites; verify identity and relationship through an organization-approved process; grant only the specific family scope. No self-registration into a family. | **Proposed — owner approval** |
@@ -59,7 +59,7 @@ Public content must never expose private family rosters, contact details, paymen
 
 M0 is complete only when:
 1. The accountable data owner/operator is named by the organization.
-2. All open/proposed policy decisions above are explicitly approved or replaced with an approved alternative.
+2. All remaining open/proposed policy decisions above are explicitly approved or replaced with an approved alternative. M0-02 is already approved.
 3. Privacy notice, grievance contact, retention schedule and minimum data fields are approved before real data collection.
 4. Payment, reversal, receipt and access-control authority are unambiguous.
 5. The approved decisions are reflected in the relevant ADRs and product/payment/security documentation.

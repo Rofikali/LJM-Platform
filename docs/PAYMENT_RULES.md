@@ -1,9 +1,9 @@
 # Payment and contribution rules
 
-Status: Core model accepted; joining, arrears, waiver and reversal policy need M0 approval.
+Status: Core model accepted. Joining-month applicability is accepted in ADR-0005; arrears, waiver and reversal policy still require M0 approval.
 
 ## Obligations
-One family obligation per applicable calendar month. Initial rate ₹100 = 10,000 paise. January–December; constant-rate full-year baseline ₹1,200. Persist expected amount as snapshot so future policy changes do not rewrite history. Generate idempotently; unique familyId+year+month. Joining-month applicability is unresolved until M0.
+One family obligation per applicable calendar month. Initial rate ₹100 = 10,000 paise. January–December; constant-rate full-year baseline ₹1,200. Persist expected amount as snapshot so future policy changes do not rewrite history. Generate idempotently; unique familyId+year+month. For a family joining during a calendar year, the first obligation is the joining calendar month. Example: a family joining in July owes from July onward; January–June are not back-billed. This does not itself decide arrears for obligations validly raised after joining.
 
 ## Payment recording
 Every confirmed payment references a valid obligation and family, has positive integer paise, method, paidAt, server recordedAt, authenticated recorder, idempotency key, and unique receipt number. Enforce family scope and permission. Persist payment and audit event as one logical transaction.
