@@ -17,7 +17,9 @@ Current documentation branch: docs/m0-governance-workflows
 - Owner authority and role separation PR #6 merged.
 - Default no-penalty arrears decision PR #7 merged.
 - Least-privilege/privacy visibility PR #8 merged.
-- PR #10 was superseded by a clean documentation branch based on current main because its source branch diverged from main. The new PR will contain the consolidated M0 specifications.
+- PR #9 is merged (merge commit 3eb014dc7048f9446c3d0f5b114c9529218ac293).
+- PR #10 was closed as superseded because its source branch diverged from main.
+- PR #11 is open from docs/m0-governance-workflows, based directly on main, with the consolidated M0 specifications; checks are not yet present.
 - No application implementation, production member data or deployment exists.
 
 ## Owner-approved decisions
@@ -91,7 +93,7 @@ The owner identified the current Secretary and President. Personal names, contac
 
 ## Next actions
 
-1. Review the new consolidated M0 documentation PR and its checks; do not force merge or bypass safeguards.
+1. Review PR #11 and verify its diff/checks. Current lookup returned zero check runs and the repository has no .github/workflows directory on main; branch-protection status is inaccessible to the current GitHub integration. Do not treat this as a pass or merge without required safeguards.
 2. Keep appointment names, private contact details, consent evidence and confidential committee minutes outside the public repository.
 3. Complete the remaining M0 details above and obtain qualified Indian legal/accounting review.
 4. Do not import member data, collect identifiable photographs or deploy production financial workflows until M0 and later release gates pass.
