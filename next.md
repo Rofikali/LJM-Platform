@@ -54,9 +54,8 @@ The owner identified the current Secretary and President. Personal names, contac
 - Granular permissions cover each action from preparation to reconciliation.
 - Committee-reserved matters require decisions in meetings or documented Committee group discussions and a durable evidence reference.
 - Appointment route (election/hiring/Board or Whole Committee appointment) and record template are provisional recommendations; verify governing rules and actual instruments.
-- Privacy routing is provisional: Secretary first-line, President escalation.
+- Privacy routing is provisional: Secretary first-line, President escalation, pending formal designation and an official organization-controlled channel.
 - Retention periods remain unspecified; no fixed period or automatic deletion is assumed.
-- Interim privacy routing recommendation: Secretary first-line, President escalation, pending formal designation and official organization-controlled channel.
 
 ## Remaining M0 details
 
@@ -68,8 +67,7 @@ The owner identified the current Secretary and President. Personal names, contac
 6. Approve category-specific retention periods, legal holds, backup expiry and deletion delegation after legal/accounting review.
 7. Formally designate privacy/grievance contact and establish official channel.
 8. Finalize consent wording, guardian verification, publication channels, withdrawal and removal procedure.
-9. Confirm minimum family/person fields and verification process.
-10. Obtain qualified Indian legal/accounting review before live data.
+9. Obtain qualified Indian legal/accounting review before live data.
 
 ## New M0 specification documents
 
