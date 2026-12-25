@@ -1,72 +1,77 @@
 # M0 decision register
 
-Status: **In review — joining-month policy explicitly approved by the owner; remaining proposals are not approved organizational policy.**
+Status: In review — core contribution, privileged-login and governance authorities are owner-approved. Named-person role mapping, exact operating procedures, retention periods and numeric committee rules remain open.
 
-This register consolidates the decisions required before implementation. The owner/operator must explicitly approve, reject, or amend each proposal. No policy is considered accepted merely because a recommended default is documented here.
+This register separates owner-approved decisions from details that still require a formal organizational record. Do not treat an unspecified value as approved.
 
 ## Product surfaces
 
 | Surface | Decision | Status |
 |---|---|---|
-| Public website | First-class public surface: Home, About, Activities, Gallery, Contact, Privacy, Terms, Sign in | Accepted as product scope |
-| Member portal | Authenticated, family-scoped member experience; dues, payment history, receipts, family information and profile | Accepted as product scope |
-| Administration dashboard | Privileged operational experience for member/family administration, collections, reporting and audit | Accepted as product scope |
-| Visual direction | Two supplied screenshots describe member portal and admin dashboard; public-website reference image is sufficient for initial direction | Accepted as initial reference direction |
+| Public website | Home, About, Activities, Gallery, Contact, Privacy, Terms; restricted staff Sign in | Accepted |
+| Restricted staff console | Login for superuser, admin, treasurer and permissioned operator only | Accepted |
+| Member portal | No member/family login or authenticated member portal | Rejected / excluded |
+| Administration dashboard | Privileged operational experience for authorized staff | Accepted |
 
-Public content must never expose private family rosters, exact residential addresses, phone numbers, payment status, receipts, or administrative-only metrics by default. The public gallery may contain only approved media with a documented consent and removal process. All mutations require explicit server-enforced permissions and scope; viewers are read-only.
+Public pages are anonymously browseable but contain approved public content only. No private family rosters, exact addresses, phone numbers, payment status, receipts or administrative metrics are public by default.
 
 ## Decision ledger
 
-| ID | Topic | Recommended starting policy | Status / approval needed |
+| ID | Topic | Decision / control | Status |
 |---|---|---|---|
-| M0-01 | Accountable data owner and initial system administrator | The owner has designated themselves as the initial primary system administrator and accountable data owner for LJM. They may appoint additional administrators and treasurers. System administration and financial permissions remain separate capabilities, even if initially held by the same person. | **Accepted by owner — 2026-12-25** |
-| M0-02 | New family joining during year | Begin obligation in the joining calendar month; do not backdate earlier months. A family joining in July owes from July onward, with no January–June arrears for that year. | **Accepted by owner — 2026-12-25** |
-| M0-03 | Arrears policy | Provide an explicit policy setting with two options: (A) carry unpaid contributions forward indefinitely until paid or formally waived, with no interest or penalty; (B) penalty-enabled arrears, available only after the owner explicitly configures and approves its lawful calculation, effective date, limits, notice and waiver rules. Default is option A. Penalties must never be silently or automatically enabled. | **Default accepted by owner — 2026-12-25; optional penalty policy requires separate approval** |
-| M0-04 | Waiver / write-off | Only a designated governing authority may approve, with reason, amount, period, actor, timestamp and audit record. | **Proposed — authority and process approval** |
-| M0-05 | Family account invitations | Admin creates/invites; verify identity and relationship through an organization-approved process; grant only the specific family scope. No self-registration into a family. | **Proposed — owner approval** |
-| M0-06 | Payment recording | Authorized treasurer/collector records a payment only after receiving/confirming cash or matching UPI/bank evidence. Record method, received date, recorder and reference where available. | **Proposed — operator list and process approval** |
-| M0-07 | Payment reversal | Never delete or edit a confirmed payment. Record a reversal with reason and preserve original receipt/history. Require a second authorized approver for all reversals in the initial policy. | **Proposed — authority and dual-control approval** |
-| M0-08 | Receipt numbering / void | Use unique, non-reusable receipt numbers. Voids retain the original receipt and reason; no hard delete or number reuse. Restrict void authority and audit it. | **Proposed — numbering format and authority approval** |
-| M0-09 | Contribution-rate changes | Changes are prospective only, approved by the governing authority, with effective calendar month, recorded reason and immutable historical obligation snapshots. | **Proposed — authority and notice period approval** |
-| M0-10 | Retention | Define separate approved schedules for profile, financial, audit, session, media and backup data. Do not delete financial/audit history merely to satisfy profile closure; minimize/anonymize personal fields only under approved policy and applicable law. | **Open — schedule and legal review required** |
-| M0-11 | Privacy and grievance contact | Publish a named organizational contact/channel, grievance intake and escalation path before collecting real personal data. | **Open — owner must name and approve notice** |
-| M0-12 | Minimum family/person data and public/viewer visibility | Collect the minimum fields needed. Admin/superuser or explicitly permissioned accounts alone may perform create/update/modify/delete actions. Members and viewers are read-only within assigned scope. Anonymous public visitors see approved public content only. Optional directory fields may include display name, approved image and broad locality; exact home address, phone, family roster, receipts and payment status are private by default. Any public disclosure requires a documented purpose and appropriate notice/consent or organizational approval. | **Access-control principle accepted by owner — 2026-12-25; exact public field allowlist and consent process remain to be approved** |
+| M0-01 | Accountable data owner | Owner is initial primary system administrator and accountable data owner; may appoint admins, treasurers and permissioned operators. System and financial authority are separate. | Accepted — 2026-12-25 |
+| M0-02 | Joining during year | Obligation begins in joining calendar month; no earlier-month back-billing. | Accepted — 2026-12-25 |
+| M0-03 | Arrears | Unpaid contributions carry forward indefinitely until paid or formally waived; no interest, late fee, compounding or penalty. Optional penalty mode disabled pending separate approval. | Default accepted — 2026-12-25 |
+| M0-04 | Waiver / write-off | Superuser approves contribution waivers/write-offs. Preserve original obligation/payment history and audit the decision. | Authority accepted; workflow details open |
+| M0-05 | Family/person verification | Secretary or President verifies information before staff creates or materially changes an authoritative record. Record verifier, date, method/source category and outcome. | Authority accepted; procedure/minimum fields open |
+| M0-06 | Appointments and operators | Roles may be filled through election, hiring or appointment by the Board/Whole Committee, as applicable to the office and governing rules. Each appointment needs recorded authority, role, term, effective date and delegated scope. Accounting operators remain accounting-only. | Appointment routes accepted; individual role mapping/scope register remains private and incomplete |
+| M0-07 | Daily accounting and bill payment | Secretary or President are the designated organizational authorities for daily-expense recording oversight, cheque-signing authority and bill-payment authorization, subject to the actual committee resolution and bank mandate. Record preparer, payee, purpose, evidence, payment method, approver and reconciliation. Exact signing combination, limits and whether either may act alone must match the approved bank mandate; do not infer from title. | Role direction accepted; operational limits/bank mandate evidence open |
+| M0-08 | Payment confirmation/reversal/reconciliation | Treasurer(s) lead payment confirmation and reconciliation. Secretary or President provide oversight. A payment reversal requires separate approval by the Secretary or President; preserve original transaction, reason, evidence and immutable audit. No self-approval. | Separate approval requirement accepted; exact partial/full and emergency workflow open |
+| M0-09 | Receipts | Secretary or President may issue, correct and void receipts. Either may independently perform correction or void, with explicit permission and a reason/audit trail. Use unique, non-reusable numbers; preserve original receipt. | Independent authority accepted; detailed exception handling open |
+| M0-10 | Rate changes | Whole Committee approval required before a contribution-rate change. Record decision evidence/minutes, approved amount, reason and prospective effective calendar month. | Whole Committee authority accepted; numeric quorum, voting threshold and notice/evidence rules must be stated in governing committee rules |
+| M0-11 | Retention/deletion | Conduct annual category-based retention review; no automatic annual deletion. Permanent deletion authority may be Whole Committee or Secretary/President under a formally approved delegation and category policy. Record request, review, authorization, reason, affected records and audit evidence. End-user restore remains deferred. | Annual review and authority options accepted; exact category periods, delegation boundary and legal holds open |
+| M0-12 | Privacy/grievance contact | Secretary or President may serve as the official privacy/grievance contact, or a specific person may be designated. Publish only verified official organization-controlled contact details. | Authority options accepted; named contact and official channel to be confirmed |
+| M0-13 | Public content/gallery | Publish approved organizational content only. Final approval for public photographs rests with the Secretary or President. Obtain and retain documented consent/permission appropriate to the subject and purpose before publication; record asset, consent basis, approver, channels, date and removal route. Avoid identifiable children by default; where genuinely necessary, require parent/guardian authorization and heightened review. | Secretary/President approval authority accepted; detailed consent form, scope, withdrawal and removal procedure open |
+| M0-14 | Login eligibility | Only superuser, admin, treasurer and permissioned operator accounts may log in. No member, family, viewer, auditor or public-user login and no public self-registration. | Accepted — 2026-12-25 |
 
-## Financial invariants already accepted
+## Named appointment information — private register only
 
-- Contribution unit: family, not individual.
-- Initial contribution: ₹100 per family per applicable month (10,000 paise).
-- Contribution year: January–December.
-- Full-year baseline at a constant rate: ₹1,200 per family.
-- Store money as integer paise.
-- One obligation per family per applicable year/month.
-- Multiple/partial payments are supported; payment status is derived from transactions.
+The name **Putul-Babu** was supplied for the appointment register. The specific office/role, appointment instrument, term, and accounting/system permissions have not yet been mapped. Do not infer that this person is Treasurer, Secretary, President, cheque signatory or an application administrator. Keep the name and appointment evidence in an access-restricted organizational register, not this public repository. Before account activation, verify identity and record the formal appointment and exact permissions.
+
+## Accepted financial invariants
+
+- Family is the contribution unit; initial rate ₹100 per family per applicable month.
+- Calendar year January–December; constant-rate full-year baseline ₹1,200.
+- Money is integer paise; one obligation per family/year/month.
+- Joining-month commencement; no earlier-month back-billing.
+- Multiple/partial payments supported; status derived from transactions.
 - Excess payment remains unallocated credit until explicitly allocated.
-- Default arrears policy: unpaid obligations carry forward indefinitely until paid or formally waived; no interest or penalty. A penalty-enabled policy is an optional, explicitly configured alternative and is off by default.
-- Confirmed payments are immutable; corrections are reversals/adjustments with audit history.
-- A receipt documents the recorded transaction; it is not proof of bank settlement by itself.
+- Unpaid contributions carry forward indefinitely until paid or formally waived; no penalty by default.
+- Confirmed payments are immutable; corrections use reversal/adjustment records with audit.
+- A receipt documents a recorded transaction; it is not independent proof of bank settlement.
 
-## Public website acceptance criteria
+## Privacy and publication baseline
 
-- Public pages are accessible without login and contain approved public information only.
-- Member and admin routes require authentication; server APIs enforce permission and family scope on every request.
-- No private member directory, family roster, exact address, phone number, dues status, payment history, receipt or admin metric is public by default. Any optional public directory must use a separately approved field allowlist and publication/consent process.
-- Gallery images require documented approval/consent and a removal process.
-- Contact form submissions are validated, abuse-controlled and covered by the privacy notice.
-- Responsive, keyboard-accessible navigation and forms; meaningful page titles and metadata.
-- Use synthetic data in demos and tests.
+- Public site is anonymous-read-only and displays approved organizational content only.
+- No public personal directory or individual payment-status disclosure.
+- Family/person and financial records are restricted to eligible staff with exact permissions and scope.
+- Public image publication requires prior Secretary or President approval and a documented permission/consent basis, purpose, publication scope and removal route.
+- Privacy contact may be Secretary, President or a specifically designated person; publish only verified official contact details.
 
 ## M0 exit gate
 
 M0 is complete only when:
-1. The initial accountable data owner and primary system administrator are designated by the owner (M0-01 accepted); any additional operators and their scoped permissions are recorded before access is granted.
-2. All remaining open/proposed policy decisions above are explicitly approved or replaced with an approved alternative. M0-02 is already approved.
-3. Privacy notice, grievance contact, retention schedule and minimum data fields are approved before real data collection.
-4. Payment, reversal, receipt and access-control authority are unambiguous.
-5. The approved decisions are reflected in the relevant ADRs and product/payment/security documentation.
+1. Accountable data owner and privileged login boundary are documented.
+2. Named appointments, office mapping, terms and exact accounting/system permission scopes are recorded privately.
+3. Daily expense, cheque-signing, bill-payment, payment reversal and receipt procedures are documented against actual committee resolutions and bank mandates.
+4. Whole Committee quorum, numeric voting threshold, notice and evidence/minute rules are recorded.
+5. Retention periods by category, permanent-deletion delegation, legal holds and backup expiry are approved after legal/accounting review.
+6. Privacy/grievance contact and official channel are confirmed.
+7. Minimum data fields, public content allowlist, photo consent, approval and removal procedures are approved.
+8. Decisions are reflected in ADRs, product, RBAC, payment and privacy documents.
 
-Until then: documentation and synthetic prototypes only. Do not implement live financial workflows, import member data, collect photographs, or deploy a production service.
+Until then, use documentation and synthetic prototypes only. Do not import live member data, collect real photographs or deploy production financial workflows.
 
 ## Approval record
 
-Record each decision with approver role/name, date, exact decision, effective date (where relevant), and evidence/reference. Do not store sensitive personal information in this public repository. If formal approval records are private, store only a non-sensitive reference and decision summary here.
+Record approver role, date, exact decision, effective date where relevant, and evidence/reference. Do not put private member details, personal contact information, confidential committee minutes, or named appointment records in this public repository.

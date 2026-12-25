@@ -1,68 +1,79 @@
 # Roles and access control
 
-Status: Owner-approved initial authority model; detailed operational grants and reversal/void dual-control rules remain subject to M0 approval.
+Status: Owner-approved privileged-only authentication and governance authority boundaries. Individual appointment records and exact permission grants remain private M0 requirements.
 
-## Roles
-- super_admin: system governance, bootstrap and appointment of additional administrators/treasurers; must not implicitly receive financial approval authority merely by being a system administrator.
-- admin: approved family/person operations and reports.
-- treasurer: record/reconcile payments and receipts.
-- family_admin: update permitted profile details and approved family invitations within own family.
-- member: read permitted family data, obligations, payments and receipts.
-- viewer: explicit read-only scope.
+## Authentication eligibility
 
-Use permissions plus family-scoped FamilyAccess. Role grants capability; FamilyAccess scopes records. No self-assigned roles or public privilege-granting registration.
+Only four account categories may authenticate: superuser, admin, treasurer and permissioned operator. No member, family, family-admin, viewer, auditor or public-user login; no public self-registration. Public visitors browse approved public pages without an account. Family/person records do not create accounts or access rights.
+
+## Authority matrix
+
+| Operation | Authorized role / boundary |
+|---|---|
+| System configuration and privileged account appointment/revocation | Superuser; admin only if separately granted |
+| Contribution waiver/write-off approval | Superuser only |
+| Verify family/person information | Secretary or President |
+| Create/update family/person records | Eligible staff with explicit permission; record prior verification by Secretary or President |
+| Daily expense recording oversight, cheque signing and bill-payment authorization | Secretary or President within formal committee resolution and bank mandate; technical execution requires explicit permission and audit |
+| Accounting operations by delegated operators | Treasurer or permissioned operator with explicit accounting-only permission and scope |
+| Record/confirm received contribution payment | Treasurer with payments.record/confirm and scope |
+| Reconcile cash/UPI/bank records | Treasurer with payments.reconcile; Secretary/President oversight |
+| Initiate payment reversal | Treasurer with payments.reverse.request |
+| Approve payment reversal | Secretary or President, separately from initiator; no self-approval |
+| Issue/correct/void receipts | Secretary or President; either may independently correct or void with explicit permission, reason and audit |
+| Change contribution rate | Whole Committee approval; staff configures only after approval evidence is recorded |
+| Permanent deletion of eligible records | Whole Committee or Secretary/President only within formally approved delegation and retention policy |
+| Privacy/grievance contact | Secretary, President or specifically designated person |
+| Approve public photographs | Secretary or President; documented consent/permission and publication scope required |
+| Export financial/member data | Explicit export permission, minimum scope and audit |
+
+An office title alone does not grant a technical permission. Each person must have an eligible account, explicit permission, appropriate scope and active appointment. Election, hiring or Board/Whole Committee appointment may establish an office or engagement, but the appointment instrument, term and delegated powers must be recorded. If an office-holder does not have an eligible account, an eligible operator may execute only a documented decision within granted permissions; never use shared credentials.
+
+## Named appointments
+
+A name has been supplied for the private appointment register, but its role mapping and permission scope are not established in this public document. Keep names, appointment evidence, terms and personal contact details in an access-restricted register. Do not grant permissions based on an unverified name or office title.
+
+## Treasurer and permissioned-operator boundary
+
+For the current phase, permissioned operators are limited to accounting-related tasks. Example grants, individually assigned:
+- payments.read
+- payments.record
+- payments.confirm
+- payments.reconcile
+- receipts.read
+- reports.financial.read
+
+Do not implicitly grant reversal approval, receipt void, role assignment, system management, settings management or unrestricted export. Record each appointment and scope in a private register.
 
 ## Permission vocabulary
-system.manage; users.read/create/update/suspend; roles.read/assign; families.read/create/update/archive; persons.read/create/update/deactivate; family_access.manage; obligations.read/generate; payments.read/record/reverse/reconcile; receipts.read/issue/void; reports.read/export; audit.read; settings.manage; backups.manage.
 
-## Baseline
-Super Admin: system.manage, user/role administration, security configuration and operator appointment; strong authentication and audit. Financial permissions are granted separately and explicitly, not inherited automatically.
-Admin: family/person operations, approved invitations and reports; no unreviewed payment reversal or audit mutation.
-Treasurer: payments, reconciliation, receipts and financial reports; no role administration.
-Family Admin: permitted updates/invitations for assigned family; no global reports or payment recording by default.
-Member: own authorized family and account settings.
-Viewer: explicit read-only scope.
+system.manage; users.read/create/update/suspend; roles.read/assign; families.read/create/update/archive; persons.read/create/update/deactivate; obligations.read/generate; payments.read/record/confirm/reconcile/reversal.request/reversal.approve; expenses.read/record; bills.read/record/approve/pay; cheques.prepare/sign; receipts.read/issue/correct/void; reports.read/export; audit.read; settings.manage; backups.manage; data.retention.review; data.delete.request; data.delete.approve; media.read/approve/publish/remove.
 
 ## Mandatory request checks
-Authenticate; check account/session; check permission; verify family scope; verify target belongs to scope; validate state transition; audit mutation. Never trust familyId supplied by client. Prevent IDOR/BOLA and privilege escalation. Use non-enumerating denials where appropriate.
 
-## Owner-approved authority model
-- The initial owner-designated primary system administrator is the accountable system operator and data owner.
-- This administrator may appoint additional administrators and treasurers.
-- System administration and financial operations are separate permission domains. A system administrator does not automatically become a treasurer or financial approver.
-- Each appointment must identify the person/account, role, scope, grantor, effective time and review/revocation path; all grants and changes are audited.
-- No public self-registration or self-granting of privileged roles.
+Authenticate active eligible account; validate session; check exact permission; verify resource scope; verify target belongs to scope; validate state transition; audit mutation. Never trust client-supplied role, permission, familyId or approver identity. Deny by default; prevent IDOR/BOLA and privilege escalation.
 
-## Separation of duties
-The owner-approved separation between system administration and financial authority is mandatory. Role combinations and dual approval for reversals, receipt voids, role elevation and backup export remain M0 decisions. Where dual approval is required, the second approver must be a distinct account; one person cannot approve the same action twice.
+## Financial and governance controls
 
+- Superuser approves waivers/write-offs; preserve original obligation and payment history.
+- Treasurer leads contribution payment recording and reconciliation; Secretary or President provide oversight.
+- A payment reversal requires a separate Secretary or President approval; the initiator cannot approve their own reversal.
+- Secretary or President may independently issue/correct/void receipts, subject to explicit permission; preserve original receipt, reason, actor and timestamp.
+- Daily expense, cheque and bill-payment actions must match formal committee resolutions and the bank's current signatory mandate. Do not infer cheque-signing authority from application role.
+- Rate changes require Whole Committee approval evidence and prospective effective date.
+- Permanent deletion requires Whole Committee or Secretary/President authority within a documented delegation, category schedule and legal-hold check.
+- Public photographs require Secretary or President final approval and documented consent/permission basis.
+- System administration does not imply financial authority; Treasurer does not imply system/role administration.
+- Audit role grants, approvals, financial operations, receipt actions, deletion and public-media publication.
 
-## Owner-proposed access model: least privilege and read-only viewers
+## Field-level visibility
 
-All create, update, modify, delete/archive, approval, payment, receipt, export and settings operations require an authenticated account with the exact permission for that operation and the applicable resource scope. There is no blanket "member can edit" capability.
+Public visitors see approved organizational content only. Family/person details, addresses, contacts, family links, payment status, amounts, receipts, references and audit data are restricted to eligible staff with exact permissions and scope. No public directory or payment-status badge.
 
-- **Primary superuser / system administrator:** manages system configuration, security, user and role administration, and appointment/revocation of operators. Financial permissions remain separate and must be explicitly granted.
-- **Admin:** can perform only the CRUD and management actions explicitly granted to that account. Global scope is not implied by the role label.
-- **Permissioned operator:** receives narrowly scoped permissions (for example, families.create, persons.update, payments.record) and only the family/region/resource scope required.
-- **Treasurer/collector:** financial operations only where explicitly granted; no automatic system or role administration.
-- **Member/family account:** read-only access to its own authorized family records by default. Any profile self-service edit must be a separately granted, field-limited permission.
-- **Viewer/auditor:** read-only access to explicitly assigned records and fields; no create, update, delete, payment, receipt-void, role, settings, or export permission unless a separate export permission is granted.
-- **Anonymous public visitor:** can read only the approved public website and explicitly published public records. No account or private API access.
+## Retention and deletion
 
-### Field-level visibility classes
+Annual review is required; this is not automatic annual deletion. Retain records where legal/accounting/dispute/security requirements or continuing purpose requires it. Deletion must be permission-gated, category-aware, previewed, reason-coded and audited. The approving authority is Whole Committee or Secretary/President under a formally documented delegation. Restore is deferred and unavailable in the current release.
 
-1. **Public content:** approved organization information and approved public gallery media.
-2. **Public directory (optional, off by default):** only records explicitly approved for publication. Candidate fields: display name, approved image, and broad locality/area. Exact residential address and phone number are excluded by default.
-3. **Authenticated viewer/member fields:** only the fields explicitly authorized for the viewer's assigned scope. Payment status (paid, unpaid, partially paid) is financial personal information and is not public by default.
-4. **Restricted administrative/financial fields:** exact address/contact, full family roster, obligation ledger, payment amount, receipts, bank/UPI references, audit events and private notes. Visible only to explicitly permissioned roles.
+## Enforcement
 
-Public publication of a person's name, image, locality, or payment status requires a documented purpose and appropriate notice/consent or organizational approval. A public payment-status badge must not be enabled by default. Prefer aggregate, non-identifying public collection summaries where public transparency is needed.
-
-### Enforcement requirements
-
-- Enforce permissions and field-level projections in server APIs; do not fetch private fields and merely hide them in the UI.
-- Deny by default. Missing permission or missing scope means no access.
-- List, detail, search, export, image/media and report endpoints must apply the same scope and field filters.
-- Never treat a hidden button, route middleware, obscure URL or client-supplied role/family ID as authorization.
-- Audit privileged mutations, permission grants/revocations, financial actions and changes to public visibility.
-- Public and viewer experiences must not reveal private records through counts, search suggestions, error messages, URLs, metadata, cached responses or image paths.
+Enforce authentication eligibility, permissions, scope and field projection in server APIs. Apply identical scope checks to list, detail, search, export, media and reports. UI hiding is not authorization. Public endpoints, caches, metadata and errors must not leak private records.

@@ -1,38 +1,59 @@
 # Product specification
 
-Status: Product direction accepted; operational policies require M0 approval.
+Status: Product direction, privileged-only login boundary and core governance authorities accepted. Detailed operating limits, committee rules, retention periods and legal/privacy decisions remain M0 gates.
 
 ## Purpose
-LJM (Lokampur Jame Masjid) manages families and people, family-scoped access, monthly family contributions, receipts, collection reports and auditable administrative changes.
+
+LJM (Lokampur Jame Masjid) manages internal family/person records, privileged staff access, family contributions, receipts, collection and expense reports, public organizational information and auditable administration.
 
 ## Confirmed decisions
-- Family is the financial unit.
-- One obligation per applicable family per calendar month.
-- Initial amount ₹100/month/family (10,000 paise); full-year constant-rate baseline ₹1,200.
-- Calendar year January 1–December 31.
-- Multiple people belong to one family; person, family and login account are separate records.
-- Administrators and authenticated members use the platform. Only superuser/admin or accounts with explicit permissions may create, update, modify, delete/archive, approve, record payments, issue/void receipts, export, or change settings. Members/viewers are read-only by default and scoped to authorized records. Anonymous visitors see approved public content only.
-- Initial server-side JSON storage behind repository interfaces.
-- Modular monolith: Nuxt 4, Vue 3, TypeScript, Tailwind, Nitro.
-- Vitest and Playwright.
 
-## Roles/stakeholders
-Super Admin, Admin, Treasurer/Collector, Family Admin, Member, Viewer/Auditor. Final authority and separation of duties require M0 approval.
+- Family is the financial unit; ₹100 per family per applicable month; January–December calendar year.
+- Joining month starts the obligation; no earlier-month back-billing.
+- Unpaid contributions carry forward indefinitely until paid or formally waived; no interest or penalty by default.
+- Only superuser, admin, treasurer and permissioned operator accounts may log in. No member/family/viewer/auditor/public-user login, public self-registration or member portal.
+- Family/person information is verified by Secretary or President before authoritative creation/change.
+- Superuser approves contribution waivers/write-offs.
+- Treasurer leads contribution payment confirmation and reconciliation; Secretary or President provide oversight.
+- Payment reversals require separate approval by Secretary or President; no self-approval.
+- Secretary or President may independently issue, correct and void receipts.
+- Secretary or President are designated authorities for daily-expense oversight, cheque signing and bill-payment authorization, subject to formal committee resolutions and the actual bank mandate.
+- Whole Committee approval is required for contribution-rate changes; numeric quorum and voting threshold must be recorded in committee rules.
+- Permissioned operators are limited to accounting-related tasks for the current phase and receive only explicit permissions/scope.
+- Annual retention review is required; no automatic annual deletion. Permanent deletion may be approved by Whole Committee or Secretary/President within a documented delegation. End-user restore is deferred.
+- Secretary or President, or a specifically designated person, may serve as official privacy/grievance contact.
+- Secretary or President has final approval authority for public photographs, with documented consent/permission and removal controls.
+- Public visitors browse approved public content without an account.
+- Every action requires server-side authorization, exact permission and resource scope.
+
+## Roles and authentication
+
+Superuser manages system governance and approves waivers/write-offs; Admin has explicitly granted administrative capabilities; Treasurer has explicitly granted financial capabilities; Permissioned operator has narrow accounting-related permissions for the current phase. Office titles do not automatically grant technical permissions. Appointments may be through election, hiring or Board/Whole Committee appointment as appropriate to the governing rules. Record the instrument, role, term, effective date and exact scope privately. Do not place personal appointment details in the public repository.
 
 ## Scope
-Public pages: Home, About, Activities, Gallery, Contact, Privacy, Terms, Login. Optional public directory is off by default and requires a separately approved field allowlist and publication/consent process.
-Private admin: dashboard, families, persons, obligations, payments, receipts, reports, users, roles, audit, settings.
-Member portal: family overview, permitted people, obligations, payments, receipts, profile and security.
-Core features: authentication, family-level authorization, partial/multiple/full/advance payments, reversals, receipts, monthly/annual reporting, audit, backups.
+
+Public pages: Home, About, Activities, Gallery, Contact, Privacy, Terms and restricted staff Sign in.
+Private staff console: dashboard, families, persons, obligations, payments, expenses, bills, cheques, receipts, reports, users, roles, audit, settings.
+No member portal or authenticated family experience.
+
+Core features: privileged authentication, staff-managed family records, family obligations, partial/multiple contribution payments, expense recording, bill payment and reconciliation, reversal workflow, receipts, annual retention review and audited deletion for eligible records.
+
+## Retention and media
+
+Annual retention review; no blanket annual deletion. Category-specific periods require legal/accounting review. Permanent deletion is authorized by Whole Committee or Secretary/President within a formally approved delegation and subject to legal holds. User-facing restore/undelete is deferred and excluded from current scope. Public photographs require Secretary or President final approval, documented consent/permission and a removal process.
 
 ## Out of scope initially
-Payment gateway and automatic UPI settlement; public member/payment directory (unless a separately approved, privacy-reviewed minimal directory is introduced); general ledger/tax filing; native apps; microservices, Kubernetes, Redis, AI features, C/C++/Rust/native modules; multi-instance JSON persistence.
+
+Payment gateway and automatic UPI settlement; public member/payment directory; member/family login; public registration; end-user restore/undelete; native apps; microservices, Kubernetes, Redis, AI features, C/C++/Rust/native modules; multi-instance JSON persistence.
 
 ## Key journeys
-Create family → add people → grant approved account access → generate monthly obligations → record payments → issue receipts → member views own family data → reverse erroneous payment with reason → generate authorized reports.
+
+Eligible staff appointment → permissions/scope assigned → Secretary or President verifies family/person information → staff creates/maintains records → obligations generated → Treasurer records/confirms and reconciles contribution payment → Secretary or President issues/corrects/voids receipt → Secretary/President-approved reversal is recorded when required → authorized expense/bill workflow is completed under the bank mandate → reports generated → retention and deletion decisions audited.
 
 ## Success criteria
-No cross-family data leakage; integer paise; unique monthly obligations; idempotent payment writes; reversal traceability; audit coverage; verified restore; no PII/secrets in Git; all release gates passed.
+
+No unauthorized account can authenticate; no cross-scope leakage; integer paise; unique monthly obligations; idempotent payment writes; reversal traceability; expense/bill/cheque authorization evidence; audit coverage; annual retention review; no PII/secrets in Git; all release gates passed.
 
 ## M0 blockers
-Joining-month policy; arrears/waiver rules; family invitations; payment confirmation/reversal/receipt void authority; dual approval; rate change approval; retention; privacy contact and lawful organizational authority.
+
+Private appointment register and role mapping; verification minimum fields/procedure; daily expense, cheque and bill-payment limits/bank mandate; partial/full reversal and emergency workflow; committee numeric quorum/voting/evidence; retention periods/deletion delegation/legal holds; official privacy contact/channel; photo consent form and withdrawal/removal process; legal review.
