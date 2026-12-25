@@ -1,6 +1,6 @@
 # Privacy and data governance
 
-Status: Framework and recommended publication controls. Confirm official contact details, retention schedule and lawful authority before collecting real personal data. This document is not legal advice.
+Status: Framework and owner-approved governance authority options. Official contact details, category-specific retention periods and detailed consent/deletion procedures must be confirmed before collecting real personal data. This document is not legal advice.
 
 ## Data minimization and purpose
 
@@ -16,31 +16,32 @@ Only superuser, admin, treasurer and permissioned operator accounts may authenti
 
 Family/person records are internal administrative records. Exact home addresses, phone numbers, family rosters, payment status, payment amounts, receipts, bank/UPI references and private notes must never be public by default. Do not publish a public member directory, individual payment status, donor list or contribution history.
 
-Recommended public content: approved organization description/history, public event/activity announcements, general public contact/location information, official notices and non-identifying premises/activity images. Do not expose private individuals, contact details, financial data or security-sensitive information.
+Public content may include approved organization description/history, public event/activity announcements, general public contact/location information and official notices. Non-identifying premises/activity images are preferred. Do not expose private individuals, contact details, financial data or security-sensitive information.
 
-## Photographs and media
+## Photographs and media — owner-approved authority
 
-- Prefer non-identifying images of premises, objects, banners, facilities and activities photographed to avoid identifying individuals.
-- Obtain and retain documented permission from an identifiable adult before publishing their image where consent is the basis.
-- Do not publish identifiable images of children unless genuinely necessary and supported by documented parent/guardian authorization and a specific purpose; avoid by default.
-- Media release record: asset ID, purpose, approver, permission basis, date, intended channels, review/expiry date and removal route.
-- Recommended governance: Committee approves identifiable public media; Secretary maintains approval/consent register and executes publication/removal. Upload permission alone is not publication approval.
-- Provide a removal/contact process; restrict disputed content promptly while authority is checked.
+- Secretary or President has final approval authority for public photographs. Either office-holder may approve publication, subject to an active appointment and explicit system permission where an account action is required.
+- Obtain and retain documented consent/permission appropriate to the person, purpose and intended publication before publishing an identifiable person's image. Do not treat image upload or possession as consent to publish.
+- Avoid identifiable images of children by default. If publication is genuinely necessary, obtain documented parent/guardian authorization for the specific purpose and channels, and apply heightened review.
+- Record at minimum: asset ID, purpose, identifiable subjects/category, permission basis and evidence reference, approver, approval date, permitted channels, review/expiry date if applicable, withdrawal/contact route and removal status.
+- Verify that the person giving consent has authority; use a clear, understandable consent statement that specifies where the image will appear and how permission can be withdrawn.
+- Restrict disputed content promptly while the request and authority are checked. Maintain a removal log and remove content from controlled publication surfaces when approval is withdrawn or no longer valid.
+- Keep consent evidence and private subject details access-restricted; do not commit them or identifiable photographs to the public source repository.
 
 ## Privacy and grievance contact
 
-Recommended LJM arrangement:
-- Publish an official organization-controlled email and/or phone channel, not a staff member's private contact.
-- Name the Secretary as first-line contact for privacy questions, correction/deletion requests and grievances.
-- Escalate unresolved or sensitive complaints to the President or designated committee authority.
-- Publish actual details only after LJM creates, tests and formally approves them. Do not invent an email, phone or postal address.
+The owner has approved these role options: Secretary, President or a specifically designated person may serve as the official privacy/grievance contact. Before launch:
+- Formally designate the responsible person and effective term.
+- Establish and test an official organization-controlled email, phone or postal channel.
+- Publish only verified official contact details; do not publish a staff member's private contact without a documented decision and lawful basis.
+- Document intake, identity/authority verification, acknowledgement, routing, response, escalation and closure.
 - Do not assume a formal Data Protection Officer is required; applicability depends on legal status and applicable designations. Obtain qualified Indian legal advice if uncertain.
 
 ## Notice and legal framework
 
 Before real collection, publish a clear, standalone privacy notice explaining the responsible organization, data categories, specific purposes, processing/sharing, retention, safeguards, contact channel and how people may exercise applicable rights or raise grievances. Use understandable language. Record specific, informed, affirmative consent where consent is the legal basis.
 
-The Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025 have phased commencement. The Rules were notified in November 2025; substantial data-fiduciary duties are scheduled for a later commencement date. Until relevant provisions commence, assess other applicable Indian requirements, including the IT Act/SPDI framework where applicable. Confirm exact legal position, organizational status and obligations with a qualified Indian privacy/legal professional before launch. This project document is not a legal opinion.
+The Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025 have phased commencement. Confirm which provisions are in force at the time of launch, the responsible legal/organizational entity, and applicable Indian privacy and recordkeeping obligations with a qualified Indian privacy/legal professional. This project document is not a legal opinion.
 
 ## Retention, annual review and deletion
 
@@ -48,9 +49,10 @@ The Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025 have phased 
 - Annual review does not mean automatic annual deletion. For each category, decide retain, minimize/anonymize or delete based on purpose, applicable law, accounting obligations, disputes, security needs and legal holds.
 - Maintain separate schedules for family/person profiles, financial obligations/payments/receipts, committee approvals, audit/security logs, sessions, media/consent records and backups.
 - Do not delete financial records, receipts, approval evidence or audit trails merely because a calendar year ended or a profile closed where retention is required or reasonably necessary for accounting, legal claims, fraud prevention or disputes.
+- Permanent deletion may be approved by the Whole Committee or by the Secretary/President under a formally approved delegation. The delegation must define eligible categories, thresholds, evidence, exclusions and reporting back to the Committee. No deletion may override a legal hold or mandatory retention.
 - Eligible deletion must be authorized, previewed, reason-coded, dependency-checked and audited. Apply deletion to processors and relevant copies where required; backup expiry follows a documented schedule.
 - Restore is deferred: do not expose a restore feature or promise end-user undelete in the current release. Disaster-recovery backups are a separate control, not an end-user restore feature.
-- Exact retention periods and deletion approval roles require Indian legal/accounting review; do not invent a universal one-year period.
+- Exact retention periods by category, legal holds, and the delegation boundary require qualified Indian legal/accounting review and formal approval. Do not invent a universal one-year period.
 
 ## Sharing, security and incidents
 
@@ -58,4 +60,4 @@ No third-party analytics/AI sharing of member data by default. Exports are sensi
 
 ## Pre-production checklist
 
-Confirm responsible legal/organizational entity and authority; privacy notice and terms; minimum fields/purposes; official Secretary/President contact channel; retention schedule and deletion authority; media consent/removal process; staff appointment workflow; applicable-law review; backup/security/incident controls.
+Confirm responsible legal/organizational entity and authority; privacy notice and terms; minimum fields/purposes; designated privacy contact and official channel; category-specific retention schedule and deletion delegation; media consent, approval and removal process; staff appointment workflow; applicable-law review; backup/security/incident controls.
