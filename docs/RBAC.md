@@ -27,7 +27,7 @@ Only four account categories may authenticate: superuser, admin, treasurer and p
 | Approve public photographs | Secretary or President; documented consent/permission and publication scope required |
 | Export financial/member data | Explicit export permission, minimum scope and audit |
 
-An office title alone does not grant a technical permission. Each person must have an eligible account, explicit permission, appropriate scope and active appointment. Election, hiring or Board/Whole Committee appointment may establish an office or engagement, but the appointment instrument, term and delegated powers must be recorded. If an office-holder does not have an eligible account, an eligible operator may execute only a documented decision within granted permissions; never use shared credentials.
+An office title alone does not grant a technical permission. Each person must have an eligible account, explicit permission, appropriate scope and active appointment. Provisional appointment routes (election, hiring or Board/Whole Committee appointment) must be confirmed against governing rules before use. The actual appointment instrument, term and delegated powers must be recorded. If an office-holder does not have an eligible account, an eligible operator may execute only a documented decision within granted permissions; never use shared credentials.
 
 ## Named appointments
 
