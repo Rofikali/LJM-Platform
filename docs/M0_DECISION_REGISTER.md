@@ -36,7 +36,7 @@ Public pages are anonymously browseable but contain approved public content only
 
 ## Named appointment information — private register only
 
-The name **Putul-Babu** was supplied for the appointment register. The specific office/role, appointment instrument, term, and accounting/system permissions have not yet been mapped. Do not infer that this person is Treasurer, Secretary, President, cheque signatory or an application administrator. Keep the name and appointment evidence in an access-restricted organizational register, not this public repository. Before account activation, verify identity and record the formal appointment and exact permissions.
+The owner has identified the current office-holders for the private appointment register: Putul-Babu — Secretary; Mobin-Da — President. Their names and role mapping are intentionally kept out of this public repository. The appointment route (election, hiring or Board/Whole Committee appointment), supporting instrument, term/effective dates, and exact accounting/system permissions still need to be recorded privately. Do not infer cheque-signing or application permissions from the office title alone. Before account activation or financial authority is relied on, verify the formal appointment and the current bank mandate.
 
 ## Accepted financial invariants
 
