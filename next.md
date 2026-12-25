@@ -1,12 +1,12 @@
 # Durable checkpoint — LJM Platform
 
-Updated: 2026-12-25 — M0 workflow specification expansion
+Updated: 2026-12-25 — owner-directed M0 decisions follow-up
 
 ## Repository
 
 https://github.com/Rofikali/LJM-Platform  
 Default branch: main  
-Current documentation branch: docs/m0-governance-workflows
+Current documentation branch: docs/m0-owner-decisions-followup (new owner-directed follow-up)
 
 ## Verified repository state before this checkpoint update
 
@@ -19,13 +19,13 @@ Current documentation branch: docs/m0-governance-workflows
 - Least-privilege/privacy visibility PR #8 merged.
 - PR #9 is merged (merge commit 3eb014dc7048f9446c3d0f5b114c9529218ac293).
 - PR #10 was closed as superseded because its source branch diverged from main.
-- PR #11 is open from docs/m0-governance-workflows, based directly on main, with the consolidated M0 specifications; checks are not yet present.
+- PR #11 was merged at `dd74d40fe73ded4cb649db1aec80987ce916f181` on 2026-12-25. Its 18-file documentation-only change is now on main. The earlier checkpoint incorrectly described it as open; this has been corrected.
 - No application implementation, production member data or deployment exists.
 
 ## Owner-approved decisions
 
 - Family is the contribution unit; ₹100 per family per applicable month; January–December calendar year.
-- A family joining in a month begins owing from that month; no earlier-month back-billing.
+- A family's obligation and contribution history begin in its joining calendar month, not the organization's original start date and not its first payment date; no earlier-month back-billing.
 - Unpaid contributions carry forward indefinitely until paid or formally waived; no interest, late fee, compounding or penalty by default.
 - Owner is initial primary system administrator and accountable data owner.
 - Only superuser, admin, treasurer and permissioned operator accounts may log in; no member/family/viewer/auditor/public-user login or public registration.
@@ -35,12 +35,12 @@ Current documentation branch: docs/m0-governance-workflows
 - Payment reversals require separate approval by Secretary or President; no self-approval.
 - Secretary or President may independently issue, correct and void receipts.
 - Cash and UPI are the only supported payment methods; cheque workflows are excluded.
-- Expense operations use separate prepare/record/submit/review/approve/execute/reconcile permissions.
+- Expense operations use separate prepare/record/submit/review/approve/execute/reconcile permissions. Only the Secretary and President may authorize expenses; other account categories do not gain approval authority by default.
 - Committee-reserved actions require a recorded Committee decision; individual technical permission cannot bypass it.
 - Whole Committee approval is required for contribution-rate changes; quorum and voting threshold apply, but numeric values and procedure are not yet recorded.
 - Annual retention review is required; no automatic annual deletion. Permanent deletion may be approved by Whole Committee or Secretary/President within formal delegation; exact periods remain open.
-- Secretary, President or a specifically designated person may serve as privacy/grievance contact.
-- Secretary or President has final approval authority for public photographs, with documented consent/permission and removal controls.
+- Proposed privacy routing is Secretary first-line and President escalation; formal designation and an organization-controlled channel remain pending.
+- Secretary or President has final approval authority for public photographs. Owner directed proceeding with documented consent/permission, purpose/channel limitation, child-safety defaults and withdrawal/removal controls as the M0 drafting baseline.
 - Permissioned operators are limited to accounting-related work for the current phase.
 - Public site is anonymously browseable for approved public content only.
 
@@ -56,6 +56,16 @@ The owner identified the current Secretary and President. Personal names, contac
 - Appointment route (election/hiring/Board or Whole Committee appointment) and record template are provisional recommendations; verify governing rules and actual instruments.
 - Privacy routing is provisional: Secretary first-line, President escalation, pending formal designation and an official organization-controlled channel.
 - Retention periods remain unspecified; no fixed period or automatic deletion is assumed.
+
+## Owner direction recorded on 2026-12-25
+
+- Appointment method, instrument, term/effective dates and individual grants: use the proposed private-register model as a provisional recommendation; owner will revise it later.
+- Expense authorization: only Secretary and President. Whether either can approve alone or joint approval is required for particular categories remains unspecified.
+- Committee procedure: proceed with the documented meeting/group-discussion protocol as a proposed baseline; formal quorum/voting/notice/electronic-validity rules still need organizational confirmation.
+- Retention: proceed with category-based review framework; exact periods and deletion/backup rules remain subject to legal/accounting review and formal approval.
+- Privacy contact: proposed Secretary-first-line, President-escalation routing; formal designation and official organization-controlled channel remain pending.
+- Public media: proceed with documented consent, purpose/channel controls, child-safety defaults and withdrawal/removal framework; final wording and operational details remain pending.
+- Contribution history: starts from the family's joining calendar month, regardless of when its first payment is received.
 
 ## Remaining M0 details
 
@@ -91,7 +101,7 @@ The owner identified the current Secretary and President. Personal names, contac
 
 ## Next actions
 
-1. Review PR #11 and verify its diff/checks. Current lookup returned zero check runs and the repository has no .github/workflows directory on main; branch-protection status is inaccessible to the current GitHub integration. Do not treat this as a pass or merge without required safeguards.
+1. Review the merged PR #11 documentation baseline and add/verify a minimal documentation CI gate before implementation PRs. Do not treat absent checks as passing; branch-protection settings remain unverified.
 2. Keep appointment names, private contact details, consent evidence and confidential committee minutes outside the public repository.
 3. Complete the remaining M0 details above and obtain qualified Indian legal/accounting review.
 4. Do not import member data, collect identifiable photographs or deploy production financial workflows until M0 and later release gates pass.
