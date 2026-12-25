@@ -53,6 +53,7 @@ The M0/M1 branches now align:
 - docs/DATA_MODEL.md — no Person-per-member entity; adds Committee term and explicit delegation concepts.
 - docs/ARCHITECTURE.md and docs/PRODUCT_SPEC.md — align product scope, governance and retention with owner direction.
 - docs/RETENTION_SCHEDULE.md — no automatic deletion/expiry; explicit Committee/Secretary/President instruction and legal-hold checks.
+- docs/PRIVACY.md — aligns data minimization and deletion authority with the same retain-by-default instruction rule.
 - docs/ROADMAP.md, docs/API_SPEC.md, docs/JSON_STORAGE.md and docs/REPOSITORY_STRUCTURE.md — remove person-roster/member-portal assumptions.
 - docs/M1_FOUNDATION_PLAN.md — records M1 constraints and acceptance criteria.
 - README.md and next.md — corrected product description and durable checkpoint.
