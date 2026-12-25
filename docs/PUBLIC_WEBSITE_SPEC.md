@@ -1,60 +1,59 @@
 # Public Website Specification
 
-Status: required product surface; scope to be refined during M0/M1.
+Status: Owner-approved product boundary. LJM has a public website and a restricted staff console only. There is no authenticated member portal.
 
 ## Objective
 
-LJM includes a public-facing website in addition to the authenticated member portal and private administration dashboard. The public website explains the organization, its purpose, activities, membership/contact process, and governance information. It must not expose private member records or financial data.
+The public website explains the organization, its purpose, activities, public notices and approved contact process. It must not expose private family/HOF records or financial data.
 
 ## Initial information architecture
 
-- **Home** — concise introduction, purpose, key information, and clear navigation to public pages.
-- **About** — organization background, objectives, governance overview, and responsible contact.
-- **Activities / News** — approved public updates and events; no private member information.
-- **Gallery** — explicitly approved public photographs only, with consent and removal process.
-- **Contact** — public contact channels and a controlled enquiry workflow.
-- **Privacy** — plain-language privacy notice, data categories, purposes, retention, rights, and contact.
-- **Terms** — site and portal usage terms, limitations, and acceptable-use rules.
-- **Sign in** — entry point to the authenticated member portal; must not reveal whether a phone number or account exists.
+- **Home** — concise introduction, purpose, key information and navigation.
+- **About** — organization background, objectives and governance overview.
+- **Activities / News** — approved public updates and events; no private family information.
+- **Gallery** — explicitly approved public photographs only, with documented permission and removal process.
+- **Contact** — verified public contact channels and controlled enquiry workflow.
+- **Privacy** — plain-language privacy notice, data categories, purposes, retention and contact.
+- **Terms** — public website usage terms and acceptable-use rules.
+- **Staff sign-in** — entry point for eligible privileged staff only. It must not reveal whether a username/account exists.
 
 ## Product surfaces and boundaries
 
-1. **Public website** — public, SEO-friendly content; no authentication required for approved public pages.
-2. **Member portal** — authenticated and family-scoped; members see only records permitted by their role.
-3. **Administration dashboard** — authenticated, privileged, server-authorized; all actions audited.
+1. **Public website** — anonymous, SEO-friendly content; no authentication required for approved public pages.
+2. **Restricted staff console** — authenticated and server-authorized for Superuser, Admin, Treasurer and explicitly permissioned Operator accounts only.
+3. **No member portal** — no family/member login, member self-service, public registration or authenticated family experience.
 
-These surfaces may share a Nuxt application and design system, but must have distinct layouts, route access policies, data-fetching rules, and authorization tests. Hiding a menu item or protecting a route only in client middleware is not authorization; enforce access on the server for every protected operation.
+These surfaces may share a Nuxt application and design system, but public and staff layouts must have distinct route access policies, data-fetching rules and authorization tests. Hiding a menu item or protecting a route only in client middleware is not authorization; enforce access on the server for every protected operation.
 
 ## Quality requirements
 
 - Responsive layouts and accessible navigation/forms.
-- Semantic HTML, keyboard support, visible focus, and adequate contrast.
-- Page titles, descriptions, canonical URLs, sitemap, robots policy, and social metadata where appropriate.
+- Semantic HTML, keyboard support, visible focus and adequate contrast.
+- Page titles, descriptions, canonical URLs, sitemap, robots policy and social metadata where appropriate.
 - Public content must be reviewed and approved before publication.
-- No private member directory, family roster, dues ledger, payment receipt, phone number, or administrative metric may be exposed publicly.
-- Gallery media requires documented approval/consent and a removal process.
-- Contact forms require server-side validation, abuse controls, and a privacy notice.
+- No private family roster, HOF contact detail, dues ledger, payment receipt or administrative metric may be exposed publicly.
+- Gallery media requires documented approval/permission and a removal process.
+- Contact forms require server-side validation, abuse controls and a privacy notice.
 - Use synthetic data in development and test environments.
 
 ## Initial route map
 
-- `/` — Home
-- `/about`
-- `/activities`
-- `/gallery`
-- `/contact`
-- `/privacy`
-- `/terms`
-- `/login`
-- `/portal/**` — authenticated member area
-- `/admin/**` — privileged administration area
+- /
+- /about
+- /activities
+- /gallery
+- /contact
+- /privacy
+- /terms
+- /staff/login
+- /staff/** — privileged staff console
 
-Exact routes and content ownership remain subject to M0 governance decisions.
+There is no /portal route. Exact public content and contact ownership remain subject to M0 governance decisions.
 
 ## Acceptance criteria
 
 - Public pages render without login and contain no private data.
-- Portal and admin routes reject unauthenticated requests.
-- Server APIs independently enforce role and family scope.
+- Staff routes reject unauthenticated and ineligible accounts.
+- Server APIs independently enforce exact permissions and resource scope.
 - SEO metadata and accessibility checks are included in CI.
-- Public content, contact handling, gallery consent, and privacy notice have named owners before production release.
+- Public content, contact handling, gallery permission and privacy notice have named owners before production release.
