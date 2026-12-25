@@ -1,36 +1,36 @@
 # Engineering roadmap — M0 to M9
 
-Status: Planned. No milestone is complete until acceptance evidence is recorded and reviewed. Documentation-first; no production deployment or real member data before M9 approval.
+Status: Planned. No milestone is complete until acceptance evidence is recorded and reviewed. Documentation-first; no production deployment or real family/financial data before M9 approval.
 
 ## M0 — Product specification and governance
-Goal: Resolve organization and business policy before code. M0 remains in review until the listed governance values and evidence are formally approved; provisional templates do not close a decision.
-Work: confirm accountable data owner/operators; approve purpose and minimum data; record privacy notice, category retention schedule and contact; joining-month and arrears/carry-forward/waiver/write-off rules; cash/UPI-only payment model; payment confirmation/reversal/receipt rules; family/person verification; granular permission grants; expense limits and Committee-reserved categories; Committee meeting/group-discussion evidence, quorum/voting/notice; contribution changes and effective dates; incident escalation and support contact.
-Acceptance: decisions recorded in ADRs/policies; no unresolved blocker affecting financial correctness, access authority or lawful data collection.
+Goal: Resolve organization and business policy before code.
+Work: confirm accountable data owner/operators and current Committee continuity; approve purpose and family-centric minimum data (HOF name, necessary HOF details and member count); record privacy notice, retention/deletion authority and contact; joining-month and arrears/carry-forward/waiver/write-off rules; cash/UPI-only payment model; payment confirmation/reversal/receipt rules; family/HOF verification; granular permissions and explicit delegation; expense limits and Committee-reserved categories; Committee decision evidence, quorum/voting/notice; contribution changes and effective dates; incident escalation.
+Acceptance: decisions and evidence recorded; no unresolved blocker affecting financial correctness, authority or lawful data collection.
 
 ## M1 — Engineering foundation
 Goal: Reproducible secure development baseline.
-Work: Nuxt 4, Vue 3, strict TypeScript, Tailwind, pnpm and pinned lockfile; lint/format/typecheck/build; Vitest/Playwright; GitHub Actions least privilege; secret scanning; .gitignore and .env.example; optional Docker dev environment; non-sensitive health endpoint.
+Work: Nuxt 4, Vue 3, strict TypeScript, Tailwind, pnpm and pinned lockfile; lint/format/typecheck/build; Vitest/Playwright; GitHub Actions least privilege; secret scanning; .gitignore and .env.example; optional Docker development environment; non-sensitive health endpoint.
 Acceptance: clean checkout installs deterministically; CI passes; no runtime data/secrets tracked.
 
 ## M2 — Domain, schemas and persistence
 Goal: Safe prototype storage and domain contracts.
-Work: types and Zod schemas; ID/clock ports; repository interfaces; JSON adapter with schema versioning, serialized atomic writes and recovery; synthetic fixtures; backup manifest/checksum and restore verification.
+Work: family/HOF aggregate and family-member count schemas; types and Zod validation; ID/clock ports; repository interfaces; JSON adapter with schema versioning, serialized atomic writes and recovery; synthetic fixtures; backup manifest/checksum and restore verification.
 Acceptance: repository contract tests, interruption tests and restore tests pass; storage excluded from Git.
 
 ## M3 — Identity, sessions and authorization
-Goal: Secure multi-role access.
-Work: one-time Super Admin bootstrap; password hashing; secure sessions/cookies; permission registry and family scope; suspension/revocation; login throttling; CSRF; security audit events.
-Acceptance: authentication tests, cross-family IDOR and privilege escalation tests pass.
+Goal: Secure privileged-staff access.
+Work: one-time Superuser bootstrap; password hashing; secure sessions/cookies; permission registry and family-resource scope; explicit delegation checks; suspension/revocation; login throttling; CSRF; security audit events.
+Acceptance: authentication tests, cross-family IDOR and privilege-escalation tests pass. No member/family authentication.
 
-## M4 — Family and person registry
-Goal: Reliable family/person records.
-Work: create/search/view/update/archive families; add/update/deactivate people; primary contact; Secretary/President verification evidence; private validated image upload/retrieval only if separately approved; audit all mutations. No family/member account or portal.
-Acceptance: family lifecycle E2E; media authorization; no public PII leakage.
+## M4 — Family and HOF registry
+Goal: Reliable family records without a full individual roster.
+Work: create/search/view/update/archive family records; store HOF name, only approved necessary HOF details and family-member count; Secretary/President verification evidence; controlled HOF/count corrections; audit all mutations. No Person-per-member records or member portal by default.
+Acceptance: family lifecycle E2E; authorization and audit coverage; no public HOF/family PII leakage.
 
 ## M5 — Contribution and payment engine
 Goal: Correct financial state transitions.
 Work: versioned contribution policy; idempotent calendar obligation generation; cash/UPI full/partial/multiple/advance payments; reversals/adjustments; unique receipts; cash/UPI reconciliation; atomic payment+audit.
-Acceptance: invariants, replay, concurrency and reconciliation tests pass; treasurer workflow approved.
+Acceptance: invariants, replay, concurrency and reconciliation tests pass; Treasurer workflow approved.
 
 ## M6 — Reporting and exports
 Goal: Accurate permission-scoped reports.
@@ -39,12 +39,12 @@ Acceptance: reports reconcile to transaction ledger; unauthorized exports denied
 
 ## M7 — Governance and operations
 Goal: Administrative controls and recoverability.
-Work: user/role management; granular permission grants; Committee decision records and reserved-action gates; cash/UPI expense workflow; separation of duties; audit search; backup/restore operations; retention/deletion workflow; incident and operator runbooks.
+Work: user/role management; granular permission grants; Committee/team/person delegation and reserved-action gates; cash/UPI expense workflow; separation of duties; audit search; backup/restore operations; retain-by-default deletion instruction workflow; incident and operator runbooks.
 Acceptance: restore drill, access review, audit completeness and owner sign-off.
 
-## M8 — Public website and member experience
-Goal: Accessible user-facing experience.
-Work: Home, About, Activities, Gallery, Contact, Privacy, Terms; responsive public website and restricted staff console; accessible navigation/forms/states; localization-ready content and currency/date display.
+## M8 — Public website and staff console
+Goal: Accessible public information and privileged administration.
+Work: Home, About, Activities, Gallery, Contact, Privacy, Terms; responsive public website and restricted staff console; accessible navigation/forms/states; localization-ready content and currency/date display. No member portal or member self-service.
 Acceptance: accessibility review and E2E journeys; no private data in public routes.
 
 ## M9 — Security, production qualification and release
