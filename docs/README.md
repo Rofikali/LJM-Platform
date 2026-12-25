@@ -9,19 +9,21 @@ Read in order:
 6. COMMITTEE_DECISION_PROTOCOL.md
 7. RETENTION_SCHEDULE.md
 8. PUBLIC_MEDIA_STANDARD.md
-9. REPOSITORY_STRUCTURE.md
-10. ARCHITECTURE.md
-11. DATA_MODEL.md
-12. PAYMENT_RULES.md
-13. RBAC.md
-14. SECURITY.md
-15. PRIVACY.md
-16. API_SPEC.md
-17. JSON_STORAGE.md
-18. BACKUP_RECOVERY.md
-19. TEST_STRATEGY.md
-20. ROADMAP.md
-21. RELEASE_GATES.md
-22. adr/
+9. M0_DATA_FIELDS_SPEC.md
+10. REVERSAL_WORKFLOW.md
+11. REPOSITORY_STRUCTURE.md
+12. ARCHITECTURE.md
+13. DATA_MODEL.md
+14. PAYMENT_RULES.md
+15. RBAC.md
+16. SECURITY.md
+17. PRIVACY.md
+18. API_SPEC.md
+19. JSON_STORAGE.md
+20. BACKUP_RECOVERY.md
+21. TEST_STRATEGY.md
+22. ROADMAP.md
+23. RELEASE_GATES.md
+24. adr/
 
 Status terms: Proposed, Accepted, Implemented, Blocked, Not started. Documentation never implies implementation; implemented claims require code, tests, CI or operational evidence.
