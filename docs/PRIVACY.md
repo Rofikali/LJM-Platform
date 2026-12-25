@@ -8,13 +8,13 @@ Collect only personal data reasonably necessary for internal family administrati
 
 ## Data categories
 
-Identity (names/internal IDs); contact (phone/email/address); family links; privileged account/session metadata; financial obligations/payments/receipts; optional photographs/media; audit/security events.
+Family/HOF identity (HOF name and internal family ID); only separately approved necessary HOF contact details; family-member count; privileged account/session metadata; financial obligations/payments/receipts; optional photographs/media; audit/security events.
 
 ## Access and publication
 
 Only superuser, admin, treasurer and permissioned operator accounts may authenticate. No member, family, viewer, auditor or public-user accounts and no public self-registration. Public pages are anonymous-read-only and expose approved organizational content only.
 
-Family/person records are internal administrative records. Exact home addresses, phone numbers, family rosters, payment status, payment amounts, receipts, bank/UPI references and private notes must never be public by default. Do not publish a public member directory, individual payment status, donor list or contribution history.
+Family/HOF records are internal administrative records. The initial registry stores HOF name, only necessary HOF details and a family-member count, not a full individual roster. Exact addresses, phone numbers, family records, payment status, payment amounts, receipts, bank/UPI references and private notes must never be public by default. Do not publish a public family directory, individual payment status, donor list or contribution history.
 
 Public content may include approved organization description/history, public event/activity announcements, general public contact/location information and official notices. Non-identifying premises/activity images are preferred. Do not expose private individuals, contact details, financial data or security-sensitive information.
 
@@ -49,12 +49,12 @@ The Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025 have phased 
 - Until a schedule is formally approved, minimise collection, restrict access, retain only while a documented purpose or legal/accounting requirement remains, and preserve records subject to disputes or legal holds.
 - Conduct and record a retention review at least once every year.
 - Annual review does not mean automatic annual deletion. For each category, decide retain, minimize/anonymize or delete based on purpose, applicable law, accounting obligations, disputes, security needs and legal holds.
-- Maintain separate schedules for family/person profiles, financial obligations/payments/receipts, committee approvals, audit/security logs, sessions, media/consent records and backups.
+- Maintain separate review categories for family/HOF records and member-count history, financial obligations/payments/receipts, Committee/team/delegation approvals, audit/security logs, sessions, media/permission records and backups.
 - Do not delete financial records, receipts, approval evidence or audit trails merely because a calendar year ended or a profile closed where retention is required or reasonably necessary for accounting, legal claims, fraud prevention or disputes.
-- Permanent deletion may be approved by the Whole Committee or by the Secretary/President under a formally approved delegation. The delegation must define eligible categories, thresholds, evidence, exclusions and reporting back to the Committee. No deletion may override a legal hold or mandatory retention.
+- Deletion requires an explicit instruction by the Committee, Secretary or President. Record the issuing authority, exact scope, reason and evidence; the executing account also requires explicit technical permission. No deletion may override a legal hold or mandatory retention duty. Do not add a further delegation prerequisite unless the organization later expressly adopts one.
 - Eligible deletion must be authorized, previewed, reason-coded, dependency-checked and audited. Apply deletion to processors and relevant copies where required; backup expiry follows a documented schedule.
 - Restore is deferred: do not expose a restore feature or promise end-user undelete in the current release. Disaster-recovery backups are a separate control, not an end-user restore feature.
-- Exact retention periods by category, legal holds, and the delegation boundary require qualified Indian legal/accounting review and formal approval. Do not invent a universal one-year period.
+- Exact mandatory retention periods by category, legal holds and backup expiry require qualified Indian legal/accounting review. Do not invent a universal one-year period. The owner-directed instruction authority remains Committee, Secretary or President.
 
 ## Sharing, security and incidents
 
@@ -62,4 +62,4 @@ No third-party analytics/AI sharing of member data by default. Exports are sensi
 
 ## Pre-production checklist
 
-Confirm responsible legal/organizational entity and authority; privacy notice and terms; minimum fields/purposes; designated privacy contact and official channel; category-specific retention schedule and deletion delegation; media consent, approval and removal process; staff appointment workflow; applicable-law review; backup/security/incident controls.
+Confirm responsible legal/organizational entity and authority; privacy notice and terms; minimum fields/purposes; designated privacy contact and official channel; category-specific mandatory retention obligations, legal-hold checks and backup expiry; explicit deletion instruction workflow; media consent, approval and removal process; staff appointment workflow; applicable-law review; backup/security/incident controls.
