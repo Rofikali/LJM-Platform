@@ -58,7 +58,7 @@ The M0/M1 branches now align:
 - docs/M1_FOUNDATION_PLAN.md — records M1 constraints and acceptance criteria.
 - README.md and next.md — corrected product description and durable checkpoint.
 
-Current M1 work is still documentation/specification only. No application package, frozen lockfile, full application CI or passing build has yet been verified. Do not mark M1 complete until exact Node/pnpm versions, install, lockfile, lint, format, typecheck, tests, build and CI evidence are present.
+Current M1 work is still documentation/specification only. The available executor has Node.js 22.16.0, no pnpm installation and no outbound DNS/network access to github.com; cloning the repository failed at DNS resolution. Nuxt 4.7.1 requires Node.js ^22.22.3 or ^24.15.0 or >=26.0.0, so this runtime is below the supported range. No application package, frozen lockfile, full application CI or passing build has yet been verified. Continue in a network-enabled Node 24.22.2 (candidate) environment with an exact pnpm pin; do not fabricate a lockfile or mark M1 complete until install, lockfile, lint, format, typecheck, tests, build and CI evidence are present.
 
 ## Remaining formal M0 confirmations
 
