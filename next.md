@@ -111,7 +111,7 @@ The owner identified the current Secretary and President. Personal names, contac
 - `scripts/validate_docs.py` checks the docs index, indexed paths, Markdown UTF-8/final-newline/trailing-whitespace hygiene and key M0 invariants.
 - `.github/workflows/docs-validation.yml` runs on relevant documentation pull requests and pushes to `main`, with read-only contents permission and a pinned checkout action.
 - This is a narrow documentation gate, not application CI, security scanning, legal validation or production-release approval.
-- First workflow execution is pending PR creation; do not report it as passing until GitHub reports a successful run.
+- Workflow run #1 failed only on two pre-existing trailing-space lines in `next.md`; those lines were removed. Workflow run #2 completed successfully on the updated PR head (run ID `51804372293`). Keep the successful run tied to the exact latest head before merge.
 - Branch protection is not yet verified or configured.
 
 ## Safety
