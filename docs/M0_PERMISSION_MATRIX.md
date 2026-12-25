@@ -23,13 +23,14 @@ Permission keys are stable identifiers. Implementation may refine naming only th
 | Accounts | `users.read`, `users.create`, `users.update`, `users.suspend`, `roles.read`, `roles.assign` | Never self-elevate |
 | Families | `families.read`, `families.create`, `families.update`, `families.archive` | Record scope applies |
 | Persons | `persons.read`, `persons.create`, `persons.update`, `persons.deactivate` | Secretary/President verification evidence required |
-| Obligations | `obligations.read`, `obligations.generate`, `obligations.adjust.request`, `obligations.adjust.approve` | Preserve historical snapshots |
+| Obligations | `obligations.read`, `obligations.generate`, `obligations.adjust.request`, `obligations.adjust.approve`, `waivers.approve`, `writeoffs.approve` | Superuser approves waivers/write-offs; preserve historical snapshots |
 | Payments | `payments.read`, `payments.record`, `payments.confirm`, `payments.reconcile`, `payments.reversal.request`, `payments.reversal.approve` | Cash/UPI only; no self-approval |
-| Expenses | `expenses.read`, `expenses.prepare`, `expenses.record`, `expenses.submit`, `expenses.review`, `expenses.approve`, `expenses.execute`, `expenses.reconcile` | Cash/UPI only |
-| Bills | `bills.read`, `bills.record`, `bills.submit`, `bills.review`, `bills.approve`, `bills.pay` | Evidence and approval gates |
+| Expenses | `expenses.read`, `expenses.prepare`, `expenses.record`, `expenses.submit`, `expenses.review`, `expenses.approve`, `expenses.execute`, `expenses.reconcile`, `expenses.evidence.attach` | Cash/UPI only |
+| Bills | `bills.read`, `bills.record`, `bills.submit`, `bills.review`, `bills.approve`, `bills.pay`, `bills.evidence.attach` | Evidence and approval gates |
 | Receipts | `receipts.read`, `receipts.issue`, `receipts.correct`, `receipts.void` | Unique, immutable numbering |
 | Reports | `reports.read`, `reports.financial.read`, `reports.export` | Export is separately granted |
 | Audit | `audit.read`, `audit.export` | Audit export restricted |
+| Committee decisions | `committee.decisions.read`, `committee.decisions.record`, `committee.decisions.attachEvidence`, `committee.decisions.verify` | Exact recorder/verifier roles and assignment rules remain to be formally designated; preserve confidential minutes privately |
 | Settings | `settings.read`, `settings.manage`, `backups.manage` | Admin boundary |
 | Retention | `data.retention.review`, `data.delete.request`, `data.delete.approve` | Legal-hold and schedule checks |
 | Media | `media.read`, `media.submit`, `media.approve`, `media.publish`, `media.remove` | Consent and publication scope |
@@ -55,7 +56,7 @@ Secretary and President are organizational offices, not additional login categor
 - Role assignment cannot be used to grant oneself permissions.
 - Receipt correction/void is permitted to Secretary or President independently when explicitly granted, with reason and audit; preserve the original.
 - Superuser waiver/write-off approval remains distinct from data-entry execution.
-- Committee approval is an independent governance gate.
+- Committee approval is an independent governance gate. Committee-decision recording and verification permissions must be assigned to distinct authorized people where feasible; the organization must designate those roles and cannot assume that a recorder's entry proves quorum or validity.
 
 ## 5. Committee-reserved action gate
 
