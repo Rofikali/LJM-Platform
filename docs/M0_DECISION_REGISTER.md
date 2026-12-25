@@ -13,7 +13,7 @@ This register consolidates the decisions required before implementation. The own
 | Administration dashboard | Privileged operational experience for member/family administration, collections, reporting and audit | Accepted as product scope |
 | Visual direction | Two supplied screenshots describe member portal and admin dashboard; public-website reference image is sufficient for initial direction | Accepted as initial reference direction |
 
-Public content must never expose private family rosters, contact details, payment status, receipts, or administrative-only metrics. The public gallery may contain only approved media with a documented consent and removal process.
+Public content must never expose private family rosters, exact residential addresses, phone numbers, payment status, receipts, or administrative-only metrics by default. The public gallery may contain only approved media with a documented consent and removal process. All mutations require explicit server-enforced permissions and scope; viewers are read-only.
 
 ## Decision ledger
 
@@ -30,7 +30,7 @@ Public content must never expose private family rosters, contact details, paymen
 | M0-09 | Contribution-rate changes | Changes are prospective only, approved by the governing authority, with effective calendar month, recorded reason and immutable historical obligation snapshots. | **Proposed — authority and notice period approval** |
 | M0-10 | Retention | Define separate approved schedules for profile, financial, audit, session, media and backup data. Do not delete financial/audit history merely to satisfy profile closure; minimize/anonymize personal fields only under approved policy and applicable law. | **Open — schedule and legal review required** |
 | M0-11 | Privacy and grievance contact | Publish a named organizational contact/channel, grievance intake and escalation path before collecting real personal data. | **Open — owner must name and approve notice** |
-| M0-12 | Minimum family/person data | Start with family code/name, status, primary contact name and a contact method only where needed; person name and family relationship only where operationally necessary. Make photo, full address, date of birth and identity documents optional and disabled unless a documented purpose is approved. | **Proposed — owner approval** |
+| M0-12 | Minimum family/person data and public/viewer visibility | Collect the minimum fields needed. Admin/superuser or explicitly permissioned accounts alone may perform create/update/modify/delete actions. Members and viewers are read-only within assigned scope. Anonymous public visitors see approved public content only. Optional directory fields may include display name, approved image and broad locality; exact home address, phone, family roster, receipts and payment status are private by default. Any public disclosure requires a documented purpose and appropriate notice/consent or organizational approval. | **Access-control principle accepted by owner — 2026-12-25; exact public field allowlist and consent process remain to be approved** |
 
 ## Financial invariants already accepted
 
@@ -50,7 +50,7 @@ Public content must never expose private family rosters, contact details, paymen
 
 - Public pages are accessible without login and contain approved public information only.
 - Member and admin routes require authentication; server APIs enforce permission and family scope on every request.
-- No private member directory, family roster, phone number, photo, dues status, payment history, receipt or admin metric is public.
+- No private member directory, family roster, exact address, phone number, dues status, payment history, receipt or admin metric is public by default. Any optional public directory must use a separately approved field allowlist and publication/consent process.
 - Gallery images require documented approval/consent and a removal process.
 - Contact form submissions are validated, abuse-controlled and covered by the privacy notice.
 - Responsive, keyboard-accessible navigation and forms; meaningful page titles and metadata.
