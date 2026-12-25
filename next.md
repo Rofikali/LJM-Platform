@@ -60,13 +60,14 @@ The owner identified the current Secretary and President. Personal names, contac
 
 1. Verify appointment method, instrument, term/effective dates and individual grants privately.
 2. Approve expense categories, role-specific grants, limits and Committee-reserved categories.
-3. Define partial/full reversal and emergency cash/UPI procedures.
-4. Establish numeric Committee quorum, voting threshold, notice and minutes/evidence rules.
-5. Approve category-specific retention periods, legal holds, backup expiry and deletion delegation after legal/accounting review.
-6. Formally designate privacy/grievance contact and establish official channel.
-7. Finalize consent wording, guardian verification, publication channels, withdrawal and removal procedure.
-8. Confirm minimum family/person fields and verification process.
-9. Obtain qualified Indian legal/accounting review before live data.
+3. Approve minimum family/person fields, verification evidence and which optional contact fields are necessary.
+4. Formally approve full/partial reversal and emergency cash/UPI procedures.
+5. Establish numeric Committee quorum, voting threshold, notice and minutes/evidence rules.
+6. Approve category-specific retention periods, legal holds, backup expiry and deletion delegation after legal/accounting review.
+7. Formally designate privacy/grievance contact and establish official channel.
+8. Finalize consent wording, guardian verification, publication channels, withdrawal and removal procedure.
+9. Confirm minimum family/person fields and verification process.
+10. Obtain qualified Indian legal/accounting review before live data.
 
 ## New M0 specification documents
 
@@ -76,6 +77,10 @@ The owner identified the current Secretary and President. Personal names, contac
 - `docs/COMMITTEE_DECISION_PROTOCOL.md` — Committee meeting/group-discussion evidence model and software gate.
 - `docs/RETENTION_SCHEDULE.md` — category framework with periods explicitly left unspecified.
 - `docs/PUBLIC_MEDIA_STANDARD.md` — public content allowlist, consent, child-safety and removal workflow.
+- `docs/M0_DATA_FIELDS_SPEC.md` — minimum-data field proposal and privacy classification.
+- `docs/REVERSAL_WORKFLOW.md` — proposed full/partial reversal lifecycle and invariants.
+- `docs/DATA_MODEL.md` — aligned entities with no member login/portal and cash/UPI-only payments.
+- `docs/ROADMAP.md` and `docs/PRODUCT_SPEC.md` — aligned with public website + privileged staff console scope.
 
 ## Architecture baseline
 
