@@ -30,7 +30,7 @@ Public content may include approved organization description/history, public eve
 
 ## Privacy and grievance contact
 
-The owner has approved these role options: Secretary, President or a specifically designated person may serve as the official privacy/grievance contact. Before launch:
+Recommended interim baseline (not a final appointment): designate the Secretary as first-line privacy/grievance contact and the President as escalation contact, unless the Committee formally designates another person. Do not publish either person's private contact details. Before launch:
 - Formally designate the responsible person and effective term.
 - Establish and test an official organization-controlled email, phone or postal channel.
 - Publish only verified official contact details; do not publish a staff member's private contact without a documented decision and lawful basis.
@@ -45,6 +45,7 @@ The Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025 have phased 
 
 ## Retention, annual review and deletion
 
+- Exact category-specific retention periods are not yet specified. Do not invent or encode fixed durations as approved policy. Until formal approval, restrict access, collect only necessary information, retain only while a documented purpose or legal/accounting hold requires it, and prevent automatic deletion.
 - Conduct and record a retention review at least once every year.
 - Annual review does not mean automatic annual deletion. For each category, decide retain, minimize/anonymize or delete based on purpose, applicable law, accounting obligations, disputes, security needs and legal holds.
 - Maintain separate schedules for family/person profiles, financial obligations/payments/receipts, committee approvals, audit/security logs, sessions, media/consent records and backups.
@@ -57,6 +58,15 @@ The Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025 have phased 
 ## Sharing, security and incidents
 
 No third-party analytics/AI sharing of member data by default. Exports are sensitive, permission-checked and audited. Use least privilege, strong authentication, session revocation, secure backups and incident response. Maintain containment, evidence preservation, impact assessment, required notifications, remediation and post-incident review.
+
+## Provisional public-content review baseline
+
+- Publish only approved organization-level information, public activities/events, verified general location/contact information and official notices.
+- Prefer non-identifying photographs. For identifiable people, retain documented permission specifying purpose and publication channels; do not treat upload as permission.
+- Avoid identifiable children's images by default; if necessary, obtain specific parent/guardian authorization and heightened approval.
+- Secretary or President performs final media approval under active authority and explicit permission. Keep consent evidence and private subject details restricted.
+- Provide a clear withdrawal/removal route and promptly restrict disputed material while authority is checked.
+- Use a verified organization-controlled privacy/grievance channel. Recommended interim routing is Secretary first-line, President escalation; exact contact and channel remain unconfirmed.
 
 ## Pre-production checklist
 
