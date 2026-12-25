@@ -18,7 +18,7 @@ Only four account categories may authenticate: superuser, admin, treasurer and p
 | Accounting operations by delegated operators | Treasurer or permissioned operator with explicit accounting-only permission and scope |
 | Record/confirm received contribution payment | Treasurer with payments.record/confirm and scope |
 | Reconcile cash/UPI records | Treasurer with payments.reconcile; Secretary/President oversight |
-| Initiate payment reversal | Treasurer with payments.reverse.request |
+| Initiate payment reversal | Treasurer with payments.reversal.request |
 | Approve payment reversal | Secretary or President, separately from initiator; no self-approval |
 | Issue/correct/void receipts | Secretary or President; either may independently correct or void with explicit permission, reason and audit |
 | Change contribution rate | Whole Committee approval; staff configures only after approval evidence is recorded |
@@ -78,9 +78,11 @@ Cheque-related permissions and cheque workflows are deliberately excluded. Suppo
 - Revoke or suspend access promptly when appointment ends, duties change, or risk is identified.
 - Keep individual name-to-office mapping and exact grants in a private, access-restricted register.
 
-## Committee-decision permissions
+## Additional explicit permission keys
 
-Proposed keys: `committee.decisions.read`, `committee.decisions.record`, `committee.decisions.attachEvidence`, `committee.decisions.verify`. The organization must designate the authorized recorder and verifier under its formal rules. Where practical, recording and verification should be separate. A stored decision reference is evidence metadata, not an automated legal finding that quorum, notice or voting rules were satisfied.
+- Family/person verification: `families.verify`, `persons.verify`.
+- Waiver/write-off approval: `waivers.approve`, `writeoffs.approve` (Superuser authority only).
+- Committee-decision permissions: `committee.decisions.read`, `committee.decisions.record`, `committee.decisions.attachEvidence`, `committee.decisions.verify`. The organization must designate the authorized recorder and verifier under its formal rules. Where practical, recording and verification should be separate. A stored decision reference is evidence metadata, not an automated legal finding that quorum, notice or voting rules were satisfied.
 
 ## Mandatory request checks
 
