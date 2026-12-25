@@ -21,7 +21,7 @@ Public content must never expose private family rosters, contact details, paymen
 |---|---|---|---|
 | M0-01 | Accountable data owner and initial system administrator | The owner has designated themselves as the initial primary system administrator and accountable data owner for LJM. They may appoint additional administrators and treasurers. System administration and financial permissions remain separate capabilities, even if initially held by the same person. | **Accepted by owner — 2026-12-25** |
 | M0-02 | New family joining during year | Begin obligation in the joining calendar month; do not backdate earlier months. A family joining in July owes from July onward, with no January–June arrears for that year. | **Accepted by owner — 2026-12-25** |
-| M0-03 | Arrears | Carry unpaid obligations forward as outstanding; do not silently waive, compound, or convert them into penalties. | **Proposed — owner approval** |
+| M0-03 | Arrears policy | Provide an explicit policy setting with two options: (A) carry unpaid contributions forward indefinitely until paid or formally waived, with no interest or penalty; (B) penalty-enabled arrears, available only after the owner explicitly configures and approves its lawful calculation, effective date, limits, notice and waiver rules. Default is option A. Penalties must never be silently or automatically enabled. | **Default accepted by owner — 2026-12-25; optional penalty policy requires separate approval** |
 | M0-04 | Waiver / write-off | Only a designated governing authority may approve, with reason, amount, period, actor, timestamp and audit record. | **Proposed — authority and process approval** |
 | M0-05 | Family account invitations | Admin creates/invites; verify identity and relationship through an organization-approved process; grant only the specific family scope. No self-registration into a family. | **Proposed — owner approval** |
 | M0-06 | Payment recording | Authorized treasurer/collector records a payment only after receiving/confirming cash or matching UPI/bank evidence. Record method, received date, recorder and reference where available. | **Proposed — operator list and process approval** |
@@ -42,6 +42,7 @@ Public content must never expose private family rosters, contact details, paymen
 - One obligation per family per applicable year/month.
 - Multiple/partial payments are supported; payment status is derived from transactions.
 - Excess payment remains unallocated credit until explicitly allocated.
+- Default arrears policy: unpaid obligations carry forward indefinitely until paid or formally waived; no interest or penalty. A penalty-enabled policy is an optional, explicitly configured alternative and is off by default.
 - Confirmed payments are immutable; corrections are reversals/adjustments with audit history.
 - A receipt documents the recorded transaction; it is not proof of bank settlement by itself.
 
