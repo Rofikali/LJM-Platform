@@ -1,6 +1,6 @@
 # Cash and UPI expense workflow
 
-Status: Proposed operational baseline. Cash and UPI are the only accepted payment methods. Cheques are excluded. Expense categories, approval limits, role assignments and Committee-reserved categories have not yet been formally specified.
+Status: Proposed operational baseline following owner direction on 2026-12-25. Cash and UPI are the only accepted payment methods. Cheques are excluded. **Only the Secretary and President may authorize expenses.** Expense categories, approval limits, whether approval may be given by either office-holder independently or requires both for particular categories, and execution assignments remain to be formally specified.
 
 ## 1. Scope
 
@@ -24,11 +24,11 @@ Alternative terminal states: `REJECTED`, `CANCELLED`. A submitted or approved it
 | DRAFT | Preparer enters expense | Purpose, category, payee, amount, proposed method |
 | SUBMITTED | Preparer submits | Date, supporting bill/voucher or missing-evidence explanation |
 | UNDER_REVIEW | Reviewer checks | Policy/budget/category check and review outcome |
-| APPROVED | Authorized approver approves | Permission plus Committee decision if reserved |
+| APPROVED | Secretary or President approves, and only if the account has the exact scoped technical permission | Permission plus Committee decision if reserved |
 | EXECUTED | Authorized executor records payment | Cash handover acknowledgement or UPI transaction reference |
 | RECONCILED | Treasurer/reconciler matches evidence | Cash book/UPI record and discrepancy result |
 
-A single person may perform multiple steps only where the organization's formally approved procedure permits it; record the actor for every step and use independent compensating review where separation is not practical.
+Only the Secretary or President may perform the expense-authorization step. A Treasurer, Admin, Superuser or Permissioned Operator must not approve an expense solely because of their account category or other permissions. The Secretary or President must also hold an explicit scoped application permission. Whether one of them may approve alone or both must approve for specified categories remains unresolved. A single person may perform non-approval steps only where the formally approved procedure permits it; record every actor and use independent compensating review where separation is not practical.
 
 ## 4. Required expense fields
 
@@ -48,7 +48,7 @@ A single person may perform multiple steps only where the organization's formall
 
 ## 5. Approval and Committee gate
 
-The user has confirmed that some actions require Committee permission. The exact reserved categories and amount thresholds are not yet known. Until those are formally approved:
+The owner has confirmed that some actions require Committee permission and that only the Secretary and President may authorize expenses. The Committee decision gate is an additional organizational requirement, not a substitute for the named expense authorizer. The exact reserved categories and amount thresholds are not yet known. Until those are formally approved:
 - do not invent monetary limits;
 - route uncertain, exceptional, unbudgeted, recurring, policy-changing or high-impact expenses for Committee discussion;
 - record the Committee meeting or documented Committee group discussion reference;
@@ -86,13 +86,17 @@ A bill record should include issuer/payee, date, amount, category, purpose, evid
 - Preserve original values, evidence references and all state transitions.
 - Never hard-delete a financial event to conceal an error.
 
-## 10. M0 items still requiring formal decision
+## 10. Owner-approved boundary and M0 items still requiring formal decision
+
+**Accepted boundary:** Only the Secretary and President may authorize organizational expenses. The application must deny expense-approval actions to all other account categories unless a future explicit owner/Committee decision changes this policy. An account category, system-administrator status or Treasurer role does not itself confer expense-approval authority.
+
+The following details remain open:
 
 1. Approved expense categories and prohibited categories.
 2. Amount limits and who may approve each tier.
 3. Which categories/exception types require Whole Committee approval.
 4. Budget creation and variance authority.
-5. Whether Secretary or President may approve alone for each category.
+5. Whether either Secretary or President may approve alone, or whether both must jointly approve particular categories; do not assume either model until formally decided.
 6. Frequency and evidence standard for physical cash counts.
 7. UPI account ownership/mandate and who may execute transfers.
 8. Emergency expense process and retrospective reporting boundaries.
