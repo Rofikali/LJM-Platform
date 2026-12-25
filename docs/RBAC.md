@@ -78,6 +78,10 @@ Cheque-related permissions and cheque workflows are deliberately excluded. Suppo
 - Revoke or suspend access promptly when appointment ends, duties change, or risk is identified.
 - Keep individual name-to-office mapping and exact grants in a private, access-restricted register.
 
+## Committee-decision permissions
+
+Proposed keys: `committee.decisions.read`, `committee.decisions.record`, `committee.decisions.attachEvidence`, `committee.decisions.verify`. The organization must designate the authorized recorder and verifier under its formal rules. Where practical, recording and verification should be separate. A stored decision reference is evidence metadata, not an automated legal finding that quorum, notice or voting rules were satisfied.
+
 ## Mandatory request checks
 
 Authenticate active eligible account; validate session; check exact permission; verify resource scope; verify target belongs to scope; validate state transition; audit mutation. Never trust client-supplied role, permission, familyId or approver identity. Deny by default; prevent IDOR/BOLA and privilege escalation.
