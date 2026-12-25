@@ -24,9 +24,10 @@ Read in order:
 21. JSON_STORAGE.md
 22. BACKUP_RECOVERY.md
 23. TEST_STRATEGY.md
-24. ROADMAP.md
-25. RELEASE_GATES.md
-26. adr/
+24. M1_FOUNDATION_PLAN.md
+25. ROADMAP.md
+26. RELEASE_GATES.md
+27. adr/
 
 Status terms: Proposed, Accepted, Implemented, Blocked, Not started. Documentation never implies implementation; implemented claims require code, tests, CI or operational evidence.
 
