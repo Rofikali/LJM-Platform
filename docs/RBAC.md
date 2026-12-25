@@ -14,10 +14,10 @@ Only four account categories may authenticate: superuser, admin, treasurer and p
 | Contribution waiver/write-off approval | Superuser only |
 | Verify family/person information | Secretary or President |
 | Create/update family/person records | Eligible staff with explicit permission; record prior verification by Secretary or President |
-| Daily expense recording oversight, cheque signing and bill-payment authorization | Secretary or President within formal committee resolution and bank mandate; technical execution requires explicit permission and audit |
+| Daily expense and bill-payment governance | Secretary or President within documented authority; granular technical permissions and audit required; Committee resolution is additionally required for reserved matters |
 | Accounting operations by delegated operators | Treasurer or permissioned operator with explicit accounting-only permission and scope |
 | Record/confirm received contribution payment | Treasurer with payments.record/confirm and scope |
-| Reconcile cash/UPI/bank records | Treasurer with payments.reconcile; Secretary/President oversight |
+| Reconcile cash/UPI records | Treasurer with payments.reconcile; Secretary/President oversight |
 | Initiate payment reversal | Treasurer with payments.reverse.request |
 | Approve payment reversal | Secretary or President, separately from initiator; no self-approval |
 | Issue/correct/void receipts | Secretary or President; either may independently correct or void with explicit permission, reason and audit |
@@ -45,9 +45,20 @@ For the current phase, permissioned operators are limited to accounting-related 
 
 Do not implicitly grant reversal approval, receipt void, role assignment, system management, settings management or unrestricted export. Record each appointment and scope in a private register.
 
-## Permission vocabulary
+## Granular permission vocabulary
 
-system.manage; users.read/create/update/suspend; roles.read/assign; families.read/create/update/archive; persons.read/create/update/deactivate; obligations.read/generate; payments.read/record/confirm/reconcile/reversal.request/reversal.approve; expenses.read/record; bills.read/record/approve/pay; cheques.prepare/sign; receipts.read/issue/correct/void; reports.read/export; audit.read; settings.manage; backups.manage; data.retention.review; data.delete.request; data.delete.approve; media.read/approve/publish/remove.
+Assign explicit grants individually; never assume a role bundle grants every operation. Suggested vocabulary:
+
+- Platform/accounts: `system.read`, `system.manage`, `users.read`, `users.create`, `users.update`, `users.suspend`, `roles.read`, `roles.assign`.
+- Family/person: `families.read/create/update/archive`, `persons.read/create/update/deactivate`, with record-level scope and Secretary/President verification evidence.
+- Contributions: `obligations.read`, `obligations.generate`, `obligations.adjust.request`, `payments.read`, `payments.record`, `payments.confirm`, `payments.reconcile`, `payments.reversal.request`, `payments.reversal.approve`.
+- Cash/UPI expenses: `expenses.read`, `expenses.prepare`, `expenses.record`, `expenses.submit`, `expenses.review`, `expenses.approve`, `expenses.execute`, `expenses.reconcile`.
+- Bills: `bills.read`, `bills.record`, `bills.submit`, `bills.review`, `bills.approve`, `bills.pay`.
+- Receipts: `receipts.read`, `receipts.issue`, `receipts.correct`, `receipts.void`.
+- Reporting/audit: `reports.read`, `reports.financial.read`, `reports.export`, `audit.read`.
+- Operations: `settings.read`, `settings.manage`, `backups.manage`, `data.retention.review`, `data.delete.request`, `data.delete.approve`, `media.read`, `media.approve`, `media.publish`, `media.remove`.
+
+Cheque-related permissions and cheque workflows are deliberately excluded. Payment methods supported by policy are cash and UPI only.
 
 ## Mandatory request checks
 
@@ -59,7 +70,9 @@ Authenticate active eligible account; validate session; check exact permission; 
 - Treasurer leads contribution payment recording and reconciliation; Secretary or President provide oversight.
 - A payment reversal requires a separate Secretary or President approval; the initiator cannot approve their own reversal.
 - Secretary or President may independently issue/correct/void receipts, subject to explicit permission; preserve original receipt, reason, actor and timestamp.
-- Daily expense, cheque and bill-payment actions must match formal committee resolutions and the bank's current signatory mandate. Do not infer cheque-signing authority from application role.
+- Daily expense and bill-payment actions require the appropriate granular permission, documented organizational authority and audit evidence. If the matter is reserved to the Committee, a recorded Committee decision is an additional prerequisite; permission alone is insufficient.
+- Supported payment methods are cash and UPI only. No cheque preparation, signing, clearing or reconciliation capability is to be implemented.
+- Committee-reserved decisions must originate in a Committee meeting or documented Committee group discussion and have a durable minutes/decision reference. No individual may substitute an undocumented personal instruction.
 - Rate changes require Whole Committee approval evidence and prospective effective date.
 - Permanent deletion requires Whole Committee or Secretary/President authority within a documented delegation, category schedule and legal-hold check.
 - Public photographs require Secretary or President final approval and documented consent/permission basis.
