@@ -1,6 +1,6 @@
 # Roles and access control
 
-Status: Owner-approved privileged-only authentication and governance role boundaries. Named staff appointments, exact permission grants and some dual-control workflows remain M0 items.
+Status: Owner-approved privileged-only authentication and governance authority boundaries. Individual appointment records and exact permission grants remain private M0 requirements.
 
 ## Authentication eligibility
 
@@ -14,17 +14,24 @@ Only four account categories may authenticate: superuser, admin, treasurer and p
 | Contribution waiver/write-off approval | Superuser only |
 | Verify family/person information | Secretary or President |
 | Create/update family/person records | Eligible staff with explicit permission; record prior verification by Secretary or President |
+| Daily expense recording oversight, cheque signing and bill-payment authorization | Secretary or President within formal committee resolution and bank mandate; technical execution requires explicit permission and audit |
 | Accounting operations by delegated operators | Treasurer or permissioned operator with explicit accounting-only permission and scope |
-| Record/confirm received payment | Treasurer with payments.record/confirm and scope; Secretary/President oversight |
+| Record/confirm received contribution payment | Treasurer with payments.record/confirm and scope |
 | Reconcile cash/UPI/bank records | Treasurer with payments.reconcile; Secretary/President oversight |
 | Initiate payment reversal | Treasurer with payments.reverse.request |
-| Approve payment reversal | Recommended distinct Secretary or President account; final dual-control workflow to be confirmed |
-| Issue/correct/void receipts | Secretary or President with explicit receipt permissions |
+| Approve payment reversal | Secretary or President, separately from initiator; no self-approval |
+| Issue/correct/void receipts | Secretary or President; either may independently correct or void with explicit permission, reason and audit |
 | Change contribution rate | Whole Committee approval; staff configures only after approval evidence is recorded |
+| Permanent deletion of eligible records | Whole Committee or Secretary/President only within formally approved delegation and retention policy |
+| Privacy/grievance contact | Secretary, President or specifically designated person |
+| Approve public photographs | Secretary or President; documented consent/permission and publication scope required |
 | Export financial/member data | Explicit export permission, minimum scope and audit |
-| Publish identifiable public media | Committee-approved release/permission basis; Secretary maintains approval record |
 
-An office title alone does not grant a technical permission. Each person must have an eligible account, explicit permission, appropriate scope and active appointment. If Secretary or President does not have an eligible account, an eligible operator may execute only a documented decision within granted permissions; never use shared credentials.
+An office title alone does not grant a technical permission. Each person must have an eligible account, explicit permission, appropriate scope and active appointment. Election, hiring or Board/Whole Committee appointment may establish an office or engagement, but the appointment instrument, term and delegated powers must be recorded. If an office-holder does not have an eligible account, an eligible operator may execute only a documented decision within granted permissions; never use shared credentials.
+
+## Named appointments
+
+A name has been supplied for the private appointment register, but its role mapping and permission scope are not established in this public document. Keep names, appointment evidence, terms and personal contact details in an access-restricted register. Do not grant permissions based on an unverified name or office title.
 
 ## Treasurer and permissioned-operator boundary
 
@@ -40,7 +47,7 @@ Do not implicitly grant reversal approval, receipt void, role assignment, system
 
 ## Permission vocabulary
 
-system.manage; users.read/create/update/suspend; roles.read/assign; families.read/create/update/archive; persons.read/create/update/deactivate; obligations.read/generate; payments.read/record/confirm/reconcile/reversal.request/reversal.approve; receipts.read/issue/correct/void; reports.read/export; audit.read; settings.manage; backups.manage; data.retention.review; data.delete.request; data.delete.approve.
+system.manage; users.read/create/update/suspend; roles.read/assign; families.read/create/update/archive; persons.read/create/update/deactivate; obligations.read/generate; payments.read/record/confirm/reconcile/reversal.request/reversal.approve; expenses.read/record; bills.read/record/approve/pay; cheques.prepare/sign; receipts.read/issue/correct/void; reports.read/export; audit.read; settings.manage; backups.manage; data.retention.review; data.delete.request; data.delete.approve; media.read/approve/publish/remove.
 
 ## Mandatory request checks
 
@@ -49,10 +56,13 @@ Authenticate active eligible account; validate session; check exact permission; 
 ## Financial and governance controls
 
 - Superuser approves waivers/write-offs; preserve original obligation and payment history.
-- Treasurer leads payment recording and reconciliation; Secretary or President provide oversight.
-- Reversal requests and approvals should use distinct accounts; no actor approves their own reversal.
-- Secretary or President issue/correct/void receipts; receipt numbers are unique and never reused.
+- Treasurer leads contribution payment recording and reconciliation; Secretary or President provide oversight.
+- A payment reversal requires a separate Secretary or President approval; the initiator cannot approve their own reversal.
+- Secretary or President may independently issue/correct/void receipts, subject to explicit permission; preserve original receipt, reason, actor and timestamp.
+- Daily expense, cheque and bill-payment actions must match formal committee resolutions and the bank's current signatory mandate. Do not infer cheque-signing authority from application role.
 - Rate changes require Whole Committee approval evidence and prospective effective date.
+- Permanent deletion requires Whole Committee or Secretary/President authority within a documented delegation, category schedule and legal-hold check.
+- Public photographs require Secretary or President final approval and documented consent/permission basis.
 - System administration does not imply financial authority; Treasurer does not imply system/role administration.
 - Audit role grants, approvals, financial operations, receipt actions, deletion and public-media publication.
 
@@ -62,7 +72,7 @@ Public visitors see approved organizational content only. Family/person details,
 
 ## Retention and deletion
 
-Annual review is required. Retain records where legal/accounting/dispute/security requirements or continuing purpose requires it. Deletion must be permission-gated, category-aware, previewed, reason-coded and audited; protect linked financial/audit evidence where retention is required. Restore is deferred and unavailable in the current release.
+Annual review is required; this is not automatic annual deletion. Retain records where legal/accounting/dispute/security requirements or continuing purpose requires it. Deletion must be permission-gated, category-aware, previewed, reason-coded and audited. The approving authority is Whole Committee or Secretary/President under a formally documented delegation. Restore is deferred and unavailable in the current release.
 
 ## Enforcement
 
