@@ -17,7 +17,7 @@ LJM (Lokampur Jame Masjid) manages internal family/person records, privileged st
 - Treasurer leads contribution payment confirmation and reconciliation; Secretary or President provide oversight.
 - Payment reversals require separate approval by Secretary or President; no self-approval.
 - Secretary or President may independently issue, correct and void receipts.
-- Secretary or President are designated authorities for daily-expense oversight, cheque signing and bill-payment authorization, subject to formal committee resolutions and the actual bank mandate.
+- Cash and UPI are the only supported payment methods; cheque workflows are excluded. Secretary or President provide expense/bill-payment oversight within documented authority. Granular permissions separate preparation, recording, review, approval, execution and reconciliation; Committee-reserved matters require recorded Committee approval.
 - Whole Committee approval is required for contribution-rate changes; numeric quorum and voting threshold must be recorded in committee rules.
 - Permissioned operators are limited to accounting-related tasks for the current phase and receive only explicit permissions/scope.
 - Annual retention review is required; no automatic annual deletion. Permanent deletion may be approved by Whole Committee or Secretary/President within a documented delegation. End-user restore is deferred.
@@ -33,10 +33,10 @@ Superuser manages system governance and approves waivers/write-offs; Admin has e
 ## Scope
 
 Public pages: Home, About, Activities, Gallery, Contact, Privacy, Terms and restricted staff Sign in.
-Private staff console: dashboard, families, persons, obligations, payments, expenses, bills, cheques, receipts, reports, users, roles, audit, settings.
+Private staff console: dashboard, families, persons, obligations, payments, expenses, bills, receipts, reports, users, roles, audit, settings. No cheque module or cheque-related permission.
 No member portal or authenticated family experience.
 
-Core features: privileged authentication, staff-managed family records, family obligations, partial/multiple contribution payments, expense recording, bill payment and reconciliation, reversal workflow, receipts, annual retention review and audited deletion for eligible records.
+Core features: privileged authentication, staff-managed family records, family obligations, partial/multiple contribution payments, cash/UPI expense recording and bill payment with review/approval/execution/reconciliation, Committee approval gate, reversal workflow, receipts, annual retention review and audited deletion for eligible records.
 
 ## Retention and media
 
@@ -52,8 +52,8 @@ Eligible staff appointment → permissions/scope assigned → Secretary or Presi
 
 ## Success criteria
 
-No unauthorized account can authenticate; no cross-scope leakage; integer paise; unique monthly obligations; idempotent payment writes; reversal traceability; expense/bill/cheque authorization evidence; audit coverage; annual retention review; no PII/secrets in Git; all release gates passed.
+No unauthorized account can authenticate; no cross-scope leakage; integer paise; unique monthly obligations; idempotent payment writes; reversal traceability; cash/UPI expense/bill authorization evidence; audit coverage; annual retention review; no PII/secrets in Git; all release gates passed.
 
 ## M0 blockers
 
-Private appointment register and role mapping; verification minimum fields/procedure; daily expense, cheque and bill-payment limits/bank mandate; partial/full reversal and emergency workflow; committee numeric quorum/voting/evidence; retention periods/deletion delegation/legal holds; official privacy contact/channel; photo consent form and withdrawal/removal process; legal review.
+Private appointment register and role mapping; verification minimum fields/procedure; expense categories, individual permission grants, approval limits and Committee-reserved categories; partial/full reversal and emergency cash/UPI workflow; Committee numeric quorum/voting/notice/evidence rules; retention periods/deletion delegation/legal holds; official privacy contact/channel; photo consent form and withdrawal/removal process; legal/accounting review.
