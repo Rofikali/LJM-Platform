@@ -3,8 +3,8 @@
 Status: Planned. No milestone is complete until acceptance evidence is recorded and reviewed. Documentation-first; no production deployment or real member data before M9 approval.
 
 ## M0 — Product specification and governance
-Goal: Resolve organization and business policy before code.
-Work: confirm accountable data owner/operators; approve purpose, minimum data, privacy notice and retention; joining-month rule; arrears/carry-forward/waiver/write-off rules; payment confirmation, reversal, partial reversal, receipt void and dual approval; family invitations/multiple account holders/identity verification; contribution changes and effective dates; incident escalation and support contact.
+Goal: Resolve organization and business policy before code. M0 remains in review until the listed governance values and evidence are formally approved; provisional templates do not close a decision.
+Work: confirm accountable data owner/operators; approve purpose and minimum data; record privacy notice, category retention schedule and contact; joining-month and arrears/carry-forward/waiver/write-off rules; cash/UPI-only payment model; payment confirmation/reversal/receipt rules; family/person verification; granular permission grants; expense limits and Committee-reserved categories; Committee meeting/group-discussion evidence, quorum/voting/notice; contribution changes and effective dates; incident escalation and support contact.
 Acceptance: decisions recorded in ADRs/policies; no unresolved blocker affecting financial correctness, access authority or lawful data collection.
 
 ## M1 — Engineering foundation
@@ -24,12 +24,12 @@ Acceptance: authentication tests, cross-family IDOR and privilege escalation tes
 
 ## M4 — Family and person registry
 Goal: Reliable family/person records.
-Work: create/search/view/update/archive families; add/update/deactivate people; primary contact; invitation/approval; private validated image upload/retrieval; audit all mutations.
+Work: create/search/view/update/archive families; add/update/deactivate people; primary contact; Secretary/President verification evidence; private validated image upload/retrieval only if separately approved; audit all mutations. No family/member account or portal.
 Acceptance: family lifecycle E2E; media authorization; no public PII leakage.
 
 ## M5 — Contribution and payment engine
 Goal: Correct financial state transitions.
-Work: versioned contribution policy; idempotent calendar obligation generation; full/partial/multiple/advance payments; reversals/adjustments; unique receipts; reconciliation; atomic payment+audit.
+Work: versioned contribution policy; idempotent calendar obligation generation; cash/UPI full/partial/multiple/advance payments; reversals/adjustments; unique receipts; cash/UPI reconciliation; atomic payment+audit.
 Acceptance: invariants, replay, concurrency and reconciliation tests pass; treasurer workflow approved.
 
 ## M6 — Reporting and exports
@@ -39,12 +39,12 @@ Acceptance: reports reconcile to transaction ledger; unauthorized exports denied
 
 ## M7 — Governance and operations
 Goal: Administrative controls and recoverability.
-Work: user/role management; separation of duties; audit search; backup/restore operations; retention/deletion workflow; incident and operator runbooks.
+Work: user/role management; granular permission grants; Committee decision records and reserved-action gates; cash/UPI expense workflow; separation of duties; audit search; backup/restore operations; retention/deletion workflow; incident and operator runbooks.
 Acceptance: restore drill, access review, audit completeness and owner sign-off.
 
 ## M8 — Public website and member experience
 Goal: Accessible user-facing experience.
-Work: Home, About, Activities, Gallery, Contact, Privacy, Terms; responsive admin and family portal; accessible navigation/forms/states; localization-ready content and currency/date display.
+Work: Home, About, Activities, Gallery, Contact, Privacy, Terms; responsive public website and restricted staff console; accessible navigation/forms/states; localization-ready content and currency/date display.
 Acceptance: accessibility review and E2E journeys; no private data in public routes.
 
 ## M9 — Security, production qualification and release
