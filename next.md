@@ -68,6 +68,15 @@ The owner identified the current Secretary and President. Personal names, contac
 8. Confirm minimum family/person fields and verification process.
 9. Obtain qualified Indian legal/accounting review before live data.
 
+## New M0 specification documents
+
+- `docs/M0_PERMISSION_MATRIX.md` — granular permission catalogue, role templates, server-side authorization and separation-of-duty rules.
+- `docs/APPOINTMENT_REGISTER_TEMPLATE.md` — blank private appointment and access-register template.
+- `docs/EXPENSE_WORKFLOW.md` — cash/UPI expense lifecycle, evidence and approval gates.
+- `docs/COMMITTEE_DECISION_PROTOCOL.md` — Committee meeting/group-discussion evidence model and software gate.
+- `docs/RETENTION_SCHEDULE.md` — category framework with periods explicitly left unspecified.
+- `docs/PUBLIC_MEDIA_STANDARD.md` — public content allowlist, consent, child-safety and removal workflow.
+
 ## Architecture baseline
 
 - Nuxt 4, Vue 3, TypeScript, Tailwind, Nitro; Vitest + Playwright.
