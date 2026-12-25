@@ -28,7 +28,7 @@ LJM needs explicit organizational authority for contribution waivers, family/per
 
 ## Private appointment register
 
-A person name was supplied for the register, but the specific office, appointment instrument, term and delegated permissions are not yet mapped. Keep this information in an access-restricted organizational register; do not expose personal appointment details in the public source repository or infer permissions from the name.
+The owner has identified the current office-holders as Secretary and President in the private appointment register. Personal names are intentionally excluded from this public repository. The appointment route, supporting instrument, term/effective dates and exact delegated permissions must still be recorded privately. Do not infer bank-signatory or application permissions from office title alone.
 
 ## Operating procedures still required
 
