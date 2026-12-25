@@ -1,6 +1,6 @@
 # Durable checkpoint — LJM Platform
 
-Updated: 2026-12-25
+Updated: 2026-12-25 — owner follow-up decisions incorporated
 
 ## Repository
 
@@ -18,7 +18,7 @@ Current documentation branch: docs/privileged-only-login
 - Default no-penalty arrears decision PR #7 merged.
 - Least-privilege/privacy visibility PR #8 merged.
 - PR #9 merged; it contains privileged-only authentication and the initial governance/privacy documentation baseline.
-- A follow-up PR is being prepared for the owner-confirmed Secretary/President office-holder mapping; personal names remain excluded from the public repository.
+- PR #10 is open for the owner-confirmed Secretary/President office-holder mapping; personal names remain excluded from the public repository. Checks were not returned by the current workflow-run lookup; do not treat that as a passing CI result.
 - No application implementation, production member data or deployment exists.
 
 ## Owner-approved decisions
@@ -33,7 +33,8 @@ Current documentation branch: docs/privileged-only-login
 - Treasurer leads contribution payment confirmation and reconciliation; Secretary or President are principal oversight authorities.
 - Payment reversals require separate approval by Secretary or President; no self-approval.
 - Secretary or President may independently issue, correct and void receipts.
-- Secretary or President are designated authorities for daily-expense oversight, cheque signing and bill-payment authorization, subject to formal committee resolutions and the actual bank mandate.
+- Secretary or President provide daily-expense and bill-payment oversight within documented authority. Accepted payment methods are cash and UPI only; cheque workflows are excluded.
+- Expense operations use granular permissions; Committee-reserved matters additionally require a recorded Committee decision.
 - Whole Committee approval is required for contribution-rate changes; quorum and voting threshold apply, but numeric values and procedure are not yet recorded.
 - Appointments may be by election, hiring or Board/Whole Committee appointment, as appropriate to governing rules.
 - Annual retention review is required; no automatic annual deletion. Permanent deletion may be approved by Whole Committee or Secretary/President within formal delegation; exact periods remain open.
@@ -46,14 +47,24 @@ Current documentation branch: docs/privileged-only-login
 
 The owner has identified the current office-holders for the private appointment register: Secretary and President. Their personal names are intentionally excluded from this public repository. Appointment route, supporting instrument, term/effective dates and exact permissions still need private documentation. Do not infer cheque-signing or application permissions from office title alone.
 
+## Provisional controls added from owner follow-up
+
+- Recommended appointment-record fields are documented as provisional; owner may revise them later.
+- Granular permissions cover preparation through reconciliation. Permission alone never replaces a required Committee decision.
+- Committee-reserved decisions must be made in Committee meetings or documented Committee group discussions; preserve decision evidence. No undocumented individual override.
+- Cash and UPI are the only supported payment methods. Cheques are excluded.
+- Retention periods remain unspecified; no fixed duration or automatic deletion is invented.
+- Recommended interim privacy routing: Secretary first-line, President escalation, pending formal designation and official channel.
+- Public media uses minimisation, purpose/channel-specific permission, heightened safeguards for children and withdrawal/removal controls.
+
 ## Remaining M0 details
 
-1. Confirm role/office mapping, term and exact permissions for each appointed person in the private register.
-2. Document expense preparer/recorder/reviewer, approval limits, bill-payment execution, current bank signatory mandate and cheque-signature combinations.
-3. Define partial/full reversal and emergency procedures.
-4. Record numeric Whole Committee quorum, voting threshold, notice and minute/evidence rules.
-5. Approve retention periods by category, legal holds, backup expiry and exact deletion delegation after legal/accounting review.
-6. Designate the privacy/grievance contact and establish the official organization-controlled channel.
+1. Verify appointment method, instrument, term/effective dates and exact individual grants in the private register; owner may update the provisional template.
+2. Formally assign granular expense permissions, expense categories, approval limits and Committee-reserved categories; do not invent thresholds.
+3. Define partial/full reversal and emergency procedures for cash/UPI.
+4. Record numeric Whole Committee quorum, voting threshold, notice and minutes/evidence rules.
+5. Approve retention periods by category, legal holds, backup expiry and deletion delegation after legal/accounting review.
+6. Formally designate privacy/grievance contact and establish the official organization-controlled channel.
 7. Finalize photo consent wording, subject/guardian verification, permitted channels, withdrawal and removal procedure.
 8. Confirm minimum family/person fields and verification procedure.
 9. Obtain qualified Indian legal/accounting review before live data collection.
@@ -67,7 +78,7 @@ The owner has identified the current office-holders for the private appointment 
 
 ## Next actions
 
-1. Review the follow-up office-holder mapping documentation PR and its checks; do not force merge or bypass safeguards.
+1. Review PR #10 and all documentation changes; verify branch freshness and required checks before merge. No CI pass is inferred from an empty workflow-run result.
 2. Keep appointment names, private contact details, consent evidence and confidential committee minutes outside the public repository.
 3. Complete the remaining M0 details above and obtain qualified Indian legal/accounting review.
 4. Do not import member data, collect identifiable photographs or deploy production financial workflows until M0 and later release gates pass.
