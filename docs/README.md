@@ -27,3 +27,14 @@ Read in order:
 24. adr/
 
 Status terms: Proposed, Accepted, Implemented, Blocked, Not started. Documentation never implies implementation; implemented claims require code, tests, CI or operational evidence.
+
+
+## Documentation validation
+
+Run the dependency-free validator locally before submitting documentation changes:
+
+```bash
+python3 scripts/validate_docs.py
+```
+
+The `.github/workflows/docs-validation.yml` workflow runs the same validator for relevant pull requests and pushes to `main`. It checks indexed documentation paths, Markdown hygiene and selected high-impact M0 policy invariants. A passing documentation check does not replace organizational approval, security review, application tests or release gates.
