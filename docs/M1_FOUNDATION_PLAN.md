@@ -65,4 +65,4 @@ M1 may proceed as non-production engineering infrastructure while remaining form
 
 ## Current execution status
 
-This PR currently establishes the specification baseline only. The repository does not yet have a verified application package, frozen lockfile, full application CI or passing build. Do not mark M1 complete until all acceptance evidence exists.
+This PR currently establishes the specification baseline only. The available execution environment was checked: Node.js is 22.16.0, pnpm is not installed, and outbound DNS/network access to github.com is unavailable (git clone could not resolve github.com). Nuxt 4.7.1 requires Node.js ^22.22.3 or ^24.15.0 or >=26.0.0, so the available Node runtime is below its supported range. Use an exact supported Node patch (24.22.2 is the current candidate), install and pin pnpm, generate the lockfile in a network-enabled environment, then run the full M1 checks. No application package, frozen lockfile, full application CI or passing build has yet been verified. Do not mark M1 complete until all acceptance evidence exists.
