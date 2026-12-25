@@ -6,7 +6,7 @@ Updated: 2026-12-25 — owner-directed M0 decisions follow-up
 
 https://github.com/Rofikali/LJM-Platform  
 Default branch: main  
-Current documentation branch: docs/m0-owner-decisions-followup (new owner-directed follow-up)
+Current documentation branch: docs/m0-owner-decisions-followup (owner-directed M0 follow-up + initial documentation CI)
 
 ## Verified repository state before this checkpoint update
 
@@ -101,10 +101,18 @@ The owner identified the current Secretary and President. Personal names, contac
 
 ## Next actions
 
-1. Review the merged PR #11 documentation baseline and add/verify a minimal documentation CI gate before implementation PRs. Do not treat absent checks as passing; branch-protection settings remain unverified.
+1. This branch adds a dependency-free documentation validator and a GitHub Actions workflow. Its first PR run must pass before considering the documentation gate operational. Branch-protection settings remain unverified; configure required status checks only after verifying the workflow's exact check name.
 2. Keep appointment names, private contact details, consent evidence and confidential committee minutes outside the public repository.
 3. Complete the remaining M0 details above and obtain qualified Indian legal/accounting review.
 4. Do not import member data, collect identifiable photographs or deploy production financial workflows until M0 and later release gates pass.
+
+## Documentation CI baseline
+
+- `scripts/validate_docs.py` checks the docs index, indexed paths, Markdown UTF-8/final-newline/trailing-whitespace hygiene and key M0 invariants.
+- `.github/workflows/docs-validation.yml` runs on relevant documentation pull requests and pushes to `main`, with read-only contents permission and a pinned checkout action.
+- This is a narrow documentation gate, not application CI, security scanning, legal validation or production-release approval.
+- First workflow execution is pending PR creation; do not report it as passing until GitHub reports a successful run.
+- Branch protection is not yet verified or configured.
 
 ## Safety
 
