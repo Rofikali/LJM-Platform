@@ -1,3 +1,7 @@
+## Committee ratification cross-reference — GOV-08
+
+The proposed whitelist `hof_full_name`, `family_id`, `ward_or_para`, `primary_phone`, integer `family_member_count`, and `contribution_category` is pending Committee decision. The accepted baseline remains HOF name, only necessary HOF details and aggregate family-member count. No individual dependent roster, person-level dependent PII, member portal or public family roster is permitted. Phone, location and contribution category require necessity, sensitivity, access and retention review; Secretary or President remains final verifier under the current owner-approved rule.
+
 # M0 minimum data fields specification
 
 Status: Owner-directed family-centric baseline. The initial registry is not a person-by-person roster. HOF details beyond the name must be justified and approved before collection.
