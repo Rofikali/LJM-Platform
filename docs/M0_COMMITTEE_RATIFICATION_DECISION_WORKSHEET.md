@@ -44,7 +44,7 @@ Audit Sub-Committee has read-only oversight. No Auditor login category, shared a
 - Regular meeting notice: at least 7 days.
 - Emergency meeting notice: at least 24 hours.
 - Quorum: at least 50% + 1 of total Executive Committee membership.
-- Voting: simple majority of members present and entitled to vote.
+- Voting: simple majority of members present.
 - Tie: President has the casting vote.
 - Minutes: Secretary drafts within 48 hours; confirmation at the next meeting.
 
@@ -86,8 +86,8 @@ Two Mahalla/Ward representatives verify jurisdiction and uniqueness at onboardin
 
 ## GOV-09 — Retention and backup schedule (conditional)
 
-- Financial/contribution ledgers: 8 financial years baseline.
-- Inactive/archived HOF contact masking: after 2 years.
+- Financial/contribution ledgers: minimum 8 financial years.
+- Inactive/archived HOF contact masking: after 2 years from archival.
 - Encrypted daily backups: 30 days.
 - Encrypted monthly backups: 12 months.
 - Annual audited encrypted snapshot: 8 years.
