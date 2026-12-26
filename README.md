@@ -10,7 +10,7 @@ The project is delivered through explicit milestones and review gates. M1 is a n
 
 ## Current status
 
-- M0 governance ratification: GOV-01–GOV-09 adopted under LJM-RES-2026-12-26; PR #15 being prepared for review
+- M0 governance ratification: GOV-01–GOV-09 adopted under LJM-RES-2026-12-26; PR #15 ready for review, open and unmerged
 - M0 formal closure: OPEN — GOV-09 CA/legal review, private appointment/scoped-grant evidence, grievance-channel verification, HOF privacy review and technical-control evidence remain
 - M1 implementation: GATED — no engineering scaffold until M0 formal closure
 - Application scaffold and frozen dependency lockfile: not yet verified
