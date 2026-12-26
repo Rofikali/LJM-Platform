@@ -84,3 +84,11 @@ The draft proposes two local Ward/Mahalla representatives attesting residence an
 ## Proposed media removal service level — pending ratification
 
 The draft proposes removal from active platform views and organization-controlled public channels within 48 hours, with confirmation to the requester. Treat this as a proposed operational target only. LJM cannot guarantee removal from copies, caches or social platforms outside its control. Record requests, restrict disputed content promptly, remove controlled copies/derivatives, make reasonable platform takedown requests and explain any external limitations.
+
+
+## Ratified privacy and grievance controls — GOV-06/GOV-08
+
+- Resolution `LJM-RES-2026-12-26` designates the Committee Secretary as Grievance Officer. Acknowledge grievances within 3 working days; target resolution within 15 working days. These are adopted operational targets, not statutory deadline claims.
+- The Committee-designated official email address is intentionally not reproduced here and must not be published or used until mailbox ownership, access control, monitoring and recovery are verified. The Masjid Office Friday post-Jumu’ah desk also requires verified custody and privacy handling before activation.
+- GOV-08 ratifies the HOF whitelist: `hof_full_name`, `family_id`, `ward_or_para`, `primary_phone`, integer `family_member_count`, `contribution_category`. No dependent roster or dependent PII. Secretary or President remains final authoritative verifier; two Mahalla/Ward representatives support onboarding jurisdiction/uniqueness checks and annual pre-Ramadan aggregate-count review.
+- Ratification does not authorize production collection. Field necessity, classification, notice, access scope and privacy review remain required before production. GOV-09 contact masking remains disabled pending CA/legal review.
