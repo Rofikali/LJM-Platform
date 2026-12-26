@@ -1,17 +1,18 @@
 # Durable checkpoint — LJM Platform
 
-Updated: 2026-12-26 — M0 governance proposal and ratification worksheet
+Updated: 2026-12-26 — governance draft merged; ratification worksheet PR open
 
 ## Repository and pull requests
 
 Repository: https://github.com/Rofikali/LJM-Platform  
 Default branch: main  
-M0 branch: docs/m0-governance-policy-ratification-draft  
+M0 governance branch: docs/m0-governance-policy-ratification-draft  
 M1 foundation branch: m1/engineering-foundation
 
 - PR #12 — M0 owner-decision follow-up; merged into main as 477b5caaf1547fbe83e4008f669157c521a4bfc1.
-- PR #13 — M1 engineering foundation; merged into the old M0 working branch, not main. It remains specification-only and is not evidence of an implemented application.
-- PR #14 — governance and operations policy draft; intended as a draft PR to main, NOT ADOPTED. Keep open/draft pending formal Committee ratification and owner confirmation where needed.
+- PR #13 — M1 engineering foundation; merged into the old M0 working branch, not main. Specification-only; not evidence of implemented application.
+- PR #14 — governance and operations policy draft; merged into main as 68b4a8fd652e2b3cf00a7654fc13686f58c742c6. The document itself remains explicitly NOT ADOPTED; merge is not Committee ratification.
+- PR #15 — Committee ratification decision worksheet; open draft PR to main. Documentation only, NOT ADOPTED. https://github.com/Rofikali/LJM-Platform/pull/15
 - Branch protection/required-check configuration remains unverified. Do not claim it is enabled.
 
 ## Operative owner-approved baseline
@@ -29,12 +30,15 @@ M1 foundation branch: m1/engineering-foundation
 - Login categories remain Superuser, Admin, Treasurer and explicitly permissioned Operator. No new Auditor category is implied.
 - Actual office-holder identities, appointment instruments, private minutes and contact details remain in a restricted private register, not the public repository.
 
-## 2026-12-26 governance draft and worksheet
+## Governance documents
 
-The owner-submitted draft is preserved in docs/M0_GOVERNANCE_OPERATIONS_POLICY_DRAFT.md. It is a proposal only and contains unresolved conflicts with the operative baseline.
+- docs/M0_GOVERNANCE_OPERATIONS_POLICY_DRAFT.md preserves the owner-submitted policy proposal and explicitly records conflicts. Its merge in PR #14 did not adopt the proposed rules.
+- docs/M0_COMMITTEE_RATIFICATION_DECISION_WORKSHEET.md provides recommended defaults and an explicit resolution checklist. PR #15 adds it to the documentation index and checkpoint. It remains a proposal.
+- docs/README.md indexes both documents and reminds readers that accepted owner decisions remain operative.
 
-Added docs/M0_COMMITTEE_RATIFICATION_DECISION_WORKSHEET.md to provide a coherent set of recommended defaults and a resolution checklist. It is explicitly NOT ADOPTED. Key recommendations for Committee consideration:
-- Expense matrix: either Secretary or President independently up to ₹10,000; both jointly above ₹10,000 through ₹25,000; Whole Committee resolution above ₹25,000 or for reserved classes. The proposed ₹5,000 Category A monthly cap is treated as a separate aggregate budget ceiling, pending Committee definition.
+### PR #15 recommendations for Committee consideration
+
+- Expense matrix: either Secretary or President independently up to ₹10,000; both jointly above ₹10,000 through ₹25,000; Whole Committee resolution above ₹25,000 or for reserved classes. Proposed ₹5,000 Category A limit is a separate aggregate monthly budget ceiling, pending Committee definition.
 - Reversal remains separately approved by Secretary OR President, not Treasurer+Secretary by default.
 - Emergency spend is narrowly scoped, jointly authorized by Secretary and President, proposed cap ₹25,000 cumulative per incident, and subject to later Committee ratification; not an active bypass.
 - Committee procedure proposal: 7-day regular notice, 24-hour emergency notice, strict-majority quorum, majority of eligible votes cast, recorded abstentions/recusals, no automatic President casting vote, verifiable remote/group evidence, and minute confirmation.
@@ -68,5 +72,5 @@ Nuxt 4 / Vue 3 / strict TypeScript / Tailwind / Nitro / pnpm / Vitest / Playwrig
 - Use synthetic data only until M0 is formally closed and later release gates are approved.
 - Do not grant proposed roles/permissions or configure proposed numeric thresholds from draft text.
 - Do not enable automatic deletion, masking or backup expiry.
-- Do not merge PR #14 as policy adoption without ratification evidence and explicit owner confirmation for changes to owner-approved authority.
+- Do not merge PR #15 as policy adoption without ratification evidence and explicit owner confirmation for changes to owner-approved authority.
 - No milestone is complete without reproducible evidence and an updated durable checkpoint.
