@@ -1,8 +1,8 @@
 # M0 Committee Ratification Decision Worksheet
 
-**Organization:** Lokampur Jame Masjid (LJM)  
-**System:** Family Contribution & Administration Platform  
-**Status:** Assistant-prepared recommendations for Committee consideration — NOT ADOPTED  
+**Organization:** Lokampur Jame Masjid (LJM)
+**System:** Family Contribution & Administration Platform
+**Status:** Assistant-prepared recommendations for Committee consideration — NOT ADOPTED
 **Version:** 1.0 — 2026-12-26
 
 > This worksheet proposes coherent defaults to help the Committee make explicit decisions. It is not a Committee resolution, legal opinion, appointment instrument, or authority grant. Existing accepted owner decisions remain operative unless changed by valid authority and recorded evidence.
