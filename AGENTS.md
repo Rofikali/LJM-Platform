@@ -11,7 +11,7 @@ Build LJM (Lokampur Jame Masjid) as a family-centric contribution and organizati
 - Only Superuser, Admin, Treasurer and explicitly permissioned Operator accounts may log in. No member/family login, public self-registration or member portal.
 - Current Committee authority continues until a successor Committee formally takes over. Preserve historical authority and approvals.
 - Retain records by default. No automatic deletion or expiry. Deletion requires explicit instruction by the Committee, Secretary or President, recorded authority, reason and audit evidence; legal holds and mandatory retention duties block deletion.
-- Only Secretary and President may authorize organizational expenses. Technical permission remains a separate requirement.
+- Expense authority follows ratified GOV-01/GOV-02 (2026-12-26): Treasurer may independently approve Category A routine/utilities only up to ₹5,000 monthly aggregate within Committee-approved annual budget; ₹5,001–₹10,000 requires President OR Secretary approval with Treasurer countersign; ₹10,001–₹25,000 requires joint President AND Secretary approval plus Treasurer verification; above ₹25,000 requires formal Committee resolution. No self/family/owned-business/material-interest approval. Technical permission remains separate; no grant is implied.
 - Decisions may be made by the Committee, a specifically designated team or an explicitly authorized person within documented delegation. Committee-reserved matters cannot be delegated away.
 - Cash and UPI only; cheque workflows excluded.
 - Nuxt 4, Vue 3, strict TypeScript, Tailwind, Nitro, pnpm, Vitest and Playwright.
