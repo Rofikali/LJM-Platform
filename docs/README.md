@@ -16,21 +16,21 @@ Read in order:
 13. PUBLIC_WEBSITE_SPEC.md
 14. M0_DATA_FIELDS_SPEC.md
 15. REVERSAL_WORKFLOW.md
-15. REPOSITORY_STRUCTURE.md
-16. ARCHITECTURE.md
-17. DATA_MODEL.md
-18. PAYMENT_RULES.md
-19. RBAC.md
-20. SECURITY.md
-21. PRIVACY.md
-22. API_SPEC.md
-23. JSON_STORAGE.md
-24. BACKUP_RECOVERY.md
-25. TEST_STRATEGY.md
-26. M1_FOUNDATION_PLAN.md
-27. ROADMAP.md
-28. RELEASE_GATES.md
-29. adr/
+16. REPOSITORY_STRUCTURE.md
+17. ARCHITECTURE.md
+18. DATA_MODEL.md
+19. PAYMENT_RULES.md
+20. RBAC.md
+21. SECURITY.md
+22. PRIVACY.md
+23. API_SPEC.md
+24. JSON_STORAGE.md
+25. BACKUP_RECOVERY.md
+26. TEST_STRATEGY.md
+27. M1_FOUNDATION_PLAN.md
+28. ROADMAP.md
+29. RELEASE_GATES.md
+30. adr/
 
 Status terms: Proposed, Accepted, Implemented, Blocked, Not started. Documentation never implies implementation; implemented claims require code, tests, CI or operational evidence.
 
