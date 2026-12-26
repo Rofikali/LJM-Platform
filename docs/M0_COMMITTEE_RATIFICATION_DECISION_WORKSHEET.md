@@ -1,12 +1,12 @@
 # M0 Committee Ratification Decision Record
 
-**Organization:** Lokampur Jame Masjid (LJM)  
-**System:** Family Contribution & Administration Platform  
-**Status:** RATIFIED — 2026-12-26 (GOV-09 remains subject to qualified Indian CA/legal review)  
-**Resolution ID:** `LJM-RES-2026-12-26`  
-**Resolution/effective date:** 2026-12-26  
-**Quorum evidence:** Owner reports quorum satisfied; 150 members present. Exact eligible Executive Committee denominator, attendance and vote tally remain in the restricted offline register.  
-**Vote outcome:** Adopted by majority (exact tally retained privately).  
+**Organization:** Lokampur Jame Masjid (LJM)
+**System:** Family Contribution & Administration Platform
+**Status:** RATIFIED — 2026-12-26 (GOV-09 remains subject to qualified Indian CA/legal review)
+**Resolution ID:** `LJM-RES-2026-12-26`
+**Resolution/effective date:** 2026-12-26
+**Quorum evidence:** Owner reports quorum satisfied; 150 members present. Exact eligible Executive Committee denominator, attendance and vote tally remain in the restricted offline register.
+**Vote outcome:** Adopted by majority (exact tally retained privately).
 **Private evidence:** Signed original, attendance, names, signatures and minutes are confirmed stored in the private Masjid register; excluded from this public repository.
 
 > This public record contains policy values only. It is not the signed resolution and is not legal/CA advice. The detailed owner-confirmed authority matrix below controls over shorthand wording in the original printable sheet.
