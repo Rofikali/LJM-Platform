@@ -4,9 +4,9 @@ Updated: 2026-12-26 — Phase A ratification package prepared; awaiting signed C
 
 ## Repository and pull requests
 
-Repository: https://github.com/Rofikali/LJM-Platform  
-Default branch: main  
-M0 governance branch: docs/m0-governance-policy-ratification-draft  
+Repository: https://github.com/Rofikali/LJM-Platform
+Default branch: main
+M0 governance branch: docs/m0-governance-policy-ratification-draft
 M1 foundation branch: m1/engineering-foundation
 
 - PR #12 — M0 owner-decision follow-up; merged into main as 477b5caaf1547fbe83e4008f669157c521a4bfc1.
