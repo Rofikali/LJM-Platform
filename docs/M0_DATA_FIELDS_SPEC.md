@@ -1,6 +1,6 @@
 ## Committee ratification cross-reference — GOV-08
 
-The proposed whitelist `hof_full_name`, `family_id`, `ward_or_para`, `primary_phone`, integer `family_member_count`, and `contribution_category` is pending Committee decision. The accepted baseline remains HOF name, only necessary HOF details and aggregate family-member count. No individual dependent roster, person-level dependent PII, member portal or public family roster is permitted. Phone, location and contribution category require necessity, sensitivity, access and retention review; Secretary or President remains final verifier under the current owner-approved rule.
+The Committee ratified the strict HOF whitelist under GOV-08: `hof_full_name`, `family_id`, `ward_or_para`, `primary_phone`, integer `family_member_count`, and `contribution_category`. No individual dependent roster, person-level dependent PII, member portal or public family roster is permitted. Field necessity, sensitivity, access and retention still require review before production collection; Secretary or President remains final verifier.
 
 # M0 minimum data fields specification
 
@@ -54,7 +54,7 @@ Receipt: unique non-reusable receipt number, linked payment, issue/correction/vo
 
 ## 6. Governance, expense and audit records
 
-Expense fields and workflow actors are specified in EXPENSE_WORKFLOW.md. Only Secretary and President may authorize expenses, and the actor also needs an explicit scoped technical permission. Cash and UPI only.
+Expense fields and workflow actors are specified in EXPENSE_WORKFLOW.md. Expense approval follows the ratified GOV-01/GOV-02 tiered matrix in `EXPENSE_WORKFLOW.md`; organizational authority and explicit scoped technical permission are both required. Cash and UPI only.
 
 Governance decision records identify the Committee, designated team or explicitly authorized person; the delegation/authority reference; decision scope; date; participants where relevant; outcome; conditions; effective period; evidence reference; recorder and audit references. Confidential minutes and private appointment evidence remain outside this public repository.
 
