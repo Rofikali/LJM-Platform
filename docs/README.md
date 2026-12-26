@@ -34,7 +34,7 @@ Read in order:
 
 Status terms: Proposed, Accepted, Implemented, Blocked, Not started. Documentation never implies implementation; implemented claims require code, tests, CI or operational evidence.
 
-The governance policy draft and ratification worksheet are proposals only. Read them alongside M0_DECISION_REGISTER.md; the accepted owner decisions remain operative until valid ratification and any required owner confirmation are recorded.
+The Committee ratification record and decision register document GOV-01–GOV-09 adopted under LJM-RES-2026-12-26 and the explicit owner confirmations. M0 remains open pending the GOV-09 CA/legal gate and other closure evidence; ratification does not activate permissions or production workflows.
 
 ## Documentation validation
 
