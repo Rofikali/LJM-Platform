@@ -1,3 +1,7 @@
+## Committee ratification cross-reference — GOV-07
+
+The proposed no-registry-photo default, explicit event/directory consent and 48-hour removal target are pending formal decision. The existing privacy-first drafting baseline remains: document purpose/channel permission, avoid identifiable children by default, restrict disputed content promptly, and make no promise about third-party copies or caches.
+
 # Public content and photograph approval standard
 
 Status: Proposed publication baseline. On 2026-12-25 the owner directed us to proceed with these safeguards as the M0 drafting baseline. Secretary/President final approval authority is owner-approved; final consent text, official contact channel and operational designation still require formal confirmation.
@@ -79,8 +83,11 @@ The owner has approved proceeding with this consent, publication, child-safety a
 Do not commit identifiable member photographs, consent forms, personal contact details, appointment records or confidential committee minutes. Use synthetic fixtures and generic templates only.
 
 
-## Proposed 48-hour takedown target — pending ratification
+## Ratified 48-hour removal rule — GOV-07
 
-The owner-supplied 2026-12-26 draft proposes that an individual or HOF may request removal without stating a reason, and that the Secretary/Data Steward remove the photograph from active platform views and LJM-controlled public channels within 48 hours and confirm to the requester.
+The Committee ratified a 48-hour removal target for verified requests on LJM-controlled active platform and social channels. Restrict disputed material promptly while verifying the request; remove controlled originals/derivatives and record completion. Do not promise removal from third-party copies, downloads, caches or systems outside LJM control. The request route must be an organization-controlled, verified channel.
 
-This is a proposed service target, not an absolute guarantee for third-party social networks, external copies, search caches or other systems outside LJM's control. On receiving a credible request, restrict or unpublish the image promptly while verifying authority; remove controlled originals/derivatives and update caches under LJM control; make reasonable third-party takedown requests; log each action and explain any remaining external copy. Final responsibility, working-day/clock interpretation and official request channel require Committee confirmation.
+
+- GOV-07 was ratified under `LJM-RES-2026-12-26`: no photos are collected for HOF registry or contribution tracking. Identifiable event/directory photos require explicit written or recorded consent for a specific purpose and channel.
+- A verified removal request must be actioned within 48 hours on LJM-controlled platform and social channels. Do not promise removal from third-party copies, downloads or caches.
+- Keep consent and request evidence restricted. No real photographs, consent records or identifying details belong in this repository. Child-safety and guardian safeguards remain applicable.

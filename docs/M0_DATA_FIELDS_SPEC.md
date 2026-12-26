@@ -1,3 +1,7 @@
+## Committee ratification cross-reference — GOV-08
+
+The Committee ratified the strict HOF whitelist under GOV-08: `hof_full_name`, `family_id`, `ward_or_para`, `primary_phone`, integer `family_member_count`, and `contribution_category`. No individual dependent roster, person-level dependent PII, member portal or public family roster is permitted. Field necessity, sensitivity, access and retention still require review before production collection; Secretary or President remains final verifier.
+
 # M0 minimum data fields specification
 
 Status: Owner-directed family-centric baseline. The initial registry is not a person-by-person roster. HOF details beyond the name must be justified and approved before collection.
@@ -50,7 +54,7 @@ Receipt: unique non-reusable receipt number, linked payment, issue/correction/vo
 
 ## 6. Governance, expense and audit records
 
-Expense fields and workflow actors are specified in EXPENSE_WORKFLOW.md. Only Secretary and President may authorize expenses, and the actor also needs an explicit scoped technical permission. Cash and UPI only.
+Expense fields and workflow actors are specified in EXPENSE_WORKFLOW.md. Expense approval follows the ratified GOV-01/GOV-02 tiered matrix in `EXPENSE_WORKFLOW.md`; organizational authority and explicit scoped technical permission are both required. Cash and UPI only.
 
 Governance decision records identify the Committee, designated team or explicitly authorized person; the delegation/authority reference; decision scope; date; participants where relevant; outcome; conditions; effective period; evidence reference; recorder and audit references. Confidential minutes and private appointment evidence remain outside this public repository.
 
@@ -69,38 +73,33 @@ Secretary or President verifies the HOF/family information before authoritative 
 
 Retain records by default. No automatic deletion or expiry. Deletion requires explicit instruction by the Committee, Secretary or President, recorded authority, scope, reason and audit evidence. Block deletion where a legal hold or mandatory retention duty may apply. Archive or restrict access rather than deleting where appropriate.
 
-## 9. Deferred decisions
+## 9. Remaining HOF/data governance work
 
-- Exact optional HOF details (for example, whether a phone number or address is needed).
-- Family-member count verification/change procedure.
-- HOF succession/change procedure and evidence.
-- Formal delegation register and Committee-reserved matters.
-- Category-specific legal/accounting retention obligations and backup expiry.
-- Verification evidence standard and official privacy/grievance channel.
+- Define HOF succession, household split/merge and correction evidence.
+- Complete necessity, privacy notice, classification and access-scope review for each ratified whitelist field.
+- Verify appointment and permission scopes for Secretary/President and the two Mahalla/Ward representatives.
+- Complete category-specific legal/accounting retention review and backup release gate under GOV-09.
+- Verify the official grievance channel and secure physical desk operations.
 
-Do not make deferred fields mandatory. No real personal data may be collected until the applicable M0 and release gates are satisfied.
+The Committee has ratified the whitelist and count-verification process. Ratification does not authorize production data collection before the privacy and release gates are met.
+
+## 10. Ratified HOF whitelist and verification — GOV-08
+
+Resolution `LJM-RES-2026-12-26` adopts the strict whitelist:
+1. `hof_full_name` — Head of Family full name.
+2. `family_id` — system-generated unique family identifier.
+3. `ward_or_para` — minimal ward/para field.
+4. `primary_phone` — primary contact number.
+5. `family_member_count` — integer aggregate count only.
+6. `contribution_category` — restricted category; no explanatory reason or inferred sensitive trait.
+
+No individual dependent names, phone numbers, ages, dates of birth, identity numbers, photographs or member profiles. No member login, member portal or dependent roster.
+
+Two Mahalla/Ward representatives verify jurisdiction and uniqueness at onboarding and conduct an annual pre-Ramadan aggregate-count review. Secretary or President remains the final authoritative verifier for creation/material changes. Record only minimal verification outcome and evidence reference; do not retain unnecessary identity-document copies.
+
+Before production collection, review field necessity, purpose, classification, notice, access scope and retention. This specification records the adopted field policy but does not authorize live personal data.
 
 
-## 10. Owner-supplied proposed HOF whitelist and verification — pending ratification
+## Ratified HOF whitelist — GOV-08
 
-The 2026-12-26 draft proposes these fields:
-1. HOF full name.
-2. System-generated Family ID.
-3. Residential Ward / Para / House Identifier.
-4. Primary contact number (mobile/WhatsApp).
-5. Total family-member count as an integer; no individual dependent names, ages or ID numbers.
-6. Contribution status/category, with examples Standard or Exempt/Zakat-eligible.
-
-This is a proposed whitelist, not approval to collect all six fields. Family ID remains system-generated. HOF name and family-member count remain the current minimal baseline. Ward/Para/House Identifier and phone number must be justified as necessary, marked optional or required by an approved purpose, classified and access-scoped. A contribution category that may reveal personal circumstances requires heightened restriction and a clear operational need; do not store reasons or infer sensitive traits. Do not make a field mandatory until the Committee ratifies its purpose and notice.
-
-### Proposed initial verification
-
-The draft proposes two appointed Mahalla/Ward representatives to attest that the HOF resides within Lokampur jurisdiction and is not duplicated under another household. Their evidence should be limited to attestation, date and representative identity/reference; do not create a full dependent roster or collect unnecessary identity-document copies.
-
-The existing owner-approved rule requires Secretary or President verification before authoritative creation or material change. The proposed representatives may provide supporting attestation, but the final verifier/approver and duplicate-resolution process must be expressly confirmed.
-
-### Proposed annual count review
-
-The draft proposes an annual aggregate family-member count check before Ramadan, conducted by the Secretary/Ward representatives with the HOF. Only the integer count and necessary verification metadata should be recorded; no individual dependent names, ages or ID numbers. Define how count decreases/increases, non-response, dispute, household split/merge and HOF succession are handled.
-
-Until ratification, do not implement mandatory Ward/Para/House, phone or contribution-category fields, and do not replace the existing Secretary/President verification authority.
+The Committee ratified the strict HOF whitelist under `LJM-RES-2026-12-26`: `hof_full_name`, `family_id`, `ward_or_para`, `primary_phone`, integer `family_member_count`, and `contribution_category`. Do not add dependent names, dependent phone numbers, dates of birth, identity numbers, photographs or individual member profiles. Two Mahalla/Ward representatives support jurisdiction/uniqueness verification at onboarding and annual pre-Ramadan aggregate count review; Secretary or President remains the final authoritative verifier. This policy ratification does not authorize production collection until necessity, classification, access scope, privacy notice and legal review are complete.

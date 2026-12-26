@@ -1,3 +1,7 @@
+## Committee ratification cross-reference — GOV-06
+
+The proposed Secretary Grievance Officer designation, privacy email placeholder, physical drop-box, three-working-day acknowledgement and 15-working-day resolution target remain pending in the M0 decision register. Do not publish or use the placeholder email until organization ownership, mailbox activation, access control and monitoring are verified. Keep private grievance records restricted; service targets are not statutory deadlines.
+
 # Privacy and data governance
 
 Status: Privacy baseline and public-media safeguards are documented. Exact retention periods, official contact channel and final legal notice require formal approval and qualified review before live personal data is collected. This document is not legal advice.
@@ -65,18 +69,18 @@ No third-party analytics/AI sharing of member data by default. Exports are sensi
 Confirm responsible legal/organizational entity and authority; privacy notice and terms; minimum fields/purposes; designated privacy contact and official channel; category-specific mandatory retention obligations, legal-hold checks and backup expiry; explicit deletion instruction workflow; media consent, approval and removal process; staff appointment workflow; applicable-law review; backup/security/incident controls.
 
 
-## Proposed grievance channel and service levels — pending ratification
+## Ratified grievance and HOF privacy controls — GOV-06/GOV-08
 
-The owner-supplied draft proposes the Secretary as Grievance Officer, or a formally appointed Data Steward; a three-working-day acknowledgement target and 15-working-day resolution target; and a physical route at the Masjid Office Notice Board / Secretary Desk on Fridays after Jumu'ah.
+Resolution `LJM-RES-2026-12-26` designates the Committee Secretary as Grievance Officer. Acknowledge within 3 working days and target resolution within 15 working days; these are adopted operational targets, not statutory deadline claims. President escalation remains subject to conflict/appointment rules.
 
-The draft email `privacy@lokampurjamemasjid.org` is a placeholder only. Do not publish it or send personal data until the organization confirms domain ownership, mailbox activation, access control, monitoring and recovery. Confirm the physical desk's availability, privacy of submissions and responsible person. Define working-day calendar, acknowledgement/resolution clock, pause/extension reasons, urgent incident escalation and alternate contact before launch. These are proposed service targets, not statements of statutory deadlines.
+The Committee-designated official email address is not reproduced here and must not be published or used until mailbox ownership, access control, monitoring and recovery are verified. The Masjid Office Friday post-Jumu’ah physical channel also requires verified custody and privacy handling before activation.
 
-## Proposed HOF field set and verification — pending ratification
+GOV-08 ratifies the HOF whitelist: `hof_full_name`, `family_id`, `ward_or_para`, `primary_phone`, integer `family_member_count`, `contribution_category`. No dependent roster or dependent PII. Secretary or President remains final authoritative verifier; two Mahalla/Ward representatives support onboarding jurisdiction/uniqueness checks and annual pre-Ramadan aggregate-count review. Field necessity, classification, notice and access scope must be reviewed before production collection.
 
-The draft proposes HOF name, system Family ID, Ward/Para/House Identifier, primary mobile/WhatsApp number, aggregate family-member count and contribution status/category. The current minimum remains HOF name, only necessary approved HOF details and family-member count. Do not automatically require phone/address or collect a Zakat-eligibility reason. Such categories may expose sensitive personal circumstances and must have a documented purpose, strict access, notice and qualified review.
+GOV-09 contact masking remains disabled pending qualified Indian CA/legal review. No automated deletion, masking or backup expiry is enabled.
 
-The draft proposes two local Ward/Mahalla representatives attesting residence and duplicate-household status, followed by an annual aggregate count check before Ramadan. Reconcile their supporting attestation with the existing requirement for Secretary/President final verification. No individual dependent roster is authorized.
 
-## Proposed media removal service level — pending ratification
-
-The draft proposes removal from active platform views and organization-controlled public channels within 48 hours, with confirmation to the requester. Treat this as a proposed operational target only. LJM cannot guarantee removal from copies, caches or social platforms outside its control. Record requests, restrict disputed content promptly, remove controlled copies/derivatives, make reasonable platform takedown requests and explain any external limitations.
+- Resolution `LJM-RES-2026-12-26` designates the Committee Secretary as Grievance Officer. Acknowledge grievances within 3 working days; target resolution within 15 working days. These are adopted operational targets, not statutory deadline claims.
+- The Committee-designated official email address is intentionally not reproduced here and must not be published or used until mailbox ownership, access control, monitoring and recovery are verified. The Masjid Office Friday post-Jumu’ah desk also requires verified custody and privacy handling before activation.
+- GOV-08 ratifies the HOF whitelist: `hof_full_name`, `family_id`, `ward_or_para`, `primary_phone`, integer `family_member_count`, `contribution_category`. No dependent roster or dependent PII. Secretary or President remains final authoritative verifier; two Mahalla/Ward representatives support onboarding jurisdiction/uniqueness checks and annual pre-Ramadan aggregate-count review.
+- Ratification does not authorize production collection. Field necessity, classification, notice, access scope and privacy review remain required before production. GOV-09 contact masking remains disabled pending CA/legal review.

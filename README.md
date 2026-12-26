@@ -10,12 +10,13 @@ The project is delivered through explicit milestones and review gates. M1 is a n
 
 ## Current status
 
-- M0 owner-decision follow-up: open PR #12
-- M1 engineering foundation plan: open stacked PR #13
+- M0 governance ratification: GOV-01–GOV-09 adopted under LJM-RES-2026-12-26; PR #15 ready for review, open and unmerged
+- M0 formal closure: OPEN — GOV-09 CA/legal review, private appointment/scoped-grant evidence, grievance-channel verification, HOF privacy review and technical-control evidence remain
+- M1 implementation: GATED — no engineering scaffold until M0 formal closure
 - Application scaffold and frozen dependency lockfile: not yet verified
-- Production use: not authorized
+- Production use: NOT authorized; no live data, payments or elevated permissions
 
-See [docs/README.md](docs/README.md) for the documentation index and [next.md](next.md) for the durable handoff checkpoint.
+See [docs/README.md](docs/README.md) for the documentation index, [docs/COMMITTEE_RATIFICATION_SHEET.md](docs/COMMITTEE_RATIFICATION_SHEET.md) for the printable decision sheet, and [next.md](next.md) for the durable handoff checkpoint.
 
 ## Initial technical direction
 

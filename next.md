@@ -1,124 +1,61 @@
 # Durable checkpoint — LJM Platform
 
-Updated: 2026-12-25 — owner-directed M0 decisions and M1 foundation alignment
+Updated: 2026-12-26 — Phase B governance reconciliation committed to PR #15 branch; M0 formal closure remains open.
 
-## Repository and pull requests
+## Repository and PR
 
 Repository: https://github.com/Rofikali/LJM-Platform
 Default branch: main
-M0 branch: docs/m0-owner-decisions-followup
-M1 branch: m1/engineering-foundation
+M0 governance branch: docs/m0-governance-policy-ratification-draft
+PR #15: https://github.com/Rofikali/LJM-Platform/pull/15
 
-- PR #12 — M0 owner-decision follow-up; merged into main as 477b5caaf1547fbe83e4008f669157c521a4bfc1.
-- PR #13 — M1 engineering foundation; merged into docs/m0-owner-decisions-followup (not main) as f774275058c1ee97f629fd4c5fc4f5ace87509b7. It remains a specification-only branch baseline and has not been merged to main.
-- PR #14 — current owner-submitted Governance & Operations Policy draft; open as a draft PR to main. It is NOT adopted and does not alter operative rules.
-- Branch-protection/required-check configuration remains unverified. A read attempt was denied by GitHub integration permissions; do not claim protection is enabled.
+PR #15 contains the M0 governance/rule documentation. Phase B updates record Committee resolution `LJM-RES-2026-12-26`, effective 2026-12-26, and explicit owner confirmations. Do not merge until required CI, review and governance gates pass. No permission grant or production feature is activated by this documentation update.
 
-## Owner-directed governance baseline (2026-12-25)
+## Ratification evidence (redacted)
 
-- Current President and Secretary have been identified by the owner. Their personal names, appointment evidence and contact details remain in a private restricted register and must not be committed to this public repository.
-- Current Committee and office-holder authority continues until a successor Committee formally takes over. On succession, close the old authority period and record the new Committee/effective date; preserve historical approvals and audit links.
-- Retain records by default. No automatic deletion or expiry. Deletion requires an explicit instruction by the Committee, Secretary or President, with authority, scope, reason and audit evidence recorded. Legal holds and mandatory retention duties block deletion. Prefer archive/restrict-access over deletion.
-- Initial family registry is family-centric: HOF name, only necessary HOF details, and family-member count. Do not create a full member roster or Person-per-member records by default.
-- No member/family login, public registration, member portal or public family directory.
-- Only Superuser, Admin, Treasurer and explicitly permissioned Operator accounts may log in.
-- Only Secretary and President may authorize organizational expenses; explicit scoped technical permission is also required. Whether either may approve alone or joint approval applies to some categories remains open.
-- Decisions may be made by the Committee, a specifically designated team or an explicitly authorized person within documented delegation. Whole-Committee-reserved matters cannot be delegated away.
-- Cash and UPI only; cheque workflows excluded.
-- Qualified legal/accounting review is deferred to a later stage; it is not represented as completed.
+- Owner reports signed original resolution, attendance and private minutes are stored in the restricted offline Masjid register and excluded from GitHub.
+- Resolution/effective date: 2026-12-26.
+- Quorum: owner reports satisfied; 150 present. Exact Executive Committee denominator and vote tally remain private; public summary states adoption by majority.
+- All nine GOV decisions are adopted. The detailed hybrid expense matrix and standard reversal Option 1 owner confirmation control over less-specific proposal wording.
 
-## Existing financial and operational invariants
+## Adopted governance decisions
 
-- Family is the contribution unit; baseline ₹100 per family per applicable month; calendar year January–December.
-- Obligation history begins in the family's joining month; no earlier-month back-billing.
-- Unpaid contributions carry forward indefinitely until paid or formally waived; no interest, late fee, compounding or penalty by default.
-- Superuser approves contribution waivers/write-offs.
-- Treasurer leads payment confirmation/reconciliation; payment reversals require separate Secretary/President approval and no self-approval.
-- Secretary or President may issue, correct or void receipts with explicit permission and audit.
-- Money is integer paise; payment and audit history are immutable through linked correction/reversal records.
-- No real personal or financial data, private photographs, credentials, tokens, backups or production exports in Git.
+1. **GOV-01/GOV-02 — Expense authority:** Category A routine/utilities ≤₹5,000 aggregate/month within Committee-approved annual budget: Treasurer may independently approve. ₹5,001–₹10,000: President OR Secretary approval plus Treasurer countersign. ₹10,001–₹25,000: joint President AND Secretary approval plus Treasurer verification. Above ₹25,000: formal Committee resolution. No invoice/commitment splitting. Conflict-of-interest prohibition applies to all roles.
+2. **GOV-03 — Delegation:** Role IDs only: President, Secretary, Treasurer, Data_Tech_Steward, Audit_SubCommittee (two read-only members). Treasurer records contributions/expenses, approves Category A only, executes separately approved original-source refunds within 7 working days; no unilateral approval above ₹5,000, emergency override or own reversal. No Auditor login category/shared account/automatic grant.
+3. **GOV-04 — Committee procedure:** 7-day regular notice; 24-hour emergency notice; quorum ≥50%+1 of total Executive Committee membership; simple majority of members present; President casting vote on tie; minutes drafted within 48 hours and confirmed next meeting.
+4. **GOV-05 — Reversals/refunds/emergency:** append-only linked REVERSAL/ADJUSTMENT; separate approval by President OR Secretary, no self-approval; Treasurer records adjustment and may execute approved refund to original source within 7 working days. Emergency expense ≤₹25,000 per incident jointly authorized by President+Secretary, logged within 24 hours as EMERGENCY_OVERRIDE and submitted to next Committee meeting for ratification.
+5. **GOV-06 — Grievance:** Secretary is Grievance Officer; 3-working-day acknowledgement and 15-working-day resolution target; official email not published/used until mailbox ownership, access, monitoring and recovery verified; physical desk custody/privacy verification required.
+6. **GOV-07 — Photos:** no photos for HOF/contributions; explicit written/recorded consent for identifiable event/directory photos; remove from LJM-controlled channels within 48 hours after verified request; no third-party cache/copy guarantee.
+7. **GOV-08 — HOF:** strict whitelist `hof_full_name`, `family_id`, `ward_or_para`, `primary_phone`, integer `family_member_count`, `contribution_category`; two Mahalla/Ward reps verify onboarding jurisdiction/uniqueness and annual pre-Ramadan count; Secretary/President final verifier; no dependent roster.
+8. **GOV-09 — Retention:** 8 financial years ledger baseline; inactive/archived HOF contact masking after 2 years from archival; encrypted daily backups 30 days, monthly 12 months, annual audited snapshot 8 years. All subject to qualified Indian CA/legal review; eight years is not a universal legal claim. Automated record deletion, contact masking and backup expiry remain DISABLED.
 
-## M1 scope and current evidence
+## Phase B files updated
 
-M1 is a non-production engineering foundation. It may establish a reproducible toolchain, lint/typecheck/test/build CI, secret hygiene, synthetic fixtures and optional Docker development support. It does not authorize M2 domain persistence, M3 production identity, M4 real family data, M5 real payments, M7 destructive retention operations or M9 deployment.
+- `docs/M0_DECISION_REGISTER.md` — adopted GOV-01…GOV-09, owner confirmations and open closure gates.
+- `docs/M0_COMMITTEE_RATIFICATION_DECISION_WORKSHEET.md` — converted to redacted adopted decision record.
+- `docs/COMMITTEE_RATIFICATION_SHEET.md` — redacted adoption record; no PII.
+- `docs/M0_PERMISSION_MATRIX.md` — ratified authority policy, no technical grants.
+- `docs/EXPENSE_WORKFLOW.md`, `docs/REVERSAL_WORKFLOW.md` — detailed tiered expense and reversal/refund rules.
+- `docs/RETENTION_SCHEDULE.md` — conditional GOV-09 schedule; destructive automation disabled.
+- `docs/COMMITTEE_DECISION_PROTOCOL.md` — adopted committee procedure.
+- `docs/PRIVACY.md`, `docs/PUBLIC_MEDIA_STANDARD.md`, `docs/M0_DATA_FIELDS_SPEC.md` — authoritative overlays for grievance, media and HOF.
+- `AGENTS.md`, `README.md`, `docs/README.md` — policy/status cross-references.
 
-Nuxt 4 / Vue 3 / strict TypeScript / Tailwind / Nitro / pnpm / Vitest / Playwright remain the selected direction. No C, C++, Rust or native modules.
+## M0 closure — OPEN (not complete)
 
-The M0/M1 branches now align:
-- AGENTS.md — privileged staff-only login; no authenticated members or member portal.
-- docs/M0_DATA_FIELDS_SPEC.md — HOF name, only necessary HOF details and family-member count; no default individual roster.
-- docs/M0_DECISION_REGISTER.md and docs/M0_OWNER_DECISIONS_FOLLOWUP.md — current Committee continuity, retain-by-default and deletion instruction authority.
-- docs/M0_PERMISSION_MATRIX.md and docs/RBAC.md — HOF/family permissions, explicit team/person delegation and deletion authorization.
-- docs/PUBLIC_WEBSITE_SPEC.md — public website and restricted staff console only; no member portal.
-- docs/DATA_MODEL.md — no Person-per-member entity; adds Committee term and explicit delegation concepts.
-- docs/ARCHITECTURE.md and docs/PRODUCT_SPEC.md — align product scope, governance and retention with owner direction.
-- docs/RETENTION_SCHEDULE.md — no automatic deletion/expiry; explicit Committee/Secretary/President instruction and legal-hold checks.
-- docs/PRIVACY.md — aligns data minimization and deletion authority with the same retain-by-default instruction rule.
-- docs/ROADMAP.md, docs/API_SPEC.md, docs/JSON_STORAGE.md and docs/REPOSITORY_STRUCTURE.md — remove person-roster/member-portal assumptions.
-- docs/M1_FOUNDATION_PLAN.md — records M1 constraints and acceptance criteria.
-- README.md and next.md — corrected product description and durable checkpoint.
+Committee ratification and owner confirmations are complete. Formal M0 closure is still blocked by:
+1. Qualified Indian CA/legal review of GOV-09, including category-specific periods, legal holds, HOF masking and backup expiry.
+2. Private appointment/delegation register verification: appointment instruments, terms, grantors, exact permission keys/resource scopes, review and revocation.
+3. Verification of the designated grievance mailbox ownership/access/monitoring/recovery and physical desk custody/privacy.
+4. HOF field necessity, classification, privacy notice and access review before production collection.
+5. Technical-control evidence and security review before M1.
 
-Current M1 work is still documentation/specification only. The available executor has Node.js 22.16.0, no pnpm installation and no outbound DNS/network access to github.com; cloning the repository failed at DNS resolution. Nuxt 4.7.1 requires Node.js ^22.22.3 or ^24.15.0 or >=26.0.0, so this runtime is below the supported range. No application package, frozen lockfile, full application CI or passing build has yet been verified. Continue in a network-enabled Node 24.22.2 (candidate) environment with an exact pnpm pin; do not fabricate a lockfile or mark M1 complete until install, lockfile, lint, format, typecheck, tests, build and CI evidence are present.
+No automatic deletion, contact masking or backup expiry. No hard-delete endpoints. No live payments, gateways, production flags, real HOF data or elevated RBAC grants. Synthetic fixtures only.
 
-## Remaining formal M0 confirmations
+## PR #15 / CI
 
-1. Expense categories, monetary limits, budget authority, Committee-reserved thresholds and cash/UPI execution assignments.
-2. Independent vs joint Secretary/President expense approval by category.
-3. Delegation register and exact matters reserved to the Whole Committee.
-4. Committee quorum, voting/tie/recusal, notice, minutes approval and electronic group-discussion evidence rules.
-5. Full/partial reversal and emergency procedures; cash count and UPI reconciliation standards.
-6. Official privacy/grievance designation and organization-controlled contact channel.
-7. Final photo/guardian consent wording, approved publication channels and withdrawal/takedown operations.
-8. Category-specific retention obligations, legal holds and backup expiry after qualified review.
-9. Exact necessary HOF details, family-member count verification/change procedure and HOF succession/change evidence.
-10. Qualified Indian legal/accounting review before live data, production financial operations or identifiable public media.
-11. Branch protection and required-check configuration; current integration cannot verify it.
+PR #15 is marked Ready for review, open and unmerged. The latest successful Documentation validation run is recorded in the PR body and GitHub Actions. Re-check CI against the current head before merging; any subsequent commit requires a fresh validation run. Do not claim M0 complete.
 
-## Safety and release gates
+## Phase C / M1 gate
 
-- Keep actual office-holder identities, appointment instruments, private Committee minutes, consent evidence and contact details out of the public repository.
-- Do not create individual family-member profiles by default.
-- Do not enable automatic deletion or expiry.
-- Do not collect real data or process live payments during M1.
-- Do not deploy or merge stacked PR #13 before PR #12 and required checks.
-- No milestone is complete without reproducible test evidence and updated checkpoint.
-
-
-## 2026-12-26 — Owner-submitted Governance & Operations Policy draft
-
-New source document: `docs/M0_GOVERNANCE_OPERATIONS_POLICY_DRAFT.md`.
-
-Status: **Draft for Committee Ratification — NOT ADOPTED.** The owner's draft has been preserved and indexed. It contains concrete proposals for expense categories/limits, approval thresholds, role/delegation scopes, Committee notice/quorum/voting/minutes, reversal/refund/emergency procedures, grievance contact/SLA, photo consent/removal, HOF fields/verification and retention/backup schedules.
-
-The following conflicts are explicitly recorded and remain unresolved:
-- Existing expense-authority rule is Secretary/President only; draft proposes Treasurer/Cashier and Secretary+Treasurer authority for some expense classes.
-- Existing reversal rule requires separate Secretary OR President approval; draft proposes dual Treasurer+Secretary approval.
-- Category A monthly limit, Category B incident limits, ₹10,000 office-holder threshold and Category C Committee approval overlap and need one coherent approval matrix.
-- Committee numeric rules, President tie-break edge cases and recusal/voting denominator require formal confirmation.
-- Data & Tech Steward and Audit Sub-Committee need eligible account categories and exact least-privilege grants; no new Auditor login category is assumed.
-- HOF Ward/Para/House, phone and contribution category fields remain proposed, not mandatory. Two Ward/Mahalla attestations must be reconciled with Secretary/President final verification.
-- Grievance email is a placeholder and must not be published until verified. Three/15 working-day and 48-hour media removal targets are proposed.
-- Eight-year ledger minimum, two-year contact masking and daily/monthly backup rotation require qualified review and Committee approval. No backup expiry is enabled.
-
-Files updated on the M0 branch:
-- `docs/M0_GOVERNANCE_OPERATIONS_POLICY_DRAFT.md`
-- `docs/M0_DECISION_REGISTER.md`
-- `docs/EXPENSE_WORKFLOW.md`
-- `docs/COMMITTEE_DECISION_PROTOCOL.md`
-- `docs/REVERSAL_WORKFLOW.md`
-- `docs/RETENTION_SCHEDULE.md`
-- `docs/M0_DATA_FIELDS_SPEC.md`
-- `docs/M0_PERMISSION_MATRIX.md`
-- `docs/RBAC.md`
-- `docs/PRIVACY.md`
-- `docs/PUBLIC_MEDIA_STANDARD.md`
-- `docs/README.md`
-
-No application code, role grants, numeric policy configuration, live data, backup expiry, production transactions or deployment were changed. Existing accepted owner decisions remain operative pending a valid Committee resolution and explicit owner confirmation where authority changes.
-
-
-## Current GitHub state — 2026-12-26
-
-- main: 477b5caaf1547fbe83e4008f669157c521a4bfc1 (PR #12 merge).
-- PR #14: docs/m0-governance-policy-ratification-draft → main; draft for Committee ratification, documentation only.
-- PR #13 is merged only into the old M0 working branch, not main. Do not assume M1 implementation or release completion from that merge.
+Phase C is **not yet authorized to start**. After M0 formal closure is evidenced, begin the non-production M1 foundation: Nuxt 4, Vue 3, strict TypeScript, Tailwind, Nitro, exact pnpm version/frozen lockfile, modular monolith, server-side authorization, strict HOF whitelist, append-only ledger, Vitest and Playwright synthetic fixtures. No production flags, live payment gateways, hard-delete endpoints or automated backup expiry.
