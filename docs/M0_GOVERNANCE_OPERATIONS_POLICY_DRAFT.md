@@ -1,9 +1,9 @@
 # Governance & Operations Policy — M0/M1 Baseline
 
-**Organization:** Lokampur Jame Masjid (LJM)  
-**System:** Family Contribution & Administration Platform  
-**Status:** Draft for Committee Ratification — NOT ADOPTED  
-**Version:** Draft 1  
+**Organization:** Lokampur Jame Masjid (LJM)
+**System:** Family Contribution & Administration Platform
+**Status:** Draft for Committee Ratification — NOT ADOPTED
+**Version:** Draft 1
 **Authority:** Owner-submitted proposal; no Committee resolution or ratification evidence has yet been supplied.
 
 ## 0. Status, precedence and implementation boundary
