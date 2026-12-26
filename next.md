@@ -13,7 +13,6 @@ M1 foundation branch: m1/engineering-foundation
 - PR #13 — M1 engineering foundation; merged into the old M0 working branch, not main. Specification-only; not evidence of implemented application.
 - PR #14 — governance and operations policy draft; merged into main as 68b4a8fd652e2b3cf00a7654fc13686f58c742c6. Merge is documentation-only and is not Committee ratification.
 - PR #15 — Committee ratification package; open, unmerged, DRAFT. Keep draft until official Committee resolution values are populated. https://github.com/Rofikali/LJM-Platform/pull/15
-- PR #15 current head before Phase A edits: dca5719efa49c1b5f4dea1fa73d7ea8c8de1f704. Refresh GitHub head/CI evidence after this package update.
 - Branch protection/required-check configuration remains unverified.
 
 ## Phase A deliverables
