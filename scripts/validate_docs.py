@@ -49,17 +49,18 @@ for path in sorted((ROOT / "docs").rglob("*.md")) + [ROOT / "README.md", ROOT / 
 register = (ROOT / "docs" / "M0_DECISION_REGISTER.md").read_text(encoding="utf-8")
 expenses = (ROOT / "docs" / "EXPENSE_WORKFLOW.md").read_text(encoding="utf-8")
 payments = (ROOT / "docs" / "PAYMENT_RULES.md").read_text(encoding="utf-8")
+reversals = (ROOT / "docs" / "REVERSAL_WORKFLOW.md").read_text(encoding="utf-8")
 checks = {
     "family contribution starts in joining month": "joining calendar month" in register.lower(),
     "no earlier-month back-billing": "no earlier-month back-billing" in register.lower(),
     "ratified Category A Treasurer authority is capped": "category a" in expenses.lower() and "treasurer may independently approve category a" in expenses.lower() and "₹5,000" in expenses,
     "ratified middle-tier approval requires President or Secretary": "president or secretary" in expenses.lower() and "₹5,001–₹10,000" in expenses,
     "ratified upper-tier approval requires joint President and Secretary": "president and secretary jointly approve" in expenses.lower() and "₹10,001–₹25,000" in expenses,
-    "ratified high-value expense requires Committee resolution": "above ₹25,000" in expenses and "formal committee resolution" in expenses.lower(),
+    "ratified high-value expense requires Committee resolution": "above ₹25,000" in expenses.lower() and "formal committee resolution" in expenses.lower(),
     "cash and UPI only": "cash" in payments.lower() and "upi" in payments.lower(),
     "no penalty by default": "no interest" in payments.lower() and "penalty" in payments.lower(),
     "no member/family login": "no member" in register.lower() and "no public self-registration" in register.lower(),
-    "standard reversal approver is President OR Secretary": "president or secretary" in payments.lower() and "no self-approval" in payments.lower(),
+    "standard reversal approver is President OR Secretary": "president or secretary" in reversals.lower() and "no self-approval" in reversals.lower(),
     "GOV-09 automation remains disabled": "disabled" in (ROOT / "docs" / "RETENTION_SCHEDULE.md").read_text(encoding="utf-8").lower() and "ca/legal review" in (ROOT / "docs" / "RETENTION_SCHEDULE.md").read_text(encoding="utf-8").lower(),
 }
 for description, passed in checks.items():
