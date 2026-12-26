@@ -9,9 +9,9 @@ Default branch: main
 M0 branch: docs/m0-owner-decisions-followup
 M1 branch: m1/engineering-foundation
 
-- PR #12 — M0 owner-decision follow-up; open, not merged. Head before M1 stack: f07b3e6ae6adc8ae94ed12a76a8d805abe32244c. Base: main at dd74d40fe73ded4cb649db1aec80987ce916f181.
-- PR #13 — M1 engineering foundation; open, not merged; deliberately stacked on PR #12. The latest M1 head must be read from GitHub after this checkpoint commit.
-- PR #13 must not merge before PR #12 is reviewed and merged.
+- PR #12 — M0 owner-decision follow-up; merged into main as 477b5caaf1547fbe83e4008f669157c521a4bfc1.
+- PR #13 — M1 engineering foundation; merged into docs/m0-owner-decisions-followup (not main) as f774275058c1ee97f629fd4c5fc4f5ace87509b7. It remains a specification-only branch baseline and has not been merged to main.
+- PR #14 — current owner-submitted Governance & Operations Policy draft; open as a draft PR to main. It is NOT adopted and does not alter operative rules.
 - Branch-protection/required-check configuration remains unverified. A read attempt was denied by GitHub integration permissions; do not claim protection is enabled.
 
 ## Owner-directed governance baseline (2026-12-25)
@@ -115,3 +115,10 @@ Files updated on the M0 branch:
 - `docs/README.md`
 
 No application code, role grants, numeric policy configuration, live data, backup expiry, production transactions or deployment were changed. Existing accepted owner decisions remain operative pending a valid Committee resolution and explicit owner confirmation where authority changes.
+
+
+## Current GitHub state — 2026-12-26
+
+- main: 477b5caaf1547fbe83e4008f669157c521a4bfc1 (PR #12 merge).
+- PR #14: docs/m0-governance-policy-ratification-draft → main; draft for Committee ratification, documentation only.
+- PR #13 is merged only into the old M0 working branch, not main. Do not assume M1 implementation or release completion from that merge.
