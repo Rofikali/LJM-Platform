@@ -1,3 +1,9 @@
+## Committee ratification cross-reference — GOV-03 / GOV-01 / GOV-02 / GOV-05
+
+The nine-decision ratification package is tracked in `M0_DECISION_REGISTER.md` and `M0_COMMITTEE_RATIFICATION_DECISION_WORKSHEET.md`. PR #15 remains Draft. Proposed organizational roles President, Secretary, Treasurer, Data_Tech_Steward and two-member Audit_SubCommittee are not new authentication categories and do not grant permissions. Keep individual appointments in the private register using role IDs in public documentation.
+
+All proposed permission expansions remain `[COMMITTEE_DECISION_PENDING]`. In particular, do not grant Treasurer expense approval, do not expand Operator beyond its accepted scope, do not create an Auditor login, and do not grant unmasked HOF export. Existing owner-approved expense and reversal authority remains operative until ratification and required owner confirmation.
+
 # M0 granular permission matrix
 
 Status: Proposed implementation baseline aligned with owner decisions. Individual grants, resource scopes and operational limits require private appointment/delegation records and formal organizational approval. This document does not grant anyone permissions.
