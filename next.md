@@ -4,9 +4,9 @@ Updated: 2026-12-26 — Phase B governance reconciliation committed to PR #15 br
 
 ## Repository and PR
 
-Repository: https://github.com/Rofikali/LJM-Platform  
-Default branch: main  
-M0 governance branch: docs/m0-governance-policy-ratification-draft  
+Repository: https://github.com/Rofikali/LJM-Platform
+Default branch: main
+M0 governance branch: docs/m0-governance-policy-ratification-draft
 PR #15: https://github.com/Rofikali/LJM-Platform/pull/15
 
 PR #15 contains the M0 governance/rule documentation. Phase B updates record Committee resolution `LJM-RES-2026-12-26`, effective 2026-12-26, and explicit owner confirmations. Do not merge until required CI, review and governance gates pass. No permission grant or production feature is activated by this documentation update.
