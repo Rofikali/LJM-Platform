@@ -79,3 +79,28 @@ Retain records by default. No automatic deletion or expiry. Deletion requires ex
 - Verification evidence standard and official privacy/grievance channel.
 
 Do not make deferred fields mandatory. No real personal data may be collected until the applicable M0 and release gates are satisfied.
+
+
+## 10. Owner-supplied proposed HOF whitelist and verification — pending ratification
+
+The 2026-12-26 draft proposes these fields:
+1. HOF full name.
+2. System-generated Family ID.
+3. Residential Ward / Para / House Identifier.
+4. Primary contact number (mobile/WhatsApp).
+5. Total family-member count as an integer; no individual dependent names, ages or ID numbers.
+6. Contribution status/category, with examples Standard or Exempt/Zakat-eligible.
+
+This is a proposed whitelist, not approval to collect all six fields. Family ID remains system-generated. HOF name and family-member count remain the current minimal baseline. Ward/Para/House Identifier and phone number must be justified as necessary, marked optional or required by an approved purpose, classified and access-scoped. A contribution category that may reveal personal circumstances requires heightened restriction and a clear operational need; do not store reasons or infer sensitive traits. Do not make a field mandatory until the Committee ratifies its purpose and notice.
+
+### Proposed initial verification
+
+The draft proposes two appointed Mahalla/Ward representatives to attest that the HOF resides within Lokampur jurisdiction and is not duplicated under another household. Their evidence should be limited to attestation, date and representative identity/reference; do not create a full dependent roster or collect unnecessary identity-document copies.
+
+The existing owner-approved rule requires Secretary or President verification before authoritative creation or material change. The proposed representatives may provide supporting attestation, but the final verifier/approver and duplicate-resolution process must be expressly confirmed.
+
+### Proposed annual count review
+
+The draft proposes an annual aggregate family-member count check before Ramadan, conducted by the Secretary/Ward representatives with the HOF. Only the integer count and necessary verification metadata should be recorded; no individual dependent names, ages or ID numbers. Define how count decreases/increases, non-response, dispute, household split/merge and HOF succession are handled.
+
+Until ratification, do not implement mandatory Ward/Para/House, phone or contribution-category fields, and do not replace the existing Secretary/President verification authority.

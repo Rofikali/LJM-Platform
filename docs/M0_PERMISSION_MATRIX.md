@@ -104,3 +104,26 @@ Record grant creation/change/revocation, authentication and session security eve
 - Approved separation-of-duty and Whole-Committee-reserved action list.
 - Approved numeric thresholds only where the organization has formally decided them.
 - Security tests proving server-side enforcement and denial by default.
+
+
+## 10. Proposed operational assignments — not yet permission grants
+
+The 2026-12-26 Governance & Operations draft proposes a Data & Tech Steward and a two-member Audit Sub-Committee:
+- Data & Tech Steward: system maintenance, synthetic-to-production gate checks and backup verification; no unmasked personal-data export.
+- Audit Sub-Committee: quarterly receipt-to-ledger verification with read-only ledger and audit-log access.
+
+These are proposed organizational assignments only. The current login categories remain Superuser, Admin, Treasurer and explicitly permissioned Operator. Do not add an Auditor login category or grant a new role automatically.
+
+Before implementation, confirm:
+1. Whether the Data & Tech Steward receives a narrowly scoped Admin account or whether the Permissioned Operator category is formally expanded beyond accounting-only work.
+2. Whether each Audit Sub-Committee member may receive a separate Permissioned Operator account with only ledger.read and audit.read, restricted to the audit period and assigned scope.
+3. Whether unmasked PII is technically excluded from all audit projections and exports, including indirect identifiers.
+4. Who grants/revokes access, the term, quarterly review evidence and conflict/independence requirements.
+
+"Read-only" must be enforced server-side for every API/export and must not include hidden mutation permissions. No shared accounts.
+
+## 11. Proposed expense and reversal permission changes — not operative
+
+The draft proposes Treasurer/Cashier authority for Category A expenses, Secretary+Treasurer joint approval for Category B, and dual Treasurer+Secretary reversal approval. These proposals conflict with the current owner-approved rules that only Secretary/President may authorize expenses and a reversal is separately approved by Secretary or President. Do not grant `expenses.approve` to Treasurer/Cashier or change `payments.reversal.approve` assignments until the Committee ratifies one consistent matrix and the owner records the corresponding authority change.
+
+The proposed President/Secretary thresholds and Committee-majority gate must also be represented as independent governance checks, not as role labels or client-controlled flags.

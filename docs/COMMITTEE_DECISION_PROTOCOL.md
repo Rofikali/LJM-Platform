@@ -1,6 +1,6 @@
 # Committee decision and approval protocol
 
-Status: Proposed recordkeeping and software-control baseline. On 2026-12-25 the owner directed us to proceed with this proposed protocol as the M0 drafting baseline. Committee-required decisions must occur through Committee meetings or documented Committee group discussions, not undocumented individual instructions. This document is not yet evidence of formal Committee adoption. Numeric quorum, voting thresholds, notice rules and exact governing procedures remain unspecified.
+Status: Proposed recordkeeping baseline; not formally adopted. The owner-supplied draft dated 2026-12-26 proposes 7-day regular notice, 24-hour emergency notice, strict-majority quorum, simple-majority voting, President tie-break and minutes within 48 hours. See `M0_GOVERNANCE_OPERATIONS_POLICY_DRAFT.md` Section 4. These values remain proposals until the Committee ratifies them and the official membership denominator, voting denominator, recusal and tie edge cases are resolved.
 
 ## 1. Purpose
 
@@ -67,7 +67,11 @@ This list is a proposed starter for formal review, not a final statement of the 
 - appointment/delegation changes where governing rules reserve them;
 - other matters explicitly reserved by the constitution, bylaws or Committee resolution.
 
-## 7. Numeric governance rules remain open
+## 7. Proposed numeric rules — not yet operative
+
+The new draft proposes: regular notice of at least 7 days; emergency notice of at least 24 hours; quorum of at least 50% + 1 of total Executive Committee membership; simple majority greater than 50% of those present; President tie-break; minutes within 48 hours; confirmation/signature at the next meeting. These values must not be enforced until ratified. The Committee must also resolve the official membership denominator, rounding, abstentions/recusals, President absence/conflict, remote attendance evidence and minute corrections.
+
+## 8. Numeric governance rules remain open
 
 The platform must not invent:
 - minimum attendance/quorum;
@@ -79,10 +83,15 @@ The platform must not invent:
 
 Before enforcing these, the organization must formally record its governing rules and obtain legal/organizational review as appropriate.
 
-## 8. Adoption boundary
+## 9. Adoption boundary
 
 The owner has approved proceeding with this protocol as the proposed platform baseline. Before production enforcement, the Whole Committee must formally confirm the governing procedure, including quorum, voting, notice, electronic group-discussion validity, attendance, conflicts/recusal and minutes approval. Until then, the platform may validate that a decision record and evidence reference exist, but must not claim that an unverified record satisfies legal or constitutional quorum/voting requirements.
 
-## 9. Privacy and integrity
+## 10. Privacy and integrity
 
 Store minutes and attendance evidence in restricted storage. Public repository records only the policy and schema, not actual confidential Committee records. Record access to decision evidence. Preserve immutable audit history and prevent an individual administrator from editing a Committee decision without a correction record and authorized process.
+
+
+## 11. Ratification evidence
+
+A draft rule becomes operative only after a valid Committee resolution is recorded with the policy version, notice, membership denominator, attendance, quorum calculation, motion, votes, recusals, outcome, effective date and restricted evidence reference. Do not infer adoption from this public draft or from an individual office-holder's approval.

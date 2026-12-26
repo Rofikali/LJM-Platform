@@ -77,3 +77,10 @@ The owner has approved proceeding with this consent, publication, child-safety a
 ## 9. Public repository rule
 
 Do not commit identifiable member photographs, consent forms, personal contact details, appointment records or confidential committee minutes. Use synthetic fixtures and generic templates only.
+
+
+## Proposed 48-hour takedown target — pending ratification
+
+The owner-supplied 2026-12-26 draft proposes that an individual or HOF may request removal without stating a reason, and that the Secretary/Data Steward remove the photograph from active platform views and LJM-controlled public channels within 48 hours and confirm to the requester.
+
+This is a proposed service target, not an absolute guarantee for third-party social networks, external copies, search caches or other systems outside LJM's control. On receiving a credible request, restrict or unpublish the image promptly while verifying authority; remove controlled originals/derivatives and update caches under LJM control; make reasonable third-party takedown requests; log each action and explain any remaining external copy. Final responsibility, working-day/clock interpretation and official request channel require Committee confirmation.

@@ -67,3 +67,26 @@ This document records the owner's retain-by-default and named deletion-authority
 - use archive/restrict-access where appropriate;
 - block deletion where legal/mandatory retention is uncertain;
 - preserve backups under the existing safe recovery policy.
+
+
+## 7. New proposed retention profile — not operative
+
+The owner-supplied draft dated 2026-12-26 proposes the following, subject to qualified Indian legal/Chartered Accountant review and Committee ratification:
+
+| Category | Proposed period or treatment | Current status |
+|---|---|---|
+| Contribution and expense ledgers | Minimum 8 financial years after year-end close, then read-only archival state | Proposed only; not verified as a universal statutory period |
+| Inactive/relocated HOF | Archive on relocation/household merger; mask contact details after 2 years of inactivity; preserve anonymized contribution totals | Proposed only; requires defined inactivity trigger, authority, legal-hold and re-identification review |
+| Encrypted daily backups | Rolling 30 days | Proposed expiry |
+| Encrypted monthly snapshots | Rolling 12 months | Proposed expiry |
+| Annual audited snapshot | 8 years in encrypted offline/cold storage | Proposed retention |
+
+The proposed eight-year ledger duration is a minimum proposal, not a verified legal statement and not a maximum retention period. A qualified reviewer must identify the exact record categories, applicable rule, commencement event, minimum/maximum period and legal-hold exceptions.
+
+The proposed backup schedule distinguishes live records from backup copies: live records remain non-expiring under the currently operative owner instruction, while backup rotation would expire old copies. That is still destruction of data and must not be enabled until expressly ratified with documented legal-hold exclusions, inventory, encryption/key custody, restore tests and deletion evidence. Do not start 30-day or 12-month backup expiry merely because it appears in this draft.
+
+The proposed two-year HOF contact masking rule also remains disabled until the Committee confirms its trigger and authority and legal/accounting review confirms that the contact data is no longer required. Masking must not destroy historical financial auditability or allow re-identification through retained linked data.
+
+## 8. Current precedence
+
+Until a valid Committee resolution and qualified review are recorded, the operative rule remains: retain records by default, no automatic deletion or expiry, and no scheduled backup expiry. Deletion or other destructive treatment requires the existing explicit instruction by the Committee, Secretary or President, plus authority, scope, reason, technical permission, legal-hold and mandatory-retention checks. The draft retention profile is not an instruction to delete or expire anything.

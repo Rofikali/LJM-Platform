@@ -9,9 +9,9 @@ Default branch: main
 M0 branch: docs/m0-owner-decisions-followup
 M1 branch: m1/engineering-foundation
 
-- PR #12 — M0 owner-decision follow-up; open, not merged. Head before M1 stack: f07b3e6ae6adc8ae94ed12a76a8d805abe32244c. Base: main at dd74d40fe73ded4cb649db1aec80987ce916f181.
-- PR #13 — M1 engineering foundation; open, not merged; deliberately stacked on PR #12. The latest M1 head must be read from GitHub after this checkpoint commit.
-- PR #13 must not merge before PR #12 is reviewed and merged.
+- PR #12 — M0 owner-decision follow-up; merged into main as 477b5caaf1547fbe83e4008f669157c521a4bfc1.
+- PR #13 — M1 engineering foundation; merged into docs/m0-owner-decisions-followup (not main) as f774275058c1ee97f629fd4c5fc4f5ace87509b7. It remains a specification-only branch baseline and has not been merged to main.
+- PR #14 — current owner-submitted Governance & Operations Policy draft; open as a draft PR to main. It is NOT adopted and does not alter operative rules.
 - Branch-protection/required-check configuration remains unverified. A read attempt was denied by GitHub integration permissions; do not claim protection is enabled.
 
 ## Owner-directed governance baseline (2026-12-25)
@@ -82,3 +82,43 @@ Current M1 work is still documentation/specification only. The available executo
 - Do not collect real data or process live payments during M1.
 - Do not deploy or merge stacked PR #13 before PR #12 and required checks.
 - No milestone is complete without reproducible test evidence and updated checkpoint.
+
+
+## 2026-12-26 — Owner-submitted Governance & Operations Policy draft
+
+New source document: `docs/M0_GOVERNANCE_OPERATIONS_POLICY_DRAFT.md`.
+
+Status: **Draft for Committee Ratification — NOT ADOPTED.** The owner's draft has been preserved and indexed. It contains concrete proposals for expense categories/limits, approval thresholds, role/delegation scopes, Committee notice/quorum/voting/minutes, reversal/refund/emergency procedures, grievance contact/SLA, photo consent/removal, HOF fields/verification and retention/backup schedules.
+
+The following conflicts are explicitly recorded and remain unresolved:
+- Existing expense-authority rule is Secretary/President only; draft proposes Treasurer/Cashier and Secretary+Treasurer authority for some expense classes.
+- Existing reversal rule requires separate Secretary OR President approval; draft proposes dual Treasurer+Secretary approval.
+- Category A monthly limit, Category B incident limits, ₹10,000 office-holder threshold and Category C Committee approval overlap and need one coherent approval matrix.
+- Committee numeric rules, President tie-break edge cases and recusal/voting denominator require formal confirmation.
+- Data & Tech Steward and Audit Sub-Committee need eligible account categories and exact least-privilege grants; no new Auditor login category is assumed.
+- HOF Ward/Para/House, phone and contribution category fields remain proposed, not mandatory. Two Ward/Mahalla attestations must be reconciled with Secretary/President final verification.
+- Grievance email is a placeholder and must not be published until verified. Three/15 working-day and 48-hour media removal targets are proposed.
+- Eight-year ledger minimum, two-year contact masking and daily/monthly backup rotation require qualified review and Committee approval. No backup expiry is enabled.
+
+Files updated on the M0 branch:
+- `docs/M0_GOVERNANCE_OPERATIONS_POLICY_DRAFT.md`
+- `docs/M0_DECISION_REGISTER.md`
+- `docs/EXPENSE_WORKFLOW.md`
+- `docs/COMMITTEE_DECISION_PROTOCOL.md`
+- `docs/REVERSAL_WORKFLOW.md`
+- `docs/RETENTION_SCHEDULE.md`
+- `docs/M0_DATA_FIELDS_SPEC.md`
+- `docs/M0_PERMISSION_MATRIX.md`
+- `docs/RBAC.md`
+- `docs/PRIVACY.md`
+- `docs/PUBLIC_MEDIA_STANDARD.md`
+- `docs/README.md`
+
+No application code, role grants, numeric policy configuration, live data, backup expiry, production transactions or deployment were changed. Existing accepted owner decisions remain operative pending a valid Committee resolution and explicit owner confirmation where authority changes.
+
+
+## Current GitHub state — 2026-12-26
+
+- main: 477b5caaf1547fbe83e4008f669157c521a4bfc1 (PR #12 merge).
+- PR #14: docs/m0-governance-policy-ratification-draft → main; draft for Committee ratification, documentation only.
+- PR #13 is merged only into the old M0 working branch, not main. Do not assume M1 implementation or release completion from that merge.

@@ -102,3 +102,20 @@ Public visitors see approved organizational content only. HOF name, approved HOF
 ## Enforcement
 
 Enforce authentication eligibility, permissions, scope and field projection in server APIs. Apply identical scope checks to list, detail, search, export, media and reports. UI hiding is not authorization. Public endpoints, caches, metadata and errors must not leak private records.
+
+
+## Proposed Governance & Operations role map — pending Committee ratification
+
+The owner-supplied 2026-12-26 draft describes President, Secretary, Treasurer, Data & Tech Steward and a two-member Audit Sub-Committee. These are organizational duties, not new authentication categories and not automatic grants.
+
+- President: proposed read-only audit plus approval sign-off.
+- Secretary: proposed HOF registry and governance administration.
+- Treasurer: proposed finance/ledger administration and disbursement operations, without implied expense approval under the current operative baseline.
+- Data & Tech Steward: proposed technical operations without unmasked PII export; eligible account category and exact scope unresolved.
+- Audit Sub-Committee: proposed read-only ledger/audit verification; use separate individually permissioned accounts only after approval, with no Auditor login category.
+
+The draft's Treasurer/Cashier expense approval, Secretary+Treasurer Category B approval and Treasurer+Secretary reversal approval conflict with the current authority matrix. They are not effective until ratified and the owner-approved permission baseline is formally amended. The current expense approvers remain Secretary/President; current reversal approver remains Secretary OR President, separate from requester.
+
+## Conflict-of-interest control — proposed
+
+The draft prohibits an office-bearer from approving a payment to themselves, an immediate family member or a business they own. Before implementation, define "immediate family", ownership/control and beneficial interest, disclosure, recusal, alternate independent approver, evidence and Committee-level conflicts. Never allow a conflicted approver to bypass the rule through another account or a self-assigned permission.
