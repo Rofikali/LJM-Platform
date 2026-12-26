@@ -1,8 +1,15 @@
-## Committee ratification cross-reference — GOV-03 / GOV-01 / GOV-02 / GOV-05
+## Ratified authority cross-reference — GOV-01 / GOV-02 / GOV-03 / GOV-05
 
-The nine-decision ratification package is tracked in `M0_DECISION_REGISTER.md` and `M0_COMMITTEE_RATIFICATION_DECISION_WORKSHEET.md`. PR #15 remains Draft. Proposed organizational roles President, Secretary, Treasurer, Data_Tech_Steward and two-member Audit_SubCommittee are not new authentication categories and do not grant permissions. Keep individual appointments in the private register using role IDs in public documentation.
+Resolution `LJM-RES-2026-12-26` (effective 2026-12-26) ratifies the authority policy. Ratification defines organizational authority; it does **not** create an account, grant a permission or activate a workflow.
 
-All proposed permission expansions remain `[COMMITTEE_DECISION_PENDING]`. In particular, do not grant Treasurer expense approval, do not expand Operator beyond its accepted scope, do not create an Auditor login, and do not grant unmasked HOF export. Existing owner-approved expense and reversal authority remains operative until ratification and required owner confirmation.
+- Treasurer may independently approve Category A routine/utilities only: aggregate ≤₹5,000/month within Committee-approved annual budget.
+- ₹5,001–₹10,000: President OR Secretary approval, with Treasurer countersign.
+- ₹10,001–₹25,000: President AND Secretary jointly approve, plus Treasurer verification.
+- Above ₹25,000: formal Committee resolution.
+- Standard reversals/adjustments: separate approval by President OR Secretary; no self-approval. Treasurer records the adjustment.
+- Treasurer may execute approved refunds to the original source within 7 working days; cannot unilaterally approve >₹5,000, emergency overrides or own reversals.
+- Audit_SubCommittee (two members) is read-only; no Auditor login category, shared account or automatic grant.
+- GOV-09 remains subject to CA/legal review. Automated deletion, masking and backup expiry remain disabled.
 
 # M0 granular permission matrix
 
@@ -49,7 +56,7 @@ Cheque-related permissions do not exist. No cheque prepare/sign/deposit/clearing
 |---|---|---|
 | Superuser | System governance, user/role administration, approved waiver/write-off authority | Automatic unrestricted financial execution or Committee override |
 | Admin | Only system operations individually delegated | Waiver approval, payment reversal approval, expense approval, Committee authority |
-| Treasurer | Contribution recording/confirmation/reconciliation; assigned cash/UPI expense tasks; financial reports | System/role administration, expense approval, own reversal approval, unrestricted deletion |
+| Treasurer | Contribution/expense recording, reconciliation, Category A approval only within ₹5,000 monthly aggregate and approved annual budget, execution of approved original-source refunds | System/role administration, unilateral approval above ₹5,000, emergency override approval, own reversal approval, independent standard reversal approval, unrestricted deletion |
 | Permissioned Operator | Narrow accounting tasks explicitly assigned | Non-accounting work, role assignment, system settings, expense approval, reversal approval, receipt void, deletion approval or unrestricted export |
 
 Secretary and President are organizational offices, not additional login categories. If an office-holder receives an eligible account, permissions must still be individually granted and scoped. A title alone is not sufficient.
@@ -57,7 +64,7 @@ Secretary and President are organizational offices, not additional login categor
 ## 4. Separation-of-duty constraints
 
 - Payment reversal requester and approver must be different people.
-- Expense approval is limited to Secretary/President and requires explicit technical permission; whether joint approval applies to some categories remains open.
+- Expense approval follows the ratified tiered matrix above and requires explicit technical permission; role authority alone never grants a system permission.
 - Expense preparation, approval and execution should be separated when staffing allows; where not possible, record compensating review by an authorized independent person.
 - Role assignment cannot be used to grant oneself permissions.
 - Receipt correction/void is permitted to Secretary or President independently when explicitly granted, with reason and audit; preserve the original.
@@ -128,8 +135,12 @@ Before implementation, confirm:
 
 "Read-only" must be enforced server-side for every API/export and must not include hidden mutation permissions. No shared accounts.
 
-## 11. Proposed expense and reversal permission changes — not operative
+## 11. Ratified expense and reversal authority — policy only, no active grants
 
-The draft proposes Treasurer/Cashier authority for Category A expenses, Secretary+Treasurer joint approval for Category B, and dual Treasurer+Secretary reversal approval. These proposals conflict with the current owner-approved rules that only Secretary/President may authorize expenses and a reversal is separately approved by Secretary or President. Do not grant `expenses.approve` to Treasurer/Cashier or change `payments.reversal.approve` assignments until the Committee ratifies one consistent matrix and the owner records the corresponding authority change.
+The Committee ratified the hybrid expense matrix and owner confirmed the change. This changes the policy boundary but does not activate `expenses.approve` for any account.
 
-The proposed President/Secretary thresholds and Committee-majority gate must also be represented as independent governance checks, not as role labels or client-controlled flags.
+Before a technical grant is considered, create and verify a private appointment/delegation record, account identity, resource scope, term, grantor, review date and revocation path. Treasurer's eventual approval scope must be restricted to Category A and enforce the aggregate ₹5,000 monthly cap and approved annual budget server-side. Treasurer must be denied approval above ₹5,000, emergency overrides and self-reversals.
+
+Standard reversal approval is assigned separately to a non-conflicted President OR Secretary; the requester/maker cannot approve. Treasurer may record the approved adjustment and execute the approved original-source refund, but does not independently approve the reversal.
+
+The two-member Audit_SubCommittee remains read-only with no Auditor login category. Use separate individual eligible accounts only after private appointment and exact scoped-grant evidence; never use a shared account. No new grant is made by this ratification.
