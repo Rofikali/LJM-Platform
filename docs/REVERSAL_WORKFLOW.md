@@ -1,77 +1,68 @@
-## Committee ratification cross-reference — GOV-05
+# Payment reversal, adjustment and refund workflow
 
-The proposed Treasurer+Secretary dual sign-off, seven-working-day original-source refund target and ₹25,000 emergency override are pending Committee decision in `M0_DECISION_REGISTER.md` and the ratification worksheet.
-
-The accepted owner rule remains separate reversal approval by Secretary OR President, with no self-approval. Changing that approver set requires explicit owner confirmation as well as valid Committee ratification. No refund SLA or emergency bypass is active. Confirmed payments remain immutable and corrections remain linked append-only events.
-
-# Payment reversal and correction workflow
-
-Status: Existing owner-approved reversal authority remains Secretary OR President as separate approver, with no self-approval. The 2026-12-26 draft proposes dual Treasurer+Secretary approval and a 7-working-day refund target; these are NOT adopted and conflict with the current baseline. See `M0_GOVERNANCE_OPERATIONS_POLICY_DRAFT.md` Section 5 and ratification blocker GOV-06.
+**Policy status:** GOV-05 ratified by `LJM-RES-2026-12-26`, effective 2026-12-26. Standard reversal approval is separately given by President OR Secretary. Owner explicitly retained Option 1. No live refund execution or permissions are enabled.
 
 ## 1. Invariants
 
 - A confirmed payment is immutable.
-- Never delete or overwrite a payment to correct an error.
-- A reversal is a new linked financial event.
-- Treasurer or explicitly permissioned accounting operator may request a reversal only within granted scope; the currently operative approval authority is Secretary or President, separate from the requester. The proposed Treasurer+Secretary dual approval is pending ratification.
-- No self-approval.
-- Keep original payment, receipt and audit history.
-- Payment methods remain cash and UPI only.
+- No silent deletion, overwrite or mutation of the original financial event.
+- Every correction is a new append-only `REVERSAL` or `ADJUSTMENT` linked to the original transaction ID.
+- Standard reversal/adjustment requires separate approval by President OR Secretary; both are not required for a standard reversal.
+- Requester/maker cannot self-approve. The approver must be a different, non-conflicted authorized person.
+- Treasurer records the ledger adjustment and may execute an approved refund to the original source within 7 working days.
+- Treasurer cannot independently approve a standard reversal, approve their own reversal, or authorize an emergency override alone.
+- Cash and UPI only; no cheque workflow.
 
-## 2. Proposed lifecycle
+## 2. Lifecycle
 
-REQUESTED → UNDER_REVIEW → APPROVED → POSTED → RECONCILED
+`REQUESTED → UNDER_REVIEW → APPROVED → POSTED → REFUND_EXECUTED (if applicable) → RECONCILED`
 
-Terminal alternatives: REJECTED, CANCELLED. An approved request must not be posted twice; enforce idempotency.
+Terminal alternatives: `REJECTED`, `CANCELLED`. Enforce idempotency; an approved request cannot be posted twice.
 
-## 3. Request fields
-
-Reversal ID; original payment ID; family and obligation references; requested amount paise; full/partial flag; reason code and explanation; supporting evidence reference; requester; request timestamp; proposed effect; status; approver; approval/rejection reason; posting actor/time; reconciliation result; audit references.
-
-## 4. Approval checks
+## 3. Approval and posting checks
 
 Before approval:
-- requester is not the approver;
-- approver is Secretary or President with active appointment and explicit permission;
-- original payment exists, is confirmed and has not been fully reversed;
-- requested amount is positive and no greater than remaining reversible amount;
-- family/obligation linkage is consistent;
-- reason and evidence are present or an exception is documented;
-- no duplicate request or prior posting exists;
-- if the underlying action is Committee-reserved, a valid Committee decision reference is also present.
+- requester differs from approver;
+- approver is President OR Secretary, has active appointment and explicit scoped technical permission;
+- approver has no relevant conflict of interest;
+- original payment exists, is confirmed and has remaining reversible amount;
+- amount is positive and no greater than remaining reversible amount;
+- reason and evidence exist or a documented exception is accepted;
+- no duplicate request/posting exists;
+- any Committee-reserved requirement has a valid Committee decision reference.
 
-## 5. Full and partial reversals
+Treasurer records the approved adjustment. Posting must preserve original payment/receipt and append audit evidence atomically. No self-approval under any role.
 
-A full reversal reverses the remaining unreversed amount. A partial reversal reverses a positive amount smaller than or equal to the remaining amount. Multiple partial reversals may be allowed only if cumulative reversals never exceed the original confirmed amount. The system must derive the remaining reversible amount; users cannot type it as a trusted value.
+## 4. Full and partial reversals
 
-## 6. Cash and UPI evidence
+A full reversal reverses the remaining unreversed amount. A partial reversal is positive and no greater than the remaining reversible amount. Cumulative reversals must never exceed the original confirmed amount. Derive remaining reversible amount server-side; do not trust client input.
 
-- Cash refund: record custodian, recipient acknowledgement, date and voucher evidence.
-- UPI refund: record the minimal transaction reference and status evidence. Do not collect credentials, PINs or OTPs.
-- Do not mark a refund completed solely because a request was approved. Approval and actual execution are separate states.
+## 5. Refund execution
 
-## 7. Emergency path
+Refund destination is the original payment source. Treasurer may execute only after the separate President OR Secretary approval and must record the execution evidence. Target: within 7 working days. If the original source is unavailable, payment is pending/disputed, or a cash refund cannot be safely evidenced, stop and escalate; do not redirect funds or fabricate completion. Cash refund requires custodian, recipient acknowledgement, date and voucher evidence. UPI refund requires minimal transaction reference/status evidence. Never collect credentials, PINs or OTPs.
 
-No emergency reversal bypass is currently approved. The new draft proposes emergency expense disbursement up to ₹25,000 jointly authorized by President and Secretary, recorded within 24 hours and ratified at the next Committee meeting. This is an expense proposal, not a payment-reversal exception. Preserve the original transaction, obtain the currently required reversal approval before posting, and do not invent retrospective ratification.
+## 6. Emergency expense path (not a reversal shortcut)
 
-## 8. Accounting treatment
+Emergency expense up to ₹25,000 per incident requires joint President AND Secretary authorization. Record the event within 24 hours as `EMERGENCY_OVERRIDE` and submit it to the next Committee meeting for ratification. This emergency expense route does not bypass standard reversal approval or permit retrospective fabrication. Treasurer may record/reconcile but cannot authorize the override alone.
 
-Record reversal as a separate contra/adjustment event linked to the original payment. Recompute received, outstanding and credit from the ledger. Preserve receipt number; issue a correction/void linkage as appropriate, never reuse a number. Reports must show gross receipts, reversals/refunds and net collections separately.
+## 7. Accounting and receipts
 
-## 9. Tests required before M5
+Record reversal as a separate contra/adjustment event linked to original payment. Derive received, outstanding and unallocated credit from the ledger. Preserve receipt numbers and correction/void links; never reuse a number. Reports show gross receipts, reversals/refunds and net collections separately.
+
+## 8. Tests required before implementation
 
 - self-approval rejected;
-- unauthorized approver rejected;
-- over-reversal rejected;
-- duplicate posting idempotently rejected;
+- unauthorized or conflicted approver rejected;
+- only President OR Secretary may separately approve standard reversal;
+- Treasurer cannot approve own or another reversal as sole approver;
+- over-reversal and duplicate posting rejected;
 - original payment immutable;
-- partial reversals sum cannot exceed original amount;
-- missing Committee decision blocks reserved action;
-- audit event commits atomically with reversal;
-- cash and UPI evidence rules enforced;
+- refund cannot execute before approval and destination must be original source;
+- emergency override requires joint President+Secretary and 24-hour logging/next-meeting ratification evidence;
+- audit event commits atomically;
+- cash/UPI evidence rules enforced;
 - receipt history remains linked and non-reusable.
 
+## 9. Activation gate
 
-## 10. Draft refund target — not operative
-
-The 2026-12-26 draft proposes refunds to the original source/account within seven working days. Before adoption, define cash refund evidence, failed/pending UPI handling, inaccessible original sources and the working-day calendar. Separate approval, execution and reconciliation. Do not promise this target or automate it until ratified.
+This policy does not create permissions or authorize live payment execution. Require M0 formal closure, verified private appointments and scoped grants, server-side maker/checker tests, audit integrity, and later release/security approval before enabling any live workflow.
