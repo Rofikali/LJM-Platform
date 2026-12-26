@@ -6,8 +6,8 @@
 
 | Record/copy | Committee-adopted treatment | Activation status |
 |---|---|---|
-| Financial and contribution ledgers | 8 financial years baseline | Subject to CA/legal review; no automated expiry |
-| Inactive/archived HOF | Archive; contact PII masking after 2 years | Disabled pending CA/legal review, trigger/authority definition and privacy validation |
+| Financial and contribution ledgers | minimum 8 financial years | Subject to CA/legal review; no automated expiry |
+| Inactive/archived HOF | Archive; contact PII masking after 2 years from archival | Disabled pending CA/legal review, trigger/authority definition and privacy validation |
 | Encrypted daily backups | 30-day schedule | Expiry/rotation disabled |
 | Encrypted monthly backups | 12-month schedule | Expiry/rotation disabled |
 | Annual audited encrypted snapshot | 8-year schedule | Destructive lifecycle disabled pending review |
