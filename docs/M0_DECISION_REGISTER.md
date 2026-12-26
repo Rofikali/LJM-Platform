@@ -85,3 +85,26 @@ Until then, use documentation and synthetic prototypes only. Do not import live 
 ## Approval record
 
 Record approver role, date, exact decision, effective date where relevant, and evidence/reference. Do not put private member details, personal contact information, confidential committee minutes, or named appointment records in this public repository.
+
+
+## Owner-submitted Governance & Operations Policy draft — 2026-12-26
+
+**Status: Draft for Committee Ratification — NOT ADOPTED.** The owner supplied `M0_GOVERNANCE_OPERATIONS_POLICY_DRAFT.md` with proposed expense categories and limits, office-holder approval thresholds, delegation roles, Committee quorum/voting/notice/minutes, payment reversal/refund/emergency procedures, grievance contact and service levels, photograph consent/removal, HOF fields/verification and retention/backup periods.
+
+The draft is preserved as a proposal. It does not silently supersede accepted owner decisions. The following conflicts require explicit Committee ratification and a recorded owner decision where the owner-approved authority baseline changes:
+
+| Topic | Existing operative owner decision | New draft proposal | Status |
+|---|---|---|---|
+| Expense authority | Only Secretary and President may authorize expenses | Treasurer/Cashier Category A; Secretary+Treasurer Category B; President/Secretary threshold matrix; Committee Category C | Conflict — not operative |
+| Reversal approval | Separate approval by Secretary OR President; no self-approval | Dual Treasurer+Secretary approval | Conflict — not operative |
+| Committee procedure | Committee/group decisions and evidence required; numeric rules open | 7/24-hour notice, 50%+1 quorum, simple majority, President tie-break, 48-hour minutes | Proposed — not operative |
+| Delegation | Teams/persons only within explicit documented delegation; current login categories unchanged | Data & Tech Steward and two-person Audit Sub-Committee scopes | Proposed — access categories/grants unresolved |
+| HOF fields | HOF name, necessary details and aggregate member count | Ward/Para/House, phone, contribution category/status | Proposed — necessity/classification unresolved |
+| HOF verification | Secretary or President verifies authoritative creation/material change | Two Ward/Mahalla representatives attest; annual pre-Ramadan count check | Proposed — final verifier and workflow unresolved |
+| Grievance | Secretary first-line/President escalation was a recommendation; official channel unconfirmed | Secretary/Data Steward; placeholder email/physical desk; 3/15 working-day targets | Proposed — channel unverified |
+| Photo removal | Documented consent and removal route; no numeric SLA | Removal from active/LJM-controlled channels within 48 hours | Proposed — third-party limits apply |
+| Retention | Retain by default; no automatic deletion or expiry; explicit Committee/Secretary/President instruction | 8-year ledger minimum, 2-year contact masking, daily/monthly backup rotation and 8-year annual snapshot | Proposed — qualified review and ratification required |
+
+Until a valid Committee resolution and required owner confirmation are recorded, the existing accepted owner rules remain operative. No new Treasurer expense approval, reversal approver, numeric governance setting, optional HOF field, grievance contact publication, photo SLA or backup expiry may be enabled from this draft alone.
+
+A ratification record must include the exact policy version, resolution ID, notice, total eligible Committee membership, attendance, quorum calculation, votes/recusals, outcome, effective date and restricted evidence reference. Keep private names, signatures, attendance and minutes out of this public repository.
