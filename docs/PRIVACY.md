@@ -1,3 +1,7 @@
+## Committee ratification cross-reference — GOV-06
+
+The proposed Secretary Grievance Officer designation, privacy email placeholder, physical drop-box, three-working-day acknowledgement and 15-working-day resolution target remain pending in the M0 decision register. Do not publish or use the placeholder email until organization ownership, mailbox activation, access control and monitoring are verified. Keep private grievance records restricted; service targets are not statutory deadlines.
+
 # Privacy and data governance
 
 Status: Privacy baseline and public-media safeguards are documented. Exact retention periods, official contact channel and final legal notice require formal approval and qualified review before live personal data is collected. This document is not legal advice.
