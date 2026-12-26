@@ -1,9 +1,9 @@
 # M0 Committee Ratification Decision Worksheet
 
-**Organization:** Lokampur Jame Masjid (LJM)  
-**System:** Family Contribution & Administration Platform  
-**Status:** Proposed for Committee decision — NOT ADOPTED  
-**Policy version under consideration:** M0 Governance & Operations Draft 1 + this worksheet, version 1.1  
+**Organization:** Lokampur Jame Masjid (LJM)
+**System:** Family Contribution & Administration Platform
+**Status:** Proposed for Committee decision — NOT ADOPTED
+**Policy version under consideration:** M0 Governance & Operations Draft 1 + this worksheet, version 1.1
 **Resolution reference:** [COMMITTEE_DECISION_PENDING]
 
 > This is a decision-preparation document, not a resolution or legal opinion. Every proposal below remains inactive until the Committee validly adopts it, the resolution is signed/recorded in the organization's restricted register, and any required owner confirmation is recorded. Existing accepted owner decisions remain operative until then.
@@ -12,14 +12,14 @@
 
 For each of the nine decisions, mark **Approve**, **Approve with amendment**, **Reject**, or **Defer**. Write exact amendments in the space provided. Do not leave a threshold or permission ambiguous. The signed resolution and private attendance/evidence record must remain in the organization's restricted/offline register; do not put names, signatures, phone numbers, family data or confidential minutes in this public repository.
 
-**Resolution ID:** [COMMITTEE_DECISION_PENDING]  
-**Meeting date:** [COMMITTEE_DECISION_PENDING]  
-**Policy effective date:** [COMMITTEE_DECISION_PENDING]  
-**Eligible Committee membership denominator:** [COMMITTEE_DECISION_PENDING]  
-**Members present / verified remote participants:** [COMMITTEE_DECISION_PENDING]  
-**Quorum calculation and result:** [COMMITTEE_DECISION_PENDING]  
-**Notice issued on / notice method:** [COMMITTEE_DECISION_PENDING]  
-**Vote totals (for / against / abstain / recused):** [COMMITTEE_DECISION_PENDING]  
+**Resolution ID:** [COMMITTEE_DECISION_PENDING]
+**Meeting date:** [COMMITTEE_DECISION_PENDING]
+**Policy effective date:** [COMMITTEE_DECISION_PENDING]
+**Eligible Committee membership denominator:** [COMMITTEE_DECISION_PENDING]
+**Members present / verified remote participants:** [COMMITTEE_DECISION_PENDING]
+**Quorum calculation and result:** [COMMITTEE_DECISION_PENDING]
+**Notice issued on / notice method:** [COMMITTEE_DECISION_PENDING]
+**Vote totals (for / against / abstain / recused):** [COMMITTEE_DECISION_PENDING]
 **Restricted signed-minutes/evidence reference:** [COMMITTEE_DECISION_PENDING]
 
 ---
@@ -38,8 +38,8 @@ For each of the nine decisions, mark **Approve**, **Approve with amendment**, **
 
 **Existing owner-approved conflict:** only the Secretary and President may authorize organizational expenses. Category A Treasurer authority and Category B Secretary+Treasurer approval would change that rule. Such a change requires explicit owner confirmation in addition to valid Committee ratification. Until both are recorded, the existing authority remains operative and no Treasurer expense-approval permission may be granted.
 
-Decision: [COMMITTEE_DECISION_PENDING]  
-Exact adopted wording / amendments: [COMMITTEE_DECISION_PENDING]  
+Decision: [COMMITTEE_DECISION_PENDING]
+Exact adopted wording / amendments: [COMMITTEE_DECISION_PENDING]
 Resolution clause / vote reference: [COMMITTEE_DECISION_PENDING]
 
 ## Decision 2 — President / Secretary approval matrix and conflicts of interest
@@ -54,9 +54,9 @@ Resolution clause / vote reference: [COMMITTEE_DECISION_PENDING]
 
 **Clarifications:** Define whether the Treasurer countersignature is confirmation of recording/budget evidence or a substantive approval. Define “immediate family”, material interest, disclosure register, recusal evidence, and the route if the President or Secretary is conflicted/unavailable. Reconcile this matrix with Category A/B/C authority and the existing owner-approved authority boundary.
 
-Decision: [COMMITTEE_DECISION_PENDING]  
-Exact adopted wording / amendments: [COMMITTEE_DECISION_PENDING]  
-Owner confirmation for any change to existing authority: [COMMITTEE_DECISION_PENDING]  
+Decision: [COMMITTEE_DECISION_PENDING]
+Exact adopted wording / amendments: [COMMITTEE_DECISION_PENDING]
+Owner confirmation for any change to existing authority: [COMMITTEE_DECISION_PENDING]
 Resolution clause / vote reference: [COMMITTEE_DECISION_PENDING]
 
 ## Decision 3 — Formal delegation register and role-to-permission mapping
@@ -75,9 +75,9 @@ Current login categories remain Superuser, Admin, Treasurer and explicitly permi
 
 **Private/offline register fields:** Role ID; private person reference (not name in public Git); appointment instrument/resolution reference; appointing authority; effective date; end/review date; permission keys; data/resource scope; limits; conflict declaration; grantor; revocation condition; review evidence. Keep personal identities and signed instruments offline/restricted.
 
-Decision: [COMMITTEE_DECISION_PENDING]  
-Approved permission keys and scopes: [COMMITTEE_DECISION_PENDING]  
-Appointment/term/revocation rule: [COMMITTEE_DECISION_PENDING]  
+Decision: [COMMITTEE_DECISION_PENDING]
+Approved permission keys and scopes: [COMMITTEE_DECISION_PENDING]
+Appointment/term/revocation rule: [COMMITTEE_DECISION_PENDING]
 Resolution clause / vote reference: [COMMITTEE_DECISION_PENDING]
 
 ## Decision 4 — Committee quorum, voting, tie-break, notice and minutes
@@ -93,10 +93,10 @@ Resolution clause / vote reference: [COMMITTEE_DECISION_PENDING]
 
 **Clarifications:** Define the authoritative membership denominator, treatment of vacancies/suspensions, rounding method, whether quorum is recalculated for conflicted items, abstentions and recusals, what counts as “present”, remote attendance verification, notice delivery evidence, and the President's absence/conflict when a tie occurs. Confirm whether documented Committee group decisions are valid under the governing instrument and how they are recorded.
 
-Decision: [COMMITTEE_DECISION_PENDING]  
-Exact denominator / quorum formula: [COMMITTEE_DECISION_PENDING]  
-Voting and tie-break wording: [COMMITTEE_DECISION_PENDING]  
-Remote/group decision evidence rule: [COMMITTEE_DECISION_PENDING]  
+Decision: [COMMITTEE_DECISION_PENDING]
+Exact denominator / quorum formula: [COMMITTEE_DECISION_PENDING]
+Voting and tie-break wording: [COMMITTEE_DECISION_PENDING]
+Remote/group decision evidence rule: [COMMITTEE_DECISION_PENDING]
 Resolution clause / vote reference: [COMMITTEE_DECISION_PENDING]
 
 ## Decision 5 — Payment reversals, refunds and emergency procedures
@@ -113,11 +113,11 @@ Resolution clause / vote reference: [COMMITTEE_DECISION_PENDING]
 
 **Clarifications:** Define maker/checker, who executes a refund, failed/pending UPI handling, cash refund evidence, what “original source” means for cash, working-day calendar, emergency scope, cumulative cap, evidence channel, unavailability/conflict procedure, and the effect of Committee non-ratification. Approval, execution and reconciliation must be separate states. Never fabricate retroactive authorization.
 
-Decision: [COMMITTEE_DECISION_PENDING]  
-Reversal approver set and maker/checker: [COMMITTEE_DECISION_PENDING]  
-Refund timing/exceptions: [COMMITTEE_DECISION_PENDING]  
-Emergency scope/cap/approval/recording/ratification: [COMMITTEE_DECISION_PENDING]  
-Owner confirmation for change to reversal authority: [COMMITTEE_DECISION_PENDING]  
+Decision: [COMMITTEE_DECISION_PENDING]
+Reversal approver set and maker/checker: [COMMITTEE_DECISION_PENDING]
+Refund timing/exceptions: [COMMITTEE_DECISION_PENDING]
+Emergency scope/cap/approval/recording/ratification: [COMMITTEE_DECISION_PENDING]
+Owner confirmation for change to reversal authority: [COMMITTEE_DECISION_PENDING]
 Resolution clause / vote reference: [COMMITTEE_DECISION_PENDING]
 
 ## Decision 6 — Official privacy and grievance contact channel
@@ -132,10 +132,10 @@ Resolution clause / vote reference: [COMMITTEE_DECISION_PENDING]
 
 **Clarifications:** Name the alternate for Secretary conflict/absence, define working-day calendar, extensions, urgent privacy/security incidents, who can access submissions, retention and secure disposal after legal review. These are proposed service targets, not representations of statutory deadlines. Do not publish an unverified email or personal contact.
 
-Decision: [COMMITTEE_DECISION_PENDING]  
-Officer/alternate role: [COMMITTEE_DECISION_PENDING]  
-Verified official channel: [COMMITTEE_DECISION_PENDING]  
-SLA and exception wording: [COMMITTEE_DECISION_PENDING]  
+Decision: [COMMITTEE_DECISION_PENDING]
+Officer/alternate role: [COMMITTEE_DECISION_PENDING]
+Verified official channel: [COMMITTEE_DECISION_PENDING]
+SLA and exception wording: [COMMITTEE_DECISION_PENDING]
 Resolution clause / vote reference: [COMMITTEE_DECISION_PENDING]
 
 ## Decision 7 — Photograph consent and removal
@@ -149,10 +149,10 @@ Resolution clause / vote reference: [COMMITTEE_DECISION_PENDING]
 - Proposed takedown target: remove from active LJM-controlled platform views and LJM-controlled public channels within 48 hours after request verification; restrict disputed content promptly while verification is pending.
 - Do not promise removal from third-party copies, caches, downloads or platforms outside LJM control.
 
-Decision: [COMMITTEE_DECISION_PENDING]  
-Consent form/record and channel scope: [COMMITTEE_DECISION_PENDING]  
-Guardian process: [COMMITTEE_DECISION_PENDING]  
-Removal target and external-copy limitation: [COMMITTEE_DECISION_PENDING]  
+Decision: [COMMITTEE_DECISION_PENDING]
+Consent form/record and channel scope: [COMMITTEE_DECISION_PENDING]
+Guardian process: [COMMITTEE_DECISION_PENDING]
+Removal target and external-copy limitation: [COMMITTEE_DECISION_PENDING]
 Resolution clause / vote reference: [COMMITTEE_DECISION_PENDING]
 
 ## Decision 8 — HOF whitelist and family-member count verification
@@ -174,10 +174,10 @@ Resolution clause / vote reference: [COMMITTEE_DECISION_PENDING]
 
 **Existing owner-approved baseline:** HOF name, necessary details and aggregate family-member count. The proposed phone, ward/para and contribution-category fields are not automatically approved; contribution category may expose sensitive personal circumstances and requires separate necessity/access review.
 
-Decision: [COMMITTEE_DECISION_PENDING]  
-Approved fields and optional/required status: [COMMITTEE_DECISION_PENDING]  
-Representative appointment and verification procedure: [COMMITTEE_DECISION_PENDING]  
-Final verifier and exception handling: [COMMITTEE_DECISION_PENDING]  
+Decision: [COMMITTEE_DECISION_PENDING]
+Approved fields and optional/required status: [COMMITTEE_DECISION_PENDING]
+Representative appointment and verification procedure: [COMMITTEE_DECISION_PENDING]
+Final verifier and exception handling: [COMMITTEE_DECISION_PENDING]
 Resolution clause / vote reference: [COMMITTEE_DECISION_PENDING]
 
 ## Decision 9 — Retention periods and backup profile (legal/CA review gate)
@@ -196,28 +196,28 @@ Resolution clause / vote reference: [COMMITTEE_DECISION_PENDING]
 
 **No destructive automation:** automatic backup expiry, contact masking and live-record deletion remain disabled. Backup rotation is destruction of copies and requires separate explicit ratification, inventory, encryption/key custody, restore tests, legal-hold exclusions and deletion evidence. Annual review does not mean automatic deletion.
 
-Decision: [COMMITTEE_DECISION_PENDING]  
-CA/legal reviewer role and review reference: [COMMITTEE_DECISION_PENDING]  
-Approved category schedule and start events: [COMMITTEE_DECISION_PENDING]  
-Legal-hold and dispute-hold exclusions: [COMMITTEE_DECISION_PENDING]  
-Backup expiry approval and release gate: [COMMITTEE_DECISION_PENDING]  
+Decision: [COMMITTEE_DECISION_PENDING]
+CA/legal reviewer role and review reference: [COMMITTEE_DECISION_PENDING]
+Approved category schedule and start events: [COMMITTEE_DECISION_PENDING]
+Legal-hold and dispute-hold exclusions: [COMMITTEE_DECISION_PENDING]
+Backup expiry approval and release gate: [COMMITTEE_DECISION_PENDING]
 Resolution clause / vote reference: [COMMITTEE_DECISION_PENDING]
 
 ---
 
 ## Consolidated ratification and sign-off
 
-**Overall outcome:** [COMMITTEE_DECISION_PENDING]  
-**Approved decisions (IDs 1–9):** [COMMITTEE_DECISION_PENDING]  
-**Rejected/deferred decisions and reasons:** [COMMITTEE_DECISION_PENDING]  
-**Amendments attached / referenced:** [COMMITTEE_DECISION_PENDING]  
-**Effective date:** [COMMITTEE_DECISION_PENDING]  
-**Owner confirmation for changes to previously accepted owner decisions:** [COMMITTEE_DECISION_PENDING]  
+**Overall outcome:** [COMMITTEE_DECISION_PENDING]
+**Approved decisions (IDs 1–9):** [COMMITTEE_DECISION_PENDING]
+**Rejected/deferred decisions and reasons:** [COMMITTEE_DECISION_PENDING]
+**Amendments attached / referenced:** [COMMITTEE_DECISION_PENDING]
+**Effective date:** [COMMITTEE_DECISION_PENDING]
+**Owner confirmation for changes to previously accepted owner decisions:** [COMMITTEE_DECISION_PENDING]
 **Restricted signed resolution and minutes reference:** [COMMITTEE_DECISION_PENDING]
 
-**Committee Chair / authorized presiding officer — signature:** [SIGNATURE_ON_PRIVATE_COPY]  
-**Secretary — signature:** [SIGNATURE_ON_PRIVATE_COPY]  
-**Treasurer (acknowledgement where applicable) — signature:** [SIGNATURE_ON_PRIVATE_COPY]  
+**Committee Chair / authorized presiding officer — signature:** [SIGNATURE_ON_PRIVATE_COPY]
+**Secretary — signature:** [SIGNATURE_ON_PRIVATE_COPY]
+**Treasurer (acknowledgement where applicable) — signature:** [SIGNATURE_ON_PRIVATE_COPY]
 **Resolution date:** [COMMITTEE_DECISION_PENDING]
 
 > Sign and retain the completed copy in the organization's restricted/offline records. Do not upload the signed sheet, signatures, attendance list, private minutes or personal appointment details to the public Git repository. Provide only a redacted resolution extract or the exact adopted policy values needed for the post-resolution documentation update.
