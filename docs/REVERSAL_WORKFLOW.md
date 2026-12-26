@@ -1,3 +1,9 @@
+## Committee ratification cross-reference — GOV-05
+
+The proposed Treasurer+Secretary dual sign-off, seven-working-day original-source refund target and ₹25,000 emergency override are pending Committee decision in `M0_DECISION_REGISTER.md` and the ratification worksheet.
+
+The accepted owner rule remains separate reversal approval by Secretary OR President, with no self-approval. Changing that approver set requires explicit owner confirmation as well as valid Committee ratification. No refund SLA or emergency bypass is active. Confirmed payments remain immutable and corrections remain linked append-only events.
+
 # Payment reversal and correction workflow
 
 Status: Existing owner-approved reversal authority remains Secretary OR President as separate approver, with no self-approval. The 2026-12-26 draft proposes dual Treasurer+Secretary approval and a 7-working-day refund target; these are NOT adopted and conflict with the current baseline. See `M0_GOVERNANCE_OPERATIONS_POLICY_DRAFT.md` Section 5 and ratification blocker GOV-06.
