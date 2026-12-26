@@ -10,11 +10,11 @@ The project is delivered through explicit milestones and review gates. M1 is a n
 
 ## Current status
 
-- M0 governance ratification package: PR #15 open in DRAFT; nine Committee decisions pending
-- M0 formal closure: blocked pending signed Committee resolution and required owner/legal/CA confirmations
-- M1 implementation: not started / not verified; production features remain gated
+- M0 governance ratification: GOV-01–GOV-09 adopted under LJM-RES-2026-12-26; PR #15 being prepared for review
+- M0 formal closure: OPEN — GOV-09 CA/legal review, private appointment/scoped-grant evidence, grievance-channel verification, HOF privacy review and technical-control evidence remain
+- M1 implementation: GATED — no engineering scaffold until M0 formal closure
 - Application scaffold and frozen dependency lockfile: not yet verified
-- Production use: not authorized
+- Production use: NOT authorized; no live data, payments or elevated permissions
 
 See [docs/README.md](docs/README.md) for the documentation index, [docs/COMMITTEE_RATIFICATION_SHEET.md](docs/COMMITTEE_RATIFICATION_SHEET.md) for the printable decision sheet, and [next.md](next.md) for the durable handoff checkpoint.
 
