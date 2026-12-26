@@ -88,3 +88,10 @@ Do not commit identifiable member photographs, consent forms, personal contact d
 The owner-supplied 2026-12-26 draft proposes that an individual or HOF may request removal without stating a reason, and that the Secretary/Data Steward remove the photograph from active platform views and LJM-controlled public channels within 48 hours and confirm to the requester.
 
 This is a proposed service target, not an absolute guarantee for third-party social networks, external copies, search caches or other systems outside LJM's control. On receiving a credible request, restrict or unpublish the image promptly while verifying authority; remove controlled originals/derivatives and update caches under LJM control; make reasonable third-party takedown requests; log each action and explain any remaining external copy. Final responsibility, working-day/clock interpretation and official request channel require Committee confirmation.
+
+
+## Ratified media consent and removal controls — GOV-07
+
+- GOV-07 was ratified under `LJM-RES-2026-12-26`: no photos are collected for HOF registry or contribution tracking. Identifiable event/directory photos require explicit written or recorded consent for a specific purpose and channel.
+- A verified removal request must be actioned within 48 hours on LJM-controlled platform and social channels. Do not promise removal from third-party copies, downloads or caches.
+- Keep consent and request evidence restricted. No real photographs, consent records or identifying details belong in this repository. Child-safety and guardian safeguards remain applicable.
