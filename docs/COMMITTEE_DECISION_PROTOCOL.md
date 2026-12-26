@@ -7,7 +7,7 @@
 - Regular meeting notice: at least 7 days.
 - Emergency meeting notice: at least 24 hours.
 - Quorum: at least 50% + 1 of total Executive Committee membership.
-- Voting: simple majority of members present and entitled to vote.
+- Voting: simple majority of members present.
 - Tie: President has the casting vote.
 - Minutes: Secretary drafts within 48 hours and they are confirmed at the next meeting.
 
