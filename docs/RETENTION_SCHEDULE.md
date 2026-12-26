@@ -1,3 +1,9 @@
+## Committee ratification cross-reference — GOV-09
+
+The proposed eight-financial-year ledger period, two-year inactive-HOF contact masking, 30-day daily backup rotation, 12-month monthly rotation and eight-year annual audited snapshot are recorded as proposals in `M0_DECISION_REGISTER.md` and the ratification worksheet. Each remains `[COMMITTEE_DECISION_PENDING]` and is subject to qualified Indian CA/legal review.
+
+No automatic backup expiry, contact masking or live-record deletion is enabled. Backup rotation is destructive treatment of copies and requires explicit separate approval, legal-hold exclusions, inventory, encryption/key custody, restore testing and deletion evidence. Existing retain-by-default owner direction remains operative.
+
 # Data retention and deletion control — pending legal schedule
 
 Status: Owner-directed retain-by-default policy. No automatic deletion or expiry. The owner has directed that a record may be deleted only after an explicit instruction by the Committee, Secretary or President. Exact statutory/accounting retention periods and backup expiry remain deferred for later qualified review; this document assigns no arbitrary duration.
