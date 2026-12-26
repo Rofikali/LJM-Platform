@@ -1,176 +1,234 @@
 # M0 Committee Ratification Decision Worksheet
 
-**Organization:** Lokampur Jame Masjid (LJM)
-**System:** Family Contribution & Administration Platform
-**Status:** Assistant-prepared recommendations for Committee consideration — NOT ADOPTED
-**Version:** 1.0 — 2026-12-26
+**Organization:** Lokampur Jame Masjid (LJM)  
+**System:** Family Contribution & Administration Platform  
+**Status:** Proposed for Committee decision — NOT ADOPTED  
+**Policy version under consideration:** M0 Governance & Operations Draft 1 + this worksheet, version 1.1  
+**Resolution reference:** [COMMITTEE_DECISION_PENDING]
 
-> This worksheet proposes coherent defaults to help the Committee make explicit decisions. It is not a Committee resolution, legal opinion, appointment instrument, or authority grant. Existing accepted owner decisions remain operative unless changed by valid authority and recorded evidence.
+> This is a decision-preparation document, not a resolution or legal opinion. Every proposal below remains inactive until the Committee validly adopts it, the resolution is signed/recorded in the organization's restricted register, and any required owner confirmation is recorded. Existing accepted owner decisions remain operative until then.
 
-## 1. Decision protocol
+## Instructions for the Committee
 
-For every item, record one of: Approve as written / Approve with amendment / Reject / Defer. Record exact wording, resolution ID, effective date, vote, recusals and restricted evidence reference. A policy draft, GitHub approval or technical permission is not itself organizational ratification.
+For each of the nine decisions, mark **Approve**, **Approve with amendment**, **Reject**, or **Defer**. Write exact amendments in the space provided. Do not leave a threshold or permission ambiguous. The signed resolution and private attendance/evidence record must remain in the organization's restricted/offline register; do not put names, signatures, phone numbers, family data or confidential minutes in this public repository.
 
-Keep names, signatures, private attendance details, phone numbers and confidential minutes in the restricted organizational register, not this public repository.
+**Resolution ID:** [COMMITTEE_DECISION_PENDING]  
+**Meeting date:** [COMMITTEE_DECISION_PENDING]  
+**Policy effective date:** [COMMITTEE_DECISION_PENDING]  
+**Eligible Committee membership denominator:** [COMMITTEE_DECISION_PENDING]  
+**Members present / verified remote participants:** [COMMITTEE_DECISION_PENDING]  
+**Quorum calculation and result:** [COMMITTEE_DECISION_PENDING]  
+**Notice issued on / notice method:** [COMMITTEE_DECISION_PENDING]  
+**Vote totals (for / against / abstain / recused):** [COMMITTEE_DECISION_PENDING]  
+**Restricted signed-minutes/evidence reference:** [COMMITTEE_DECISION_PENDING]
 
-## 2. Expense authority — recommended coherent matrix
+---
 
-### 2.1 Operative baseline
+## Decision 1 — Expense categories, monetary limits and budget authority
 
-The current accepted owner rule is unchanged: **only the Secretary and President may authorize organizational expenses**. Treasurer/Cashier, Admin, Superuser and Permissioned Operator do not gain expense-authority merely from title or account category. The Treasurer may prepare, execute when assigned, record and reconcile payments, but must not authorize them unless a future explicit owner-approved decision changes the rule.
+**Proposed wording for decision**
 
-### 2.2 Recommended approval matrix for ratification
+| Category | Scope | Proposed limit | Proposed approval |
+|---|---|---:|---|
+| A — Routine / utilities | Electricity, water, cleaning, consumables and routine operations | Up to ₹5,000 per month | Treasurer within a Committee-approved budget |
+| B — Minor repairs / maintenance | Plumbing, electrical, PA/audio and minor facility repairs | ₹5,001–₹25,000 | Secretary + Treasurer joint approval |
+| C — Major works / events / welfare | Construction, major works, Eid/Ramadan events and welfare disbursements | Above ₹25,000 | Formal Executive Committee majority resolution |
 
-The following is a recommendation, not an active rule:
+**Clarifications that must be resolved:** Is Category A a monthly aggregate cap across all related spending or a per-category cap? Are related invoices aggregated to prevent splitting? Is the threshold measured per incident, contract or commitment? What happens when the approved budget is exceeded? Does a Committee-reserved class require a resolution regardless of amount?
 
-| Expense value / class | Recommended authorization | Additional control |
-|---|---|---|
-| Routine operating expense within an approved monthly category budget and up to ₹10,000 per transaction | Either Secretary or President independently | Treasurer records and reconciles; no self-approval |
-| More than ₹10,000 and up to ₹25,000 per transaction | Secretary and President jointly | Both approvals recorded before commitment/payment |
-| More than ₹25,000, major capital work, or Committee-reserved welfare/event expenditure | Prior Whole Committee resolution; Secretary and President record/verify implementation | Resolution ID and approved scope/budget required; no splitting |
-| Any expense outside an approved budget | Approval at the level required by value/class above, plus explicit budget-variation approval by the Committee where the approved budget is exceeded | Record variance and reason |
+**Existing owner-approved conflict:** only the Secretary and President may authorize organizational expenses. Category A Treasurer authority and Category B Secretary+Treasurer approval would change that rule. Such a change requires explicit owner confirmation in addition to valid Committee ratification. Until both are recorded, the existing authority remains operative and no Treasurer expense-approval permission may be granted.
 
-**Category A clarification:** If the Committee retains the proposed ₹5,000 Category A monthly cap, treat it as an aggregate monthly ceiling across all routine operations/utilities purchases, not an additional per-transaction approval tier. Do not split purchases to evade a cap. Any exceedance follows the budget-variation rule. The Committee must decide whether ₹5,000 is a cap, planning budget, or per-category/per-month ceiling.
+Decision: [COMMITTEE_DECISION_PENDING]  
+Exact adopted wording / amendments: [COMMITTEE_DECISION_PENDING]  
+Resolution clause / vote reference: [COMMITTEE_DECISION_PENDING]
 
-**Category B clarification:** Minor maintenance/repairs up to ₹25,000 per incident follow the value matrix above. The category label does not independently grant Treasurer authority.
+## Decision 2 — President / Secretary approval matrix and conflicts of interest
 
-**Category C clarification:** Major capital works, events and welfare aid above ₹25,000 or otherwise reserved to the Committee require a documented Committee resolution. Office-holder approvals do not substitute for that resolution.
+**Proposed wording for decision**
 
-The resolution must settle whether thresholds are measured per invoice, purchase order, vendor contract, incident, or related series of purchases. Recommendation: aggregate related commitments and prohibit artificial splitting. It must also define expenditure classes always reserved to the Committee, whether ₹25,000 is inclusive for office-holder approval, and who executes cash/UPI payments with what evidence.
+- Up to ₹10,000: President **or** Secretary may independently authorize, with Treasurer countersignature as a recording/reconciliation control.
+- Above ₹10,000: President **and** Secretary jointly approve.
+- Vendor contracts and welfare disbursements: President **and** Secretary jointly approve, subject to any mandatory Committee-reserved approval under Decision 1.
+- A person must not approve a payment or contract benefiting themselves, an immediate family member, or a business they own/control or have a material interest in.
+- A conflicted person discloses the conflict, does not approve or vote on that matter, and the decision is routed to an authorized non-conflicted body/person under a formally adopted procedure. No alternate authority is implied.
 
-## 3. Payment reversal, refund and receipt correction
+**Clarifications:** Define whether the Treasurer countersignature is confirmation of recording/budget evidence or a substantive approval. Define “immediate family”, material interest, disclosure register, recusal evidence, and the route if the President or Secretary is conflicted/unavailable. Reconcile this matrix with Category A/B/C authority and the existing owner-approved authority boundary.
 
-Preserve the existing owner baseline: a reversal requires separate approval by **the Secretary or President**, with no self-approval. The approver must differ from the requester/maker. Do not activate the draft's Treasurer+Secretary dual-approval proposal unless the owner explicitly changes the baseline and the Committee ratifies the resulting rule.
+Decision: [COMMITTEE_DECISION_PENDING]  
+Exact adopted wording / amendments: [COMMITTEE_DECISION_PENDING]  
+Owner confirmation for any change to existing authority: [COMMITTEE_DECISION_PENDING]  
+Resolution clause / vote reference: [COMMITTEE_DECISION_PENDING]
 
-Recommended workflow:
-1. Requester records original transaction ID, amount, reason, evidence and requested action.
-2. A different Secretary or President reviews and approves/rejects.
-3. Authorized payment executor performs the cash refund or UPI refund, where applicable.
-4. A separate reconciliation records execution and settlement evidence.
-5. System posts linked reversal/adjustment entries; the original confirmed transaction remains immutable.
+## Decision 3 — Formal delegation register and role-to-permission mapping
 
-Do not mark a refund complete at approval time. Define exceptions for failed/pending UPI, cash refunds, disputed settlements and unreachable payers before implementation.
+**Proposed roles (organizational roles are not new login categories)**
 
-Secretary or President may issue, correct or void receipts only with explicit scoped permission and an audit trail. A receipt correction/void is not a substitute for reversing the underlying payment. Preserve prior receipt versions and link the action to the transaction and reason.
+| Role ID | Organizational role | Proposed scope | Proposed system permission boundary |
+|---|---|---|---|
+| ROLE-PRESIDENT | President | Governance oversight, approvals assigned by ratified matrix, escalation | Explicit approval actions and limited governance/audit read; no automatic user administration |
+| ROLE-SECRETARY | Secretary | Records, HOF verification, Committee notices/minutes, approvals assigned by ratified matrix | Explicit HOF/governance administration and approval actions |
+| ROLE-TREASURER | Treasurer | Contribution recording, receipts within approved scope, cash/UPI reconciliation, finance reports | Finance/ledger operations; expense approval only if separately ratified and owner-confirmed |
+| ROLE-DATA-TECH-STEWARD | Data & Tech Steward | Technical maintenance, release checks, backup verification | Narrow technical maintenance only; no financial approvals, HOF PII export or unrestricted user/role administration |
+| ROLE-AUDIT-SUBCOMMITTEE | Audit Sub-Committee (two members) | Periodic receipt-to-ledger/control verification | Two separate individual accounts, read-only, limited to necessary ledger/audit evidence; no write, payment, approval or unmasked PII export |
 
-## 4. Emergency spending
+Current login categories remain Superuser, Admin, Treasurer and explicitly permissioned Operator. Do not create an Auditor login category or shared accounts. Any expansion of Permissioned Operator beyond its current accounting-related scope requires explicit approval. Server-side authorization must enforce every permission and resource scope.
 
-Recommended narrow exception for Committee consideration:
-- Scope: immediate threat to life/safety or urgent prevention of critical masjid-facility damage; not routine convenience or ordinary planned work.
-- Approval: Secretary and President jointly, before commitment where practicable.
-- Proposed cap: ₹25,000 cumulative per incident, not per invoice.
-- Evidence: timestamped written authorization and available supporting estimate/receipt.
-- Recording: enter the event and evidence into the ledger/audit trail as soon as practicable, with a proposed 24-hour target.
-- Ratification: place before the next Committee meeting and record the outcome.
-- Failure: if either office-holder is unavailable or conflicted, do not invent an alternate approver; use the governing Committee emergency procedure or defer non-life-critical expenditure.
-- No retroactive fabrication: later ratification records the Committee's later decision and does not rewrite the original authorization timestamp.
+**Private/offline register fields:** Role ID; private person reference (not name in public Git); appointment instrument/resolution reference; appointing authority; effective date; end/review date; permission keys; data/resource scope; limits; conflict declaration; grantor; revocation condition; review evidence. Keep personal identities and signed instruments offline/restricted.
 
-The Committee must explicitly decide the emergency definition, cap, cumulative period, approver-absence procedure and effect of non-ratification. Do not implement an emergency bypass until adopted.
+Decision: [COMMITTEE_DECISION_PENDING]  
+Approved permission keys and scopes: [COMMITTEE_DECISION_PENDING]  
+Appointment/term/revocation rule: [COMMITTEE_DECISION_PENDING]  
+Resolution clause / vote reference: [COMMITTEE_DECISION_PENDING]
 
-## 5. Committee procedure
+## Decision 4 — Committee quorum, voting, tie-break, notice and minutes
 
-Recommended provisional procedure for ratification:
-- Regular meeting notice: at least 7 calendar days with agenda.
+**Proposed wording for decision**
+
+- Regular meeting notice: at least 7 days.
 - Emergency meeting notice: at least 24 hours, with reason and limited agenda.
-- Quorum: more than half of the current eligible Committee membership (strict majority); publish the exact denominator and rounding method in the resolution.
-- Ordinary motion: more than half of eligible votes cast by members present and entitled to vote; abstentions are recorded separately and are not affirmative votes.
-- Conflicts: disclose and record; conflicted member does not vote on the affected matter. Confirm whether the conflicted member counts toward quorum for that item.
-- Tie: no casting vote by default in a conflicted or absent-President situation. Recommended outcome is motion not carried and deferred/re-submitted; the Committee may choose another rule.
-- Remote attendance: allow only if identity, continuous participation, voting and retained evidence can be verified.
-- Group discussion: a Committee group decision is valid only if governing rules permit it and the record captures participants, motion, responses, vote, timestamp and subsequent minute confirmation.
-- Minutes: Secretary prepares draft minutes within 48 hours as a target; members confirm corrections and the approved record is stored in the restricted register.
+- Quorum: 50% + 1 of the Executive Committee membership.
+- Voting: simple majority, greater than 50% of members present and entitled to vote.
+- Tie: President holds the casting vote.
+- Minutes: Secretary drafts minutes within 48 hours; minutes are confirmed at the next meeting.
 
-Before adoption, establish the authoritative Committee roster, effective membership dates, vacancy treatment, notice channels, voting denominator, abstention/recusal rules, remote attendance evidence and minute approval/correction process. Do not infer these from a software checkbox.
+**Clarifications:** Define the authoritative membership denominator, treatment of vacancies/suspensions, rounding method, whether quorum is recalculated for conflicted items, abstentions and recusals, what counts as “present”, remote attendance verification, notice delivery evidence, and the President's absence/conflict when a tie occurs. Confirm whether documented Committee group decisions are valid under the governing instrument and how they are recorded.
 
-## 6. Appointment and delegation recommendations
+Decision: [COMMITTEE_DECISION_PENDING]  
+Exact denominator / quorum formula: [COMMITTEE_DECISION_PENDING]  
+Voting and tie-break wording: [COMMITTEE_DECISION_PENDING]  
+Remote/group decision evidence rule: [COMMITTEE_DECISION_PENDING]  
+Resolution clause / vote reference: [COMMITTEE_DECISION_PENDING]
 
-These are provisional administrative recommendations only. Verify the organization's constitution/bylaws and applicable rules before appointment.
+## Decision 5 — Payment reversals, refunds and emergency procedures
 
-### 6.1 Appointment route and supporting instrument
+**Proposed wording for decision**
 
-- Use the appointment route authorized by the governing instrument: election where required; otherwise a properly convened Committee resolution or other expressly authorized appointment process.
-- Create a private appointment/delegation record for each office-holder and delegate.
-- Supporting instrument should identify appointing authority, resolution/contract/reference, role, scope, effective date, expiry/review date, conditions, signatories and revocation route.
-- For elected office, retain the election/AGM result and minute reference. For a Committee-appointed role, retain the approving resolution and acceptance. Do not treat an informal conversation or platform account as appointment evidence.
-- Store actual names, signatures and contact details only in a restricted organizational register.
+- No silent deletion, overwrite or mutation of a confirmed financial transaction.
+- Every correction is a new append-only `REVERSAL` or `ADJUSTMENT` ledger event linked to the original transaction ID, with reason, evidence, maker, approvers, timestamps and audit history.
+- Proposed dual sign-off: Treasurer + Secretary before a reversal is posted.
+- Refund destination: original payment source only; proposed execution target within 7 working days, subject to source capability, settlement and verification.
+- Proposed emergency override: up to ₹25,000 per incident, jointly authorized by President + Secretary, recorded within 24 hours with event type `EMERGENCY_OVERRIDE`, and placed before the next Committee meeting for ratification.
 
-### 6.2 Term and continuity
+**Existing owner-approved conflict:** reversal currently requires separate approval by Secretary **or** President, with no self-approval. Treasurer+Secretary dual sign-off changes the approver rule and requires explicit owner confirmation plus Committee ratification. Until then, the existing rule remains operative.
 
-- Align each appointment's term with the governing instrument or appointing resolution; do not invent a fixed term where governing rules do not specify one.
-- Record start date, end date or review date, successor/acting arrangements, handover and revocation.
-- On Committee succession, close the prior authority period and record successor/effective date. Preserve historical approvals and audit links.
-- Review access promptly on resignation, term expiry, role change, suspension or conflict.
+**Clarifications:** Define maker/checker, who executes a refund, failed/pending UPI handling, cash refund evidence, what “original source” means for cash, working-day calendar, emergency scope, cumulative cap, evidence channel, unavailability/conflict procedure, and the effect of Committee non-ratification. Approval, execution and reconciliation must be separate states. Never fabricate retroactive authorization.
 
-### 6.3 Recommended responsibility and system scopes
+Decision: [COMMITTEE_DECISION_PENDING]  
+Reversal approver set and maker/checker: [COMMITTEE_DECISION_PENDING]  
+Refund timing/exceptions: [COMMITTEE_DECISION_PENDING]  
+Emergency scope/cap/approval/recording/ratification: [COMMITTEE_DECISION_PENDING]  
+Owner confirmation for change to reversal authority: [COMMITTEE_DECISION_PENDING]  
+Resolution clause / vote reference: [COMMITTEE_DECISION_PENDING]
 
-| Organizational role | Recommended responsibility | Recommended system scope (subject to approval) |
+## Decision 6 — Official privacy and grievance contact channel
+
+**Proposed wording for decision**
+
+- Designated Grievance Officer: Committee Secretary.
+- Email: [PRIVACY_EMAIL_PLACEHOLDER — DO NOT PUBLISH UNTIL DOMAIN, MAILBOX, ACCESS AND MONITORING ARE VERIFIED].
+- Physical channel: secure Masjid Office drop-box, proposed availability Fridays after Jumu’ah, only after the Committee verifies location, custody and privacy handling.
+- Acknowledge within 3 working days; target resolution within 15 working days.
+- President is proposed escalation contact where the Secretary is conflicted or the grievance concerns the Secretary.
+
+**Clarifications:** Name the alternate for Secretary conflict/absence, define working-day calendar, extensions, urgent privacy/security incidents, who can access submissions, retention and secure disposal after legal review. These are proposed service targets, not representations of statutory deadlines. Do not publish an unverified email or personal contact.
+
+Decision: [COMMITTEE_DECISION_PENDING]  
+Officer/alternate role: [COMMITTEE_DECISION_PENDING]  
+Verified official channel: [COMMITTEE_DECISION_PENDING]  
+SLA and exception wording: [COMMITTEE_DECISION_PENDING]  
+Resolution clause / vote reference: [COMMITTEE_DECISION_PENDING]
+
+## Decision 7 — Photograph consent and removal
+
+**Proposed wording for decision**
+
+- No photographs are collected for HOF registry or contribution tracking by default.
+- Identifiable event/directory photographs require explicit written or documented recorded consent for a specified purpose and publication channel.
+- For minors, obtain parent/guardian authorization and avoid identifiable publication by default.
+- A removal request may be made through the grievance channel without justification.
+- Proposed takedown target: remove from active LJM-controlled platform views and LJM-controlled public channels within 48 hours after request verification; restrict disputed content promptly while verification is pending.
+- Do not promise removal from third-party copies, caches, downloads or platforms outside LJM control.
+
+Decision: [COMMITTEE_DECISION_PENDING]  
+Consent form/record and channel scope: [COMMITTEE_DECISION_PENDING]  
+Guardian process: [COMMITTEE_DECISION_PENDING]  
+Removal target and external-copy limitation: [COMMITTEE_DECISION_PENDING]  
+Resolution clause / vote reference: [COMMITTEE_DECISION_PENDING]
+
+## Decision 8 — HOF whitelist and family-member count verification
+
+**Proposed whitelist for Committee decision**
+
+| Field | Proposed type | Required decision |
 |---|---|---|
-| President | Governance oversight, co-approval where required, escalation | Read-only governance/audit views plus explicit approval actions; no automatic user administration |
-| Secretary | Day-to-day administration, official records, HOF verification, notices/minutes, expense authorization | HOF administration and governance records; expense approval only through explicit permission |
-| Treasurer | Receipt/payment recording, cash/UPI reconciliation, ledger maintenance, financial reporting | Finance/ledger operations; no expense-authorization permission by default |
-| Data & Tech Steward | Technical maintenance, release checks, backup verification and incident coordination | Prefer a narrowly scoped Permissioned Operator grant for technical tasks only; no finance, HOF PII export, user/role administration or expense approval. This requires explicit approval because current Operator scope is accounting-related only. |
-| Two-person Audit Sub-Committee | Periodic receipt-to-ledger and control verification | Separate individual read-only Permissioned Operator accounts, limited to ledger/audit evidence needed for audit; no write, unmasked PII export, payment or approval actions. Requires explicit approval of this scoped extension. |
-| Superuser | Platform-level account/security administration | Technical administration only; does not automatically confer financial or organizational authority |
+| `hof_full_name` | Text | Necessity, visibility and correction authority |
+| `family_id` | System-generated opaque ID | Approve generation/uniqueness rules |
+| `ward_or_para` | Minimal location text | Necessity; avoid detailed address |
+| `primary_phone` | Optional contact text | Purpose, access and retention |
+| `family_member_count` | Integer only | Range/validation and change evidence; no individual roster |
+| `contribution_category` | Restricted enum/category | Necessity and sensitive-data review; no explanatory reasons |
 
-Do not create a new Auditor login category by implication. Do not use shared accounts. Enforce each grant server-side, log access-sensitive actions, review grants periodically and revoke them when the delegation ends.
+**Hard data-minimization boundary:** no individual dependent names, dates of birth, phone numbers, identity numbers, photographs or member profiles in the HOF registry. No member login or portal. Public views expose no private HOF fields or individual payment status.
 
-## 7. HOF data and verification
+**Proposed verification:** two appointed local Mahalla/Ward representatives check jurisdiction and uniqueness at onboarding and perform an annual pre-Ramadan aggregate-count review. Secretary or President remains the final verifier for authoritative creation/material changes under the existing owner-approved baseline. Record only minimal verification outcome and evidence reference; do not create a dependent roster.
 
-Recommended minimal baseline remains: HOF name, necessary HOF details and aggregate family-member count. Do not create individual dependent profiles or a public family roster by default.
+**Existing owner-approved baseline:** HOF name, necessary details and aggregate family-member count. The proposed phone, ward/para and contribution-category fields are not automatically approved; contribution category may expose sensitive personal circumstances and requires separate necessity/access review.
 
-For proposed additions:
-- Family ID: system-generated opaque identifier; recommended if needed for reliable references.
-- Ward/Para/House: collect only the least precise location needed for operational service; do not require a detailed address without demonstrated necessity.
-- Mobile/WhatsApp: optional unless the Committee documents a necessary communication purpose, access controls and retention.
-- Contribution category or Zakat-eligibility label: do not collect by default. It may expose sensitive personal circumstances. If truly necessary, require a separate purpose/authority decision, minimal representation and tightly restricted access; never store reasons or evidence narratives in general staff views.
+Decision: [COMMITTEE_DECISION_PENDING]  
+Approved fields and optional/required status: [COMMITTEE_DECISION_PENDING]  
+Representative appointment and verification procedure: [COMMITTEE_DECISION_PENDING]  
+Final verifier and exception handling: [COMMITTEE_DECISION_PENDING]  
+Resolution clause / vote reference: [COMMITTEE_DECISION_PENDING]
 
-Recommended verification workflow:
-1. Two appointed local representatives may provide residence/duplicate-check attestations if the Committee adopts that role.
-2. Secretary or President remains the final verifier for authoritative HOF creation and material changes, consistent with the existing owner-approved rule.
-3. Record only verifier identity/role, date, outcome and minimal evidence reference; avoid collecting a dependent roster.
-4. HOF count changes are confirmed with the HOF or accepted representative and approved by Secretary/President.
-5. Disputes, duplicate candidates and representative absence go to a documented exception queue; do not silently merge or delete records.
+## Decision 9 — Retention periods and backup profile (legal/CA review gate)
 
-## 8. Privacy, grievance and photographs
+**Proposed schedule — not legally validated and not active**
 
-- Secretary-first-line and President-escalation is the recommended grievance route, subject to formal designation.
-- Do not publish privacy@lokampurjamemasjid.org until domain ownership, mailbox activation, access, monitoring and response ownership are verified.
-- Physical grievance drop-off should be published only after secure availability and privacy handling are confirmed.
-- Three-working-day acknowledgement and 15-working-day resolution are proposed service targets, not statutory deadlines. Define working-day calendar, extension and urgent incident handling.
-- Identifiable image publication requires documented permission/consent, purpose and channel scope. Avoid identifiable children's images by default; where necessary, obtain and record parent/guardian authorization.
-- Permit withdrawal/removal requests without requiring a reason. Recommended internal target: restrict disputed content promptly and remove from LJM-controlled active channels within 48 hours after verification. Do not promise removal from third-party copies, caches or platforms outside LJM control.
-- Maintain a restricted approval/consent/removal register. Do not commit consent evidence or identifiable private photos to the public repository.
+| Record/copy | Proposed treatment |
+|---|---|
+| Financial/contribution ledgers | Minimum 8 financial years; read-only archive after year-end close |
+| Relocated/inactive HOF | Mark `ARCHIVED`; proposed masking of contact PII after 2 years inactive, preserving permitted accounting totals |
+| Encrypted daily backups | Proposed 30-day rotation |
+| Encrypted monthly backups | Proposed 12-month rotation |
+| Annual audited snapshots | Proposed 8-year encrypted cold archive |
 
-## 9. Retention and backup decisions
+**Mandatory gate:** qualified Indian CA/legal review must confirm the applicable record categories, legal basis, start event, minimum/maximum period, statutory obligations, limitation/dispute/audit holds and masking constraints. Eight years is a proposal, not a universal legal assertion.
 
-Retain-by-default remains operative. No automatic live-record deletion, contact masking or backup expiry should be enabled from the draft.
+**No destructive automation:** automatic backup expiry, contact masking and live-record deletion remain disabled. Backup rotation is destruction of copies and requires separate explicit ratification, inventory, encryption/key custody, restore tests, legal-hold exclusions and deletion evidence. Annual review does not mean automatic deletion.
 
-Before choosing durations, obtain qualified Indian CA/legal review by record category, applicable obligation, start event and legal-hold rules. The proposed eight-year ledger duration is not asserted as a universal legal requirement. Backup rotation is destruction of copies and needs explicit approval, inventory, encryption/key custody, restore testing, legal-hold exclusion and deletion evidence.
+Decision: [COMMITTEE_DECISION_PENDING]  
+CA/legal reviewer role and review reference: [COMMITTEE_DECISION_PENDING]  
+Approved category schedule and start events: [COMMITTEE_DECISION_PENDING]  
+Legal-hold and dispute-hold exclusions: [COMMITTEE_DECISION_PENDING]  
+Backup expiry approval and release gate: [COMMITTEE_DECISION_PENDING]  
+Resolution clause / vote reference: [COMMITTEE_DECISION_PENDING]
 
-Recommended sequence:
-1. Inventory record and backup categories.
-2. Obtain category-specific legal/accounting advice.
-3. Approve a schedule and deletion/masking delegation.
-4. Define legal holds, dispute holds, audit holds and preservation exceptions.
-5. Test backup restoration and retention enforcement using synthetic data.
-6. Enable any expiry only after a separate explicit release gate.
+---
 
-Annual review is appropriate; annual review does not mean annual deletion.
+## Consolidated ratification and sign-off
 
-## 10. Resolution checklist
+**Overall outcome:** [COMMITTEE_DECISION_PENDING]  
+**Approved decisions (IDs 1–9):** [COMMITTEE_DECISION_PENDING]  
+**Rejected/deferred decisions and reasons:** [COMMITTEE_DECISION_PENDING]  
+**Amendments attached / referenced:** [COMMITTEE_DECISION_PENDING]  
+**Effective date:** [COMMITTEE_DECISION_PENDING]  
+**Owner confirmation for changes to previously accepted owner decisions:** [COMMITTEE_DECISION_PENDING]  
+**Restricted signed resolution and minutes reference:** [COMMITTEE_DECISION_PENDING]
 
-The Committee's private resolution should explicitly decide:
-1. Expense authority matrix and Category A monthly cap semantics.
-2. Committee-reserved expenditure classes and anti-splitting rule.
-3. Treasurer execution/reconciliation duties versus authorization.
-4. Reversal approver, maker/checker and refund execution.
-5. Emergency definition, cap, approval, evidence and ratification.
-6. Committee roster denominator, quorum, voting, abstentions, recusals, tie and remote/group evidence.
-7. Appointment route, supporting instruments, terms, delegation and revocation.
-8. Data & Tech Steward and Audit Sub-Committee account category and exact permissions.
-9. HOF field necessity, optionality, access and final verification.
-10. Grievance officer, verified channel and service targets.
-11. Photo consent, child-safety and removal workflow.
-12. Category-specific retention, masking, backup expiry and legal holds.
+**Committee Chair / authorized presiding officer — signature:** [SIGNATURE_ON_PRIVATE_COPY]  
+**Secretary — signature:** [SIGNATURE_ON_PRIVATE_COPY]  
+**Treasurer (acknowledgement where applicable) — signature:** [SIGNATURE_ON_PRIVATE_COPY]  
+**Resolution date:** [COMMITTEE_DECISION_PENDING]
 
-**Implementation gate:** Until decisions are validly adopted and recorded, preserve the accepted owner baseline, keep new permissions and settings disabled, use synthetic data only, and do not merge this worksheet as if it were policy adoption.
+> Sign and retain the completed copy in the organization's restricted/offline records. Do not upload the signed sheet, signatures, attendance list, private minutes or personal appointment details to the public Git repository. Provide only a redacted resolution extract or the exact adopted policy values needed for the post-resolution documentation update.
+
+## Implementation status
+
+Until the signed resolution, owner confirmations and required legal/CA review evidence are supplied:
+- PR #15 remains Draft.
+- Existing owner-approved authority remains operative.
+- No proposed RBAC grants or monetary thresholds are activated.
+- No production HOF data or payments are permitted.
+- No member roster/member portal is created.
+- No automated deletion, masking or backup expiry is enabled.
+- M0 remains open; M1 production-facing implementation remains gated.
