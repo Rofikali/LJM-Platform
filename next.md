@@ -54,7 +54,7 @@ No automatic deletion, contact masking or backup expiry. No hard-delete endpoint
 
 ## PR #15 / CI
 
-The prior documentation validation run for the earlier head passed, but the Phase B changes require a fresh CI run against the final head before the PR can be marked ready. Keep PR open and unmerged. Do not claim M0 complete. Mark PR ready for review only after the latest branch head passes required validation and diff review.
+PR #15 is marked Ready for review, open and unmerged. Documentation validation run #63 (51946121551) passed on head 10afdba8e0aca16e75107d3e4c713d2d71468e86. Any subsequent commit requires a fresh validation run. Do not claim M0 complete; merge only after required review and all repository gates pass.
 
 ## Phase C / M1 gate
 
