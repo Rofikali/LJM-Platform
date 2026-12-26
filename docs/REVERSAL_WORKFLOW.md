@@ -1,13 +1,13 @@
 # Payment reversal and correction workflow
 
-Status: Separate approval authority is owner-approved. Full/partial reversal detail and emergency handling are proposed below and remain subject to formal approval before implementation.
+Status: Existing owner-approved reversal authority remains Secretary OR President as separate approver, with no self-approval. The 2026-12-26 draft proposes dual Treasurer+Secretary approval and a 7-working-day refund target; these are NOT adopted and conflict with the current baseline. See `M0_GOVERNANCE_OPERATIONS_POLICY_DRAFT.md` Section 5 and ratification blocker GOV-06.
 
 ## 1. Invariants
 
 - A confirmed payment is immutable.
 - Never delete or overwrite a payment to correct an error.
 - A reversal is a new linked financial event.
-- Treasurer or explicitly permissioned accounting operator may request a reversal only within granted scope; the approval authority is Secretary or President, separate from the requester.
+- Treasurer or explicitly permissioned accounting operator may request a reversal only within granted scope; the currently operative approval authority is Secretary or President, separate from the requester. The proposed Treasurer+Secretary dual approval is pending ratification.
 - No self-approval.
 - Keep original payment, receipt and audit history.
 - Payment methods remain cash and UPI only.
@@ -46,7 +46,7 @@ A full reversal reverses the remaining unreversed amount. A partial reversal rev
 
 ## 7. Emergency path
 
-No emergency bypass is approved. If an urgent correction is needed, preserve the original transaction, record the issue, contact an authorized Secretary/President approver and obtain the required decision before posting. Any later ratification process must be formally approved by the Committee; the software must not invent one.
+No emergency reversal bypass is currently approved. The new draft proposes emergency expense disbursement up to ₹25,000 jointly authorized by President and Secretary, recorded within 24 hours and ratified at the next Committee meeting. This is an expense proposal, not a payment-reversal exception. Preserve the original transaction, obtain the currently required reversal approval before posting, and do not invent retrospective ratification.
 
 ## 8. Accounting treatment
 
@@ -64,3 +64,8 @@ Record reversal as a separate contra/adjustment event linked to the original pay
 - audit event commits atomically with reversal;
 - cash and UPI evidence rules enforced;
 - receipt history remains linked and non-reusable.
+
+
+## 10. Draft refund target — not operative
+
+The 2026-12-26 draft proposes refunds to the original source/account within seven working days. Before adoption, define cash refund evidence, failed/pending UPI handling, inaccessible original sources and the working-day calendar. Separate approval, execution and reconciliation. Do not promise this target or automate it until ratified.
