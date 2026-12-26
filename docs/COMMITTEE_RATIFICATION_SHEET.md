@@ -26,7 +26,7 @@ Role IDs only: `President`, `Secretary`, `Treasurer`, `Data_Tech_Steward`, `Audi
 
 ## GOV-04 — Committee procedure
 
-Regular notice ≥7 days; emergency notice ≥24 hours; quorum ≥50%+1 of total Executive Committee membership; simple majority of members present and entitled to vote; President casting vote on tie; Secretary drafts minutes within 48 hours for confirmation at the next meeting. Owner reports quorum satisfied with 150 present; denominator and exact tally remain private.
+Regular notice ≥7 days; emergency notice ≥24 hours; quorum ≥50%+1 of total Executive Committee membership; simple majority of members present; President casting vote on tie; Secretary drafts minutes within 48 hours for confirmation at the next meeting. Owner reports quorum satisfied with 150 present; denominator and exact tally remain private.
 
 ## GOV-05 — Reversals, refunds and emergency
 
@@ -46,7 +46,7 @@ Strict whitelist: `hof_full_name`, `family_id`, `ward_or_para`, `primary_phone`,
 
 ## GOV-09 — Retention and backup schedule (conditional)
 
-Eight financial years ledger baseline; inactive/archived HOF contact masking after 2 years; encrypted daily backup 30 days, monthly backup 12 months, annual audited snapshot 8 years. **All are subject to qualified Indian CA/legal review.** Eight years is not a universal legal assertion. Automatic record deletion, contact masking and backup expiry remain DISABLED pending review, legal holds, inventory, encryption/key custody, restore tests and explicit release approval.
+Eight financial years ledger baseline; inactive/archived HOF contact masking after 2 years from archival; encrypted daily backup 30 days, monthly backup 12 months, annual audited snapshot 8 years. **All are subject to qualified Indian CA/legal review.** Eight years is not a universal legal assertion. Automatic record deletion, contact masking and backup expiry remain DISABLED pending review, legal holds, inventory, encryption/key custody, restore tests and explicit release approval.
 
 ## M0 status
 
