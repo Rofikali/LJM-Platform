@@ -1,3 +1,9 @@
+## Committee ratification cross-reference — GOV-01 / GOV-02
+
+The Committee's proposed Category A/B/C limits and President/Secretary approval matrix are recorded in `M0_DECISION_REGISTER.md`, `M0_COMMITTEE_RATIFICATION_DECISION_WORKSHEET.md` and the printable `COMMITTEE_RATIFICATION_SHEET.md`. Every proposed value remains `[COMMITTEE_DECISION_PENDING]` until formally adopted.
+
+**No policy activation:** the accepted owner rule remains that only Secretary and President may authorize expenses. Proposed Treasurer authority in Category A or joint Secretary+Treasurer approval in Category B changes that baseline and requires explicit owner confirmation in addition to Committee ratification. No threshold or role permission is to be configured from the draft.
+
 # Cash and UPI expense workflow
 
 Status: Existing owner-approved baseline remains operative pending Committee ratification. Cash and UPI are the only accepted payment methods. Cheques are excluded. **Only the Secretary and President may authorize expenses under the currently operative baseline.** The new draft in `M0_GOVERNANCE_OPERATIONS_POLICY_DRAFT.md` proposes Category A Treasurer/Cashier authority, Category B Secretary+Treasurer approval and new thresholds. Those proposals are NOT adopted and do not change this workflow until a valid Committee resolution and explicit owner confirmation are recorded.
