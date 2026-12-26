@@ -54,7 +54,7 @@ No automatic deletion, contact masking or backup expiry. No hard-delete endpoint
 
 ## PR #15 / CI
 
-PR #15 is marked Ready for review, open and unmerged. Documentation validation run #66 (51946363818) passed on head 156c6701701d13f47d8fe09de03603b1b4da0255. Any subsequent commit requires a fresh validation run. Do not claim M0 complete; merge only after required review and all repository gates pass.
+PR #15 is marked Ready for review, open and unmerged. Documentation validation run #67 (51946413589) passed on head c0c6d3a83429ae5b13d3221f8c007bfcf677d5ea. Any subsequent commit requires a fresh validation run. Do not claim M0 complete; merge only after required review and all repository gates pass.
 
 ## Phase C / M1 gate
 
