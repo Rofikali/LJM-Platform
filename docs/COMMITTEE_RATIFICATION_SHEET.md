@@ -1,10 +1,10 @@
 # LJM Committee Ratification Sheet — Redacted Adoption Record
 
-**Lokampur Jame Masjid — Family Contribution & Administration Platform**  
-**Status:** RATIFIED — 2026-12-26  
-**Resolution ID:** `LJM-RES-2026-12-26`  
-**Resolution/effective date:** 2026-12-26  
-**Quorum:** Owner reports quorum satisfied; 150 members present. Exact eligible Executive Committee denominator and vote tally remain in the restricted offline register.  
+**Lokampur Jame Masjid — Family Contribution & Administration Platform**
+**Status:** RATIFIED — 2026-12-26
+**Resolution ID:** `LJM-RES-2026-12-26`
+**Resolution/effective date:** 2026-12-26
+**Quorum:** Owner reports quorum satisfied; 150 members present. Exact eligible Executive Committee denominator and vote tally remain in the restricted offline register.
 **Outcome:** Adopted by majority; exact voting record remains private.
 
 > The signed original, attendance sheet, individual names, signatures and minutes are stored in the private Masjid organizational register and are not included here. This public document records adopted policy values only. The owner-confirmed detailed approval matrix controls where the original sheet's shorthand differs.
