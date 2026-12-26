@@ -1,6 +1,6 @@
 # Cash and UPI expense workflow
 
-Status: Proposed operational baseline following owner direction on 2026-12-25. Cash and UPI are the only accepted payment methods. Cheques are excluded. **Only the Secretary and President may authorize expenses.** Expense categories, approval limits, whether approval may be given by either office-holder independently or requires both for particular categories, and execution assignments remain to be formally specified.
+Status: Existing owner-approved baseline remains operative pending Committee ratification. Cash and UPI are the only accepted payment methods. Cheques are excluded. **Only the Secretary and President may authorize expenses under the currently operative baseline.** The new draft in `M0_GOVERNANCE_OPERATIONS_POLICY_DRAFT.md` proposes Category A Treasurer/Cashier authority, Category B Secretary+Treasurer approval and new thresholds. Those proposals are NOT adopted and do not change this workflow until a valid Committee resolution and explicit owner confirmation are recorded.
 
 ## 1. Scope
 
@@ -103,3 +103,8 @@ The following details remain open:
 9. Required bill/voucher threshold and missing-bill exception process.
 
 No live financial execution should be enabled until these controls are formally approved and tested.
+
+
+## 11. New Committee-ratification proposal (not operative)
+
+The owner supplied a Governance & Operations Policy draft on 2026-12-26. It proposes Category A/B/C limits, a ₹10,000 independent/joint approval threshold, Committee approval above ₹25,000, conflict-of-interest controls and a ₹25,000 emergency path. See `M0_GOVERNANCE_OPERATIONS_POLICY_DRAFT.md` Sections 1, 2, 10 and 12. The draft contains unresolved overlaps between category authority, amount thresholds and Committee sign-off. Until ratification, retain the currently operative Secretary/President-only expense-authority rule. Do not grant Treasurer/Cashier expense-approval permissions or enable numeric threshold enforcement from the draft.
