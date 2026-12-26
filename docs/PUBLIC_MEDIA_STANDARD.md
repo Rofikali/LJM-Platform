@@ -1,3 +1,7 @@
+## Committee ratification cross-reference — GOV-07
+
+The proposed no-registry-photo default, explicit event/directory consent and 48-hour removal target are pending formal decision. The existing privacy-first drafting baseline remains: document purpose/channel permission, avoid identifiable children by default, restrict disputed content promptly, and make no promise about third-party copies or caches.
+
 # Public content and photograph approval standard
 
 Status: Proposed publication baseline. On 2026-12-25 the owner directed us to proceed with these safeguards as the M0 drafting baseline. Secretary/President final approval authority is owner-approved; final consent text, official contact channel and operational designation still require formal confirmation.
