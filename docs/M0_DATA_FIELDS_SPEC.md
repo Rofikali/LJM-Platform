@@ -108,3 +108,8 @@ The existing owner-approved rule requires Secretary or President verification be
 The draft proposes an annual aggregate family-member count check before Ramadan, conducted by the Secretary/Ward representatives with the HOF. Only the integer count and necessary verification metadata should be recorded; no individual dependent names, ages or ID numbers. Define how count decreases/increases, non-response, dispute, household split/merge and HOF succession are handled.
 
 Until ratification, do not implement mandatory Ward/Para/House, phone or contribution-category fields, and do not replace the existing Secretary/President verification authority.
+
+
+## Ratified HOF whitelist — GOV-08
+
+The Committee ratified the strict HOF whitelist under `LJM-RES-2026-12-26`: `hof_full_name`, `family_id`, `ward_or_para`, `primary_phone`, integer `family_member_count`, and `contribution_category`. Do not add dependent names, dependent phone numbers, dates of birth, identity numbers, photographs or individual member profiles. Two Mahalla/Ward representatives support jurisdiction/uniqueness verification at onboarding and annual pre-Ramadan aggregate count review; Secretary or President remains the final authoritative verifier. This policy ratification does not authorize production collection until necessity, classification, access scope, privacy notice and legal review are complete.
