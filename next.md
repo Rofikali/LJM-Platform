@@ -82,3 +82,36 @@ Current M1 work is still documentation/specification only. The available executo
 - Do not collect real data or process live payments during M1.
 - Do not deploy or merge stacked PR #13 before PR #12 and required checks.
 - No milestone is complete without reproducible test evidence and updated checkpoint.
+
+
+## 2026-12-26 — Owner-submitted Governance & Operations Policy draft
+
+New source document: `docs/M0_GOVERNANCE_OPERATIONS_POLICY_DRAFT.md`.
+
+Status: **Draft for Committee Ratification — NOT ADOPTED.** The owner's draft has been preserved and indexed. It contains concrete proposals for expense categories/limits, approval thresholds, role/delegation scopes, Committee notice/quorum/voting/minutes, reversal/refund/emergency procedures, grievance contact/SLA, photo consent/removal, HOF fields/verification and retention/backup schedules.
+
+The following conflicts are explicitly recorded and remain unresolved:
+- Existing expense-authority rule is Secretary/President only; draft proposes Treasurer/Cashier and Secretary+Treasurer authority for some expense classes.
+- Existing reversal rule requires separate Secretary OR President approval; draft proposes dual Treasurer+Secretary approval.
+- Category A monthly limit, Category B incident limits, ₹10,000 office-holder threshold and Category C Committee approval overlap and need one coherent approval matrix.
+- Committee numeric rules, President tie-break edge cases and recusal/voting denominator require formal confirmation.
+- Data & Tech Steward and Audit Sub-Committee need eligible account categories and exact least-privilege grants; no new Auditor login category is assumed.
+- HOF Ward/Para/House, phone and contribution category fields remain proposed, not mandatory. Two Ward/Mahalla attestations must be reconciled with Secretary/President final verification.
+- Grievance email is a placeholder and must not be published until verified. Three/15 working-day and 48-hour media removal targets are proposed.
+- Eight-year ledger minimum, two-year contact masking and daily/monthly backup rotation require qualified review and Committee approval. No backup expiry is enabled.
+
+Files updated on the M0 branch:
+- `docs/M0_GOVERNANCE_OPERATIONS_POLICY_DRAFT.md`
+- `docs/M0_DECISION_REGISTER.md`
+- `docs/EXPENSE_WORKFLOW.md`
+- `docs/COMMITTEE_DECISION_PROTOCOL.md`
+- `docs/REVERSAL_WORKFLOW.md`
+- `docs/RETENTION_SCHEDULE.md`
+- `docs/M0_DATA_FIELDS_SPEC.md`
+- `docs/M0_PERMISSION_MATRIX.md`
+- `docs/RBAC.md`
+- `docs/PRIVACY.md`
+- `docs/PUBLIC_MEDIA_STANDARD.md`
+- `docs/README.md`
+
+No application code, role grants, numeric policy configuration, live data, backup expiry, production transactions or deployment were changed. Existing accepted owner decisions remain operative pending a valid Committee resolution and explicit owner confirmation where authority changes.
