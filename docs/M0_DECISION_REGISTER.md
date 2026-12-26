@@ -8,7 +8,7 @@ Status: M0 owner decisions and governance proposals tracked separately. The nine
 |---|---|---|
 | Public website | Home, About, Activities, Gallery, Contact, Privacy, Terms; restricted staff Sign in | Accepted |
 | Restricted staff console | Login for superuser, admin, treasurer and permissioned operator only | Accepted |
-| Member portal | No member/family login or authenticated member portal | Rejected / excluded |
+| Member portal | No member/family login, no public self-registration, and no authenticated member portal | Rejected / excluded |
 | Administration dashboard | Privileged operational experience for authorized staff | Accepted |
 
 Public pages are anonymously browseable but contain approved public content only. No private family rosters, exact addresses, phone numbers, payment status, receipts or administrative metrics are public by default.
@@ -86,8 +86,8 @@ Until then: M0 remains open; use synthetic fixtures only; no live member data, p
 
 ## Approval record
 
-Resolution ID: [COMMITTEE_DECISION_PENDING]  
-Meeting/effective date: [COMMITTEE_DECISION_PENDING]  
-Quorum and vote evidence reference (private): [COMMITTEE_DECISION_PENDING]  
-Signed resolution location (private): [COMMITTEE_DECISION_PENDING]  
+Resolution ID: [COMMITTEE_DECISION_PENDING]
+Meeting/effective date: [COMMITTEE_DECISION_PENDING]
+Quorum and vote evidence reference (private): [COMMITTEE_DECISION_PENDING]
+Signed resolution location (private): [COMMITTEE_DECISION_PENDING]
 Owner confirmation reference for changed owner decisions: [COMMITTEE_DECISION_PENDING]
