@@ -5,8 +5,9 @@
 ## Current milestone
 
 - **M0 formal closure:** COMPLETE — E01–E08 are owner-reported complete from restricted offline evidence under resolution LJM-RES-2026-12-26, effective 2026-12-27. Source evidence remains offline and is not independently verified by this repository.
-- **M1 engineering foundation:** COMPLETE — merged through PR #17 (merge commit ec4f30ed249097c1fd34217e0f8a65615b024b96); exact-head CI and documentation validation passed.
-- **M2 identity architecture:** IN PROGRESS — provider-neutral trust model, lifecycle policy, provisioning readiness checks, threat model and ADR. No authentication provider, credentials or sessions are implemented.
+- **M1 engineering foundation:** COMPLETE — merged through PR #17; exact-head CI and documentation validation passed.
+- **M2 identity architecture:** BASELINE MERGED through PR #18 — provider-neutral architecture and pure policy scaffold; no provider, credentials or sessions.
+- **M3 domain/persistence:** DESIGN SUBMISSION — architecture and test requirements only; no runtime schemas, adapter or production database implemented.
 - **Production:** NOT AUTHORIZED — no real family data, staff login, live payments, deployment, contact masking, backup expiry or deletion automation.
 
 See docs/README.md for the documentation index and next.md for the current checkpoint.
@@ -26,6 +27,7 @@ See docs/README.md for the documentation index and next.md for the current check
 - Expense approval, reversal and emergency override policy simulations.
 - Append-only in-memory ledger primitive; no persistence or payment execution.
 - M2 pure provisioning-readiness and account lifecycle policy; no credential or session handling.
+- M3 defines domain and transactional persistence contracts in documentation; implementation remains gated.
 
 ## Safety invariants
 
