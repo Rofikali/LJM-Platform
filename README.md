@@ -10,12 +10,14 @@ The project is delivered through explicit milestones and review gates. M1 is a n
 
 ## Current status
 
-- M0 owner-decision follow-up: open PR #12
-- M1 engineering foundation plan: open stacked PR #13
-- Application scaffold and frozen dependency lockfile: not yet verified
-- Production use: not authorized
+- M0 governance ratification: GOV-01–GOV-09 adopted under `LJM-RES-2026-12-26`.
+- M0 formal closure: COMPLETE — E01 CA, E02 legal, E03 appointments/scopes, E04 mailbox, E05 physical desk, E06 HOF privacy, E07 security assurance and E08 Committee closure are owner-reported verified offline; closure effective 2026-12-27.
+- PR #15: pending final CI/repository merge gates.
+- M1 implementation: AUTHORIZED — non-production engineering foundation only.
+- Production data, live payments, real-user permissions, deletion/masking/backup expiry and deployment: NOT authorized.
+- Production use: NOT authorized; no live data, payments or elevated permissions
 
-See [docs/README.md](docs/README.md) for the documentation index and [next.md](next.md) for the durable handoff checkpoint.
+See [docs/README.md](docs/README.md) for the documentation index, [docs/COMMITTEE_RATIFICATION_SHEET.md](docs/COMMITTEE_RATIFICATION_SHEET.md) for the printable decision sheet, and [next.md](next.md) for the durable handoff checkpoint.
 
 ## Initial technical direction
 

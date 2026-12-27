@@ -1,7 +1,7 @@
 # Agent operating contract
 
 ## Mission
-Build LJM (Lokampur Jame Masjid) as a family-centric contribution and organizational administration platform. Documentation is authoritative until superseded by a reviewed ADR.
+Build LJM (Lokampur Jame Masjid) as a family-centric contribution and organizational administration platform. Documentation is authoritative until superseded by a reviewed ADR and valid organizational decision.
 
 ## Locked owner requirements
 - Contribution unit is the family, not each individual member.
@@ -10,8 +10,8 @@ Build LJM (Lokampur Jame Masjid) as a family-centric contribution and organizati
 - Initial family registry stores the Head of Family (HOF) name, only necessary HOF details, and a family-member count. Do not create a full individual roster by default.
 - Only Superuser, Admin, Treasurer and explicitly permissioned Operator accounts may log in. No member/family login, public self-registration or member portal.
 - Current Committee authority continues until a successor Committee formally takes over. Preserve historical authority and approvals.
-- Retain records by default. No automatic deletion or expiry. Deletion requires explicit instruction by the Committee, Secretary or President, recorded authority, reason and audit evidence; legal holds and mandatory retention duties block deletion.
-- Only Secretary and President may authorize organizational expenses. Technical permission remains a separate requirement.
+- Retain records by default. M0 closure does not grant disposition authority. M1 prohibits delete permissions, hard-delete endpoints, destructive migrations, deletion UI, automated deletion, contact masking, export purge and backup-expiry/rotation. Retention review is non-destructive. Any future disposition capability requires a separate category-specific Committee-approved policy, qualified CA/legal review, legal-hold design, independent security review, recovery testing and explicit later-phase authorization.
+- Expense authority follows ratified GOV-01/GOV-02 (2026-12-26): Treasurer may independently approve Category A routine/utilities only up to ₹5,000 monthly aggregate within Committee-approved annual budget; ₹5,001–₹10,000 requires President OR Secretary approval with Treasurer countersign; ₹10,001–₹25,000 requires joint President AND Secretary approval plus Treasurer verification; above ₹25,000 requires formal Committee resolution. No self/family/owned-business/material-interest approval. Technical permission remains separate; no grant is implied.
 - Decisions may be made by the Committee, a specifically designated team or an explicitly authorized person within documented delegation. Committee-reserved matters cannot be delegated away.
 - Cash and UPI only; cheque workflows excluded.
 - Nuxt 4, Vue 3, strict TypeScript, Tailwind, Nitro, pnpm, Vitest and Playwright.
@@ -24,8 +24,8 @@ Build LJM (Lokampur Jame Masjid) as a family-centric contribution and organizati
 4. Enforce authentication, exact permission and resource scope on every protected server operation.
 5. Store money as integer paise, never floating point.
 6. Posted payments are immutable; correct with linked reversal/adjustment and audit.
-7. Preserve financial and governance history. Archive/restrict before considering deletion; never cascade-delete referenced financial records.
-8. No automatic data deletion or expiry. Require explicit Committee/Secretary/President instruction, authority/scope validation, legal-hold checks and audit.
+7. Preserve financial and governance history. M0 closure does not authorize record disposition; no disposition capability is in scope for M1.
+8. No delete permissions, hard-delete endpoints, destructive migrations, deletion UI, automated deletion/expiry, contact masking, export purge or backup-expiry/rotation in M1. Retention review may inventory, classify and recommend only; it must not mutate records or backups.
 9. JSON writes require validation, serialized writes, atomic persistence, recovery and tested backups. Process-local locks do not protect multi-instance deployments.
 10. Do not represent JSON as production-safe for concurrent administrators. Require SQLite before production multi-admin financial operations.
 11. Avoid microservices, Kubernetes, Redis, C/C++/Rust/native code and paid dependencies unless a reviewed decision proves necessity.

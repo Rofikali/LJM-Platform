@@ -44,7 +44,7 @@ id, original payment ID, amount paise, reason, evidence reference, requester, se
 id, unique non-reusable receipt number, payment ID, issued-at/by, state, correction/void reason, actor and timestamp. Never hard-delete or reuse a number.
 
 ### Expense
-id, date, category, payee, purpose, amount paise, method CASH/UPI, evidence reference, workflow state, preparer, recorder, reviewer, approver, executor, reconciler, Committee/team/delegation decision reference if reserved and audit references. Only Secretary and President are organizationally eligible expense authorizers; explicit technical permission is also required.
+id, date, category, payee, purpose, amount paise, method CASH/UPI, evidence reference, workflow state, preparer, recorder, reviewer, approver, executor, reconciler, Committee/team/delegation decision reference if reserved and audit references. Organizational approval follows the ratified tiered matrix: Treasurer may independently approve Category A only within the aggregate monthly cap and approved annual budget; the President OR Secretary approves the middle tier with Treasurer countersign; President AND Secretary jointly approve the upper tier with Treasurer verification; above the upper threshold requires formal Committee resolution. Explicit technical permission and all conflict/budget controls remain mandatory.
 
 ### GovernanceDecision
 id, decision-making body/person, decision category, authority/delegation reference, meeting or documented group-discussion channel where applicable, date, scope, participants/attendance evidence where relevant, outcome, conditions, effective period, supporting evidence reference, recorder, verification state and supersession link. Committee-reserved matters require Whole Committee authority.
@@ -56,7 +56,7 @@ Asset metadata, secure private storage key, checksum, purpose, permission eviden
 id, staff account ID, token hash, created/expiry/revocation timestamps, last-seen metadata and security audit reference. Never store raw session tokens.
 
 ### AuditEvent
-id, actor account ID, action, entity type/ID, occurred-at, request ID, reason, authority/delegation reference and minimized allowlisted before/after data. Append-only at the application layer. Record deletion instructions and authorization evidence without making audit history itself silently erasable.
+id, actor account ID, action, entity type/ID, occurred-at, request ID, reason, authority/delegation reference and minimized allowlisted before/after data. Append-only at the application layer. M0 does not define or authorize a record-deletion instruction or execution workflow; disposition is prohibited pending separate professional review, Committee approval and later-phase authorization.
 
 ## 3. Money and time
 
@@ -77,7 +77,7 @@ Status is derived: UNPAID, PARTIAL, PAID or OVERPAID. Excess remains unallocated
 - Rate changes do not rewrite historical obligation snapshots.
 - Receipt numbers are unique and non-reusable.
 - Governance decision and authority references are immutable historical links.
-- Retain records by default; no automatic deletion or expiry. Committee, Secretary or President instruction is required for deletion, with authority/scope/reason/audit and legal-hold checks. No destructive bulk-delete capability until policy and legal gates are approved.
+- Retain records by default. Under M0, no delete permission, hard-delete endpoint, destructive migration, deletion UI, automated deletion, contact masking, export purge or backup-expiry/rotation job may be implemented or enabled. Retention review is non-destructive only.
 - Public routes never query or serialize private family/HOF/financial/governance records.
 
 ## 6. Persistence and consistency

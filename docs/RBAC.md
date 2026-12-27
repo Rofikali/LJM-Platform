@@ -1,121 +1,107 @@
 # Roles and access control
 
-Status: Privileged-only authentication and the expense-authority boundary are owner-approved. This document defines a proposed granular permission catalogue; individual grants, scope and approval limits remain subject to private appointment/delegation records and formal decisions.
+**Status:** Governance authority ratified; technical grants remain individually unissued until private appointment/delegation verification and implementation evidence are accepted. This document does not activate accounts or permissions.
 
-## Authentication eligibility
+## 1. Authentication eligibility
 
 Only four account categories may authenticate: Superuser, Admin, Treasurer and Permissioned Operator. No member, family, viewer, auditor or public-user login; no public self-registration. Public visitors browse approved public pages without an account. Family records and HOF details do not create login accounts or access rights.
 
-## Authority matrix
+Organizational office IDs are President, Secretary, Treasurer, Data_Tech_Steward and Audit_SubCommittee (two read-only members). These are governance designations, not additional login categories and not automatic technical grants. No shared accounts.
 
-| Operation | Authorized role / boundary |
-|---|---|
-| System configuration and privileged account appointment/revocation | Superuser; Admin only if separately granted |
-| Contribution waiver/write-off approval | Superuser only |
-| Verify family/HOF information | Secretary or President |
-| Create/update family/HOF records | Eligible staff with explicit permission; record prior verification by Secretary or President |
-| Daily expense and bill-payment authorization | Secretary or President only, plus explicit action permission and audit; Committee decision additionally required for reserved matters |
-| Accounting operations by delegated operators | Treasurer or Permissioned Operator with explicit accounting-only permission and scope |
-| Record/confirm received contribution payment | Treasurer with payments.record/confirm and scope |
-| Reconcile cash/UPI records | Treasurer with payments.reconcile; Secretary/President oversight |
-| Initiate payment reversal | Treasurer or explicitly scoped accounting operator with payments.reversal.request |
-| Approve payment reversal | Secretary or President, separately from initiator; no self-approval |
-| Issue/correct/void receipts | Secretary or President; either may independently correct or void with explicit permission, reason and audit |
-| Change contribution rate | Whole Committee approval; staff configures only after approval evidence is recorded |
-| Delete an eligible record | Only after explicit instruction by the Committee, Secretary or President; validate authority, scope, reason, legal holds and mandatory retention, and record audit evidence |
-| Privacy/grievance contact | Secretary, President or specifically designated person, once formally confirmed |
-| Approve public photographs | Secretary or President; documented permission and publication scope required |
-| Export financial/family data | Explicit export permission, minimum scope and audit |
+## 2. Authority and application permission are separate
 
-An office title alone does not grant a technical permission. Each account needs an explicit permission, appropriate scope and active appointment. Appointment route, instrument, term and delegated powers are kept in a private register. If an office-holder does not have an eligible account, an eligible operator may execute only a documented decision within granted technical permissions; never use shared credentials.
+Every protected action requires both:
+1. valid organizational authority/delegation for the action and scope; and
+2. an active individual application permission with matching resource scope.
 
-## Current appointments and succession
+A role title, Committee resolution or technical account category alone is insufficient. Committee-reserved matters additionally require durable Committee decision evidence. A software administrator cannot override a governance decision or grant themselves authority.
 
-The owner has identified the current President and Secretary. Their names and appointment evidence remain in the private register and must not appear in this public repository. The current Committee and office-holders continue until a successor Committee formally takes over. On succession, preserve prior authority periods and decisions and record the successor's effective date and evidence.
+## 3. Ratified organizational authority
 
-## Treasurer and Permissioned Operator boundary
+### Expenses — GOV-01/GOV-02
 
-Permissioned Operators are limited to explicitly assigned accounting-related tasks. Example grants, individually assigned:
-- payments.read
-- payments.record
-- payments.confirm
-- payments.reconcile
-- receipts.read
-- reports.financial.read
+| Tier | Amount/category | Required organizational approval | Treasurer role |
+|---|---|---|---|
+| Category A routine/utilities | Aggregate maximum ₹5,000 per calendar month, within Committee-approved annual budget | Treasurer may independently approve | Approver, recorder and reconciler within this exact cap |
+| Category B1 | ₹5,001–₹10,000 | President OR Secretary independently approves | Countersign for recording/budget/reconciliation; not substitute authorization |
+| Category B2 | ₹10,001–₹25,000 | President AND Secretary jointly approve | Budget/ledger verification; not substitute authorization |
+| Category C | Above ₹25,000 | Formal Committee resolution | Records/reconciles after required authority and execution controls |
+| Emergency | Up to ₹25,000 per incident | President AND Secretary jointly authorize; record within 24 hours as EMERGENCY_OVERRIDE; submit to next Committee meeting for ratification | May record/reconcile; cannot authorize alone |
 
-Do not implicitly grant reversal approval, receipt void, role assignment, system management, settings management, unrestricted export or deletion approval.
+Evaluate related commitments and incidents in aggregate; splitting to evade a threshold is prohibited. No self, immediate-family, owned-business or materially interested approval. Conflict definitions and recusal must be applied; do not invent an alternate approver.
 
-## Granular permission catalogue
+### Reversals, refunds and receipts — GOV-05
 
-Assign grants individually. These keys are an implementation vocabulary, not automatic role grants.
+- Standard payment reversal/adjustment is append-only, linked to the original and separately approved by President OR Secretary. Requester/maker cannot approve their own reversal.
+- Treasurer records the approved adjustment and may execute an approved refund to the original payment source within 7 working days.
+- Treasurer cannot approve own reversals or unilaterally authorize emergency overrides.
+- Secretary or President may independently issue/correct/void receipts when explicitly permissioned; preserve original, reason, actor and timestamp.
+- No silent overwrite or deletion of posted financial history.
 
-| Domain | Permission keys |
-|---|---|
-| Platform | system.read, system.manage |
-| Accounts | users.read, users.create, users.update, users.suspend, roles.read, roles.assign |
-| Families | families.read, families.create, families.update, families.archive, families.verify, families.hof.update |
-| Obligations | obligations.read, obligations.generate, obligations.adjust.request, obligations.adjust.approve |
-| Contributions | payments.read, payments.record, payments.confirm, payments.reconcile, payments.reversal.request, payments.reversal.approve, waivers.approve, writeoffs.approve |
-| Expenses | expenses.read, expenses.prepare, expenses.record, expenses.submit, expenses.review, expenses.approve, expenses.execute, expenses.reconcile |
-| Bills | bills.read, bills.record, bills.submit, bills.review, bills.approve, bills.pay |
-| Receipts | receipts.read, receipts.issue, receipts.correct, receipts.void |
-| Reports | reports.read, reports.financial.read, reports.export |
-| Audit | audit.read, audit.export |
-| Governance | governance.decisions.read, governance.decisions.record, governance.decisions.attachEvidence, governance.decisions.verify |
-| Configuration | settings.read, settings.manage, backups.manage |
-| Retention | data.retention.review, data.delete.request, data.delete.execute |
-| Media | media.read, media.submit, media.approve, media.publish, media.remove |
+### Other reserved authority
+
+- Contribution rate changes require Whole Committee approval, prospective only, preserving historical obligation snapshots.
+- Superuser approves contribution waivers/write-offs under the ratified governance design; this is not a general delete or data-disposition authority.
+- Secretary or President verifies HOF/family information before authoritative creation or material change.
+- Secretary is the designated Grievance Officer. If implicated/conflicted, route to President or an independent Committee-designated person.
+- Secretary or President has final public-media approval authority subject to documented consent and an explicit technical permission.
+- Audit_SubCommittee is read-only, two members; no Auditor login category.
+- Data_Tech_Steward duties do not imply unmasked PII export, finance approval, or unrestricted Admin access.
+
+## 4. Proposed role/account boundary (no automatic grants)
+
+| Account category | Permitted only after individual grant | Never implied |
+|---|---|---|
+| Superuser | System governance and account/role administration; waiver/write-off approval only when separately supported by authority | Unrestricted financial execution, Committee override, deletion/disposition |
+| Admin | Narrow system operations explicitly delegated | Financial approvals, waivers, reversal approval, unrestricted PII export |
+| Treasurer | Contribution/expense recording, reconciliation, Category A approval within cap, execution of separately approved original-source refunds | Role administration, approval above ₹5,000, emergency override, own reversal approval, delete/mask/expiry |
+| Permissioned Operator | Narrow accounting-only work explicitly assigned | Non-accounting work, role assignment, system settings, expense approval, reversal approval, receipt void, deletion/disposition |
+
+Secretary and President are organizational offices, not separate login categories. An office-holder may receive an eligible account only with a private verified appointment and exact scoped grant. The Data_Tech_Steward may receive an eligible account only after the organization confirms the account category and narrow task scope. Audit_SubCommittee members may receive separate eligible accounts only after individual appointment and read-only field/resource scope are verified.
+
+## 5. Permission catalogue
+
+Use `M0_PERMISSION_MATRIX.md` as the detailed permission-key catalogue. Its entries are candidate implementation identifiers, not active grants. No delete permission key exists in the M0 baseline. The only retention key is `data.retention.review`, which is read-only and non-destructive.
+
+Under M0, do not implement or enable hard-delete endpoints, destructive migrations, deletion UI, automated deletion, contact masking, export purge or backup-expiry/rotation jobs. General organizational authority does not override this technical prohibition.
 
 Cheque-related permissions and cheque workflows are excluded. Supported payment methods are cash and UPI only.
 
-## Permission assignment invariants
+## 6. Permission assignment invariants
 
-- Deny by default; role labels are convenience groupings, not authority.
-- Each grant has actor, grantor, reason, scope, start/end dates and review date.
-- Separate maker/checker steps where practical. No self-approval for payment reversals.
-- Committee-reserved matters require a separate recorded Committee decision even when the actor has technical permission.
-- A technical permission never creates organizational authority or substitutes for a Committee resolution.
-- Revoke or suspend access promptly when appointment ends, duties change or risk is identified.
-- Keep individual name-to-office mapping and exact grants in a private, access-restricted register.
+- Deny by default. Each grant identifies individual account, exact permission key, resource scope, grantor, reason, appointment/delegation evidence, effective dates, review date and revocation path.
+- No self-elevation, self-grant or shared credentials.
+- Payment reversal requester and approver are different people.
+- Expense approval must enforce the ratified tier and monthly aggregate cap server-side.
+- Committee-reserved actions require separate recorded Committee decision evidence.
+- Revoke/suspend access promptly on expiry, resignation, removal, conflict, compromise or loss of need.
+- Keep names, appointment instruments, conflict declarations and exact grants in the private restricted register.
 
-## Mandatory request checks
+## 7. Mandatory server-side request checks
 
-Authenticate an active eligible account; validate session; check exact permission; verify resource scope; verify target belongs to scope; validate state transition; audit mutation. Never trust client-supplied role, permission, family ID or approver identity. Deny by default; prevent IDOR/BOLA and privilege escalation.
+For every protected request:
+1. authenticate an active eligible account and validate session;
+2. resolve current server-side individual grants;
+3. check exact permission and resource scope;
+4. validate target ownership/scope and workflow state;
+5. validate organizational delegation/Committee evidence where required;
+6. enforce maker-checker and conflict controls;
+7. validate amount, input and idempotency;
+8. commit atomically and append immutable audit event;
+9. return only fields allowed for that caller.
 
-## Financial and governance controls
+Never trust client-supplied role, permission, family ID, actor ID, approver ID or Committee approval flag. Apply identical controls to list, search, detail, exports, media, reports and background jobs. UI hiding is not authorization.
 
-- Superuser approves waivers/write-offs; preserve original obligation and payment history.
-- Treasurer leads contribution payment recording and reconciliation; Secretary or President provide oversight.
-- A payment reversal requires separate Secretary or President approval; the initiator cannot approve their own reversal.
-- Secretary or President may independently issue/correct/void receipts, subject to explicit permission; preserve original receipt, reason, actor and timestamp.
-- Expense authorization is restricted to Secretary and President, with explicit technical permission; cash/UPI-only workflow. No cheque workflow.
-- A Committee-reserved action requires a recorded decision from the Committee. A designated team/person may decide only within explicit delegation. Software permission alone is insufficient.
-- Rate changes require Whole Committee approval evidence and prospective effective date.
-- Deletion requires explicit instruction by the Committee, Secretary or President, authority/scope/reason validation, legal-hold and mandatory-retention checks, and immutable audit evidence. No automatic deletion/expiry.
-- Public photographs require Secretary or President final approval and documented permission.
-- System administration does not imply financial authority; Treasurer does not imply system/role administration.
+## 8. Audit and field-level visibility
 
-## Field-level visibility
+Record grant creation/change/revocation, authentication/session events, sensitive reads/exports, HOF changes, financial mutations, approvals/rejections, receipt issue/correction/void, Committee decision references, media publication/removal and retention reviews. Never log passwords, OTPs, tokens, UPI PINs or unnecessary PII.
 
-Public visitors see approved organizational content only. HOF name, approved HOF details, family-member count, obligations, payment status, amounts, receipts, references and audit data are restricted to eligible staff with exact permissions and scope. No public family directory or payment-status badge.
+Public visitors see approved organizational content only. HOF identity/contact, family count, obligations, payment status, amounts, receipts, references, grievance details and audit data are not public. Use explicit allowlisted public projections.
 
-## Enforcement
+## 9. Private appointment and grant evidence
 
-Enforce authentication eligibility, permissions, scope and field projection in server APIs. Apply identical scope checks to list, detail, search, export, media and reports. UI hiding is not authorization. Public endpoints, caches, metadata and errors must not leak private records.
+Before any account is activated, verify identity, appointment instrument, appointment route, term/effective date, succession status, organizational delegation, exact permission keys, resource scope, conflicts, MFA, recovery, grantor, review date and revocation process. The full record is offline-only. Publish only redacted evidence ID and status.
 
+## 10. M0 status
 
-## Proposed Governance & Operations role map — pending Committee ratification
-
-The owner-supplied 2026-12-26 draft describes President, Secretary, Treasurer, Data & Tech Steward and a two-member Audit Sub-Committee. These are organizational duties, not new authentication categories and not automatic grants.
-
-- President: proposed read-only audit plus approval sign-off.
-- Secretary: proposed HOF registry and governance administration.
-- Treasurer: proposed finance/ledger administration and disbursement operations, without implied expense approval under the current operative baseline.
-- Data & Tech Steward: proposed technical operations without unmasked PII export; eligible account category and exact scope unresolved.
-- Audit Sub-Committee: proposed read-only ledger/audit verification; use separate individually permissioned accounts only after approval, with no Auditor login category.
-
-The draft's Treasurer/Cashier expense approval, Secretary+Treasurer Category B approval and Treasurer+Secretary reversal approval conflict with the current authority matrix. They are not effective until ratified and the owner-approved permission baseline is formally amended. The current expense approvers remain Secretary/President; current reversal approver remains Secretary OR President, separate from requester.
-
-## Conflict-of-interest control — proposed
-
-The draft prohibits an office-bearer from approving a payment to themselves, an immediate family member or a business they own. Before implementation, define "immediate family", ownership/control and beneficial interest, disclosure, recusal, alternate independent approver, evidence and Committee-level conflicts. Never allow a conflicted approver to bypass the rule through another account or a self-assigned permission.
+No individual grant is certified as active by this specification. M0-E03 remains open pending inspection of actual private appointment/delegation evidence and exact per-person scopes. M0 remains OPEN; M1 remains GATED.

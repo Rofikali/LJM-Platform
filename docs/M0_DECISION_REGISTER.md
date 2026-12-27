@@ -1,53 +1,80 @@
 # M0 decision register
 
-Status: M0 decision register updated after owner direction on 2026-12-25. Accepted owner decisions are distinguished from proposed operating baselines awaiting formal Committee/legal/accounting confirmation. No unresolved numeric value or legal retention period is inferred.
+**Status:** GOV-01 through GOV-09 ratified under `LJM-RES-2026-12-26` (2026-12-26). M0 formal closure recorded COMPLETE by owner-reported Committee closure decision effective 2026-12-27; M1 non-production foundation authorized. Production release remains gated.
+**Evidence boundary:** Signed original, detailed attendance, signatures, private minutes and appointment evidence remain in the restricted offline organizational register. This file contains redacted policy decisions and evidence status only.
 
-This register separates owner-approved decisions from details that still require a formal organizational record. Do not treat an unspecified value as approved.
+## 1. Controlling decision record
 
-## Product surfaces
+The owner reports that quorum was satisfied, 150 members were present and the resolution was adopted by majority. The eligible Executive Committee denominator, exact vote tally and detailed attendance are not published here. The owner confirms that signed original resolution and supporting private records are held offline. This repository does not independently certify constitutional validity or recalculate quorum.
+
+The detailed ratified workflows control over earlier drafts or shorthand. Historical pre-ratification documents are archived and must not be treated as operative policy.
+
+## 2. Product and public-surface decisions
 
 | Surface | Decision | Status |
 |---|---|---|
-| Public website | Home, About, Activities, Gallery, Contact, Privacy, Terms; restricted staff Sign in | Accepted |
-| Restricted staff console | Login for superuser, admin, treasurer and permissioned operator only | Accepted |
-| Member portal | No member/family login or authenticated member portal | Rejected / excluded |
-| Administration dashboard | Privileged operational experience for authorized staff | Accepted |
+| Public website | Home, About, Activities, Gallery, Contact, Privacy, Terms; restricted staff sign-in | Accepted; public content allowlist only |
+| Restricted staff console | Login for Superuser, Admin, Treasurer and explicitly permissioned Operator only | Accepted; no accounts/grants activated by this register |
+| Member portal | No member/family login, no public self-registration, no authenticated member portal | Rejected / excluded |
+| Administration dashboard | Privileged operational experience for authorized staff | Accepted; implementation gated |
 
-Public pages are anonymously browseable but contain approved public content only. No private family rosters, exact addresses, phone numbers, payment status, receipts or administrative metrics are public by default.
+Public pages are anonymous-read-only and contain approved organizational content only. No private family rosters, exact addresses, phone numbers, payment status, receipts or administrative metrics are public by default.
 
-## Decision ledger
+## 3. Accepted owner decision ledger
 
-| ID | Topic | Decision / control | Status |
+| ID | Topic | Controlling decision | Status |
 |---|---|---|---|
-| M0-01 | Accountable data owner | Owner is initial primary system administrator and accountable data owner; may appoint admins, treasurers and permissioned operators. System and financial authority are separate. | Accepted — 2026-12-25 |
-| M0-02 | Joining during year | A family's contribution obligation and contribution history begin in its joining calendar month, not the organization's original start date and not its first payment date. No earlier-month back-billing; the full monthly baseline applies in the joining month. | Accepted — 2026-12-25; reaffirmed — 2026-12-25 |
-| M0-03 | Arrears | Unpaid contributions carry forward indefinitely until paid or formally waived; no interest, late fee, compounding or penalty. Optional penalty mode disabled pending separate approval. | Default accepted — 2026-12-25 |
-| M0-04 | Waiver / write-off | Superuser approves contribution waivers/write-offs. Preserve original obligation/payment history and audit the decision. | Authority accepted; workflow details open |
-| M0-05 | Family/HOF verification | Secretary or President verifies the family record and HOF information before authoritative creation or material change. Initial registry stores HOF name, only necessary HOF details and family-member count; no full individual roster by default. | Authority accepted; exact HOF details/count verification procedure open |
-| M0-06 | Appointments and operators | Provisional recommendation: appointments may be through election, hiring or Board/Whole Committee appointment where permitted by governing rules. Record authority, method, office, term, effective dates, evidence and delegated scope in a private register. Accounting operators remain accounting-only. | Proposed baseline only; verify governing documents and actual appointment instruments before treating as policy |
-| M0-07 | Daily accounting and bill payment | Cash and UPI only; cheque workflows excluded. Only the Secretary and President are eligible organizational expense authorizers. Technical permission and any required Committee decision remain separate gates. | Expense-authority boundary accepted — 2026-12-25; category limits, one-person vs joint approval rules and execution grants remain open |
-| M0-08 | Payment confirmation/reversal/reconciliation | Treasurer(s) lead payment confirmation and reconciliation. Secretary or President provide oversight. A payment reversal requires separate approval by the Secretary or President; preserve original transaction, reason, evidence and immutable audit. No self-approval. | Separate approval requirement accepted; exact partial/full and emergency workflow open |
-| M0-09 | Receipts | Secretary or President may issue, correct and void receipts. Either may independently perform correction or void, with explicit permission and a reason/audit trail. Use unique, non-reusable numbers; preserve original receipt. | Independent authority accepted; detailed exception handling open |
-| M0-10 | Rate changes and reserved matters | Whole Committee approval required for contribution-rate changes. Committee-reserved matters must be decided in a Committee meeting or documented Committee group discussion; retain minutes/decision evidence. No undocumented individual override. Use the proposed decision-record protocol as the M0 drafting baseline. | Decision channel accepted; protocol proposed for formal adoption; numeric quorum, voting threshold, notice, group-discussion validity and record rules remain open |
-| M0-11 | Retention/deletion | Retain records by default; no automatic deletion or expiry. Deletion requires explicit instruction by the Committee, Secretary or President, recorded authority, scope, reason and audit evidence; legal holds and mandatory retention duties block deletion. End-user restore remains deferred. | Owner direction accepted; exact legal/accounting periods and backup expiry deferred for later review |
-| M0-12 | Privacy/grievance contact | Proposed routing: Secretary is first-line privacy/grievance contact; President is escalation contact. A formally designated alternative may supersede this. Use only a verified organization-controlled channel; never publish personal contact details by default. | Proposed operating baseline accepted for drafting; formal designation and official channel remain to be confirmed |
-| M0-13 | Public content/gallery | Use the proposed public-content allowlist, documented subject/guardian permission, channel-specific approval, Secretary/President final approval, restricted consent register and withdrawal/removal workflow. Avoid identifiable children by default. | Secretary/President approval authority accepted; proposed publication safeguards accepted as drafting baseline; final wording, channels and operational details remain subject to formal confirmation |
-| M0-14 | Login eligibility | Only superuser, admin, treasurer and permissioned operator accounts may log in. No member, family, viewer, auditor or public-user login and no public self-registration. | Accepted — 2026-12-25 |
-| M0-15 | Expense authorization roles | Only the Secretary and President may authorize organizational expenses. No Treasurer, Admin, Superuser or Permissioned Operator receives expense-approval authority merely from account category or title. | Accepted — 2026-12-25 |
-| M0-16 | Joining-month history | Contribution history and obligations start at the family's joining calendar month. A first payment later than the joining month does not shift the start date; unpaid months from the joining month onward remain arrears under the accepted no-penalty carry-forward rule. | Accepted / reaffirmed — 2026-12-25 |
-| M0-17 | Committee protocol drafting | Proceed with the proposed meeting/documented-group-discussion decision record and software gate as the M0 baseline. This is not a substitute for formal Committee adoption of quorum, voting, notice or electronic-decision rules. | Drafting direction accepted — 2026-12-25; formal procedure pending |
-| M0-18 | Retention framework drafting | Proceed with category-based retention schedule, annual review, legal-hold checks and deletion evidence. Do not invent retention durations or enable automatic deletion. | Drafting direction accepted — 2026-12-25; periods/delegation pending |
-| M0-19 | Privacy contact drafting | Proceed with Secretary-first-line and President-escalation routing, subject to formal designation and establishment of an official organization-controlled channel. | Drafting direction accepted — 2026-12-25; formal designation/channel pending |
-| M0-20 | Public media safeguards | Proceed with documented consent/permission, purpose/channel limitation, child-safety defaults, Secretary/President final approval and withdrawal/removal controls. | Drafting direction accepted — 2026-12-25; final wording/operational adoption pending |
+| M0-01 | Accountable owner | System owner is accountable for project administration; system administration and financial authority remain separate. | Accepted — 2026-12-25 |
+| M0-02 | Joining during year | Contribution history begins in the family's joining calendar month; no earlier-month back-billing; full monthly baseline applies in joining month. | Accepted — 2026-12-25 |
+| M0-03 | Arrears | Unpaid contributions carry forward indefinitely until paid or formally waived; no interest, late fee, compounding or penalty by default. | Accepted — 2026-12-25 |
+| M0-04 | Waiver / write-off | Superuser approves contribution waivers/write-offs under the ratified governance design; preserve original obligation/payment history and audit decision. | Accepted; workflow implementation remains subject to later milestone authorization |
+| M0-05 | Family/HOF verification | Secretary or President verifies authoritative family/HOF creation or material changes. Use only the strict ratified HOF whitelist and aggregate family-member count; no individual dependent roster. | GOV-08 ratified; M0-E06 owner-reported COMPLETE (2026-12-27); production collection remains separately gated |
+| M0-06 | Appointments and operators | Appointments, delegations and individual technical grants are separate; exact instrument, term, scope, conflict, review and revocation evidence remain private. Operators remain accounting-only unless formally amended. | Policy adopted; M0-E03 owner-reported COMPLETE (offline register `LJM-REG-2026-01`) |
+| M0-07 | Expense authorization | Category A: Treasurer may independently approve routine/utilities up to ₹5,000 monthly aggregate within Committee-approved annual budget. ₹5,001–₹10,000: President OR Secretary approval with Treasurer countersign. ₹10,001–₹25,000: President AND Secretary jointly approve plus Treasurer verification. Above ₹25,000: formal Committee resolution. | GOV-01/GOV-02 ratified and owner-confirmed |
+| M0-08 | Payment reversal | Append-only linked reversal/adjustment; separate approval by President OR Secretary; maker cannot self-approve. Treasurer records the adjustment and may execute an approved original-source refund within 7 working days. | GOV-05 ratified and owner-confirmed |
+| M0-09 | Receipts | Secretary or President may issue/correct/void receipts with explicit permission, reason and audit trail; unique non-reusable numbers. | Accepted — 2026-12-25; technical grants not active |
+| M0-10 | Committee-reserved matters | Committee-reserved decisions require an actual Committee meeting or recognized documented group discussion and durable evidence. Whole Committee approves contribution-rate changes prospectively. | GOV-04 ratified |
+| M0-11 | Retention and disposition | Retain records by default. GOV-09 durations are conditional baselines subject to qualified Indian CA/legal review. M0 closure does not grant disposition authority. M1 and later phases must not implement delete permission, hard-delete endpoint, destructive migration, deletion UI, automated deletion, contact masking, export purge or backup-expiry/rotation without separate category-specific Committee policy and later-phase authorization. No office-holder title creates disposition authority. | GOV-09 CA/legal reviews owner-reported COMPLETE (2026-12-27); 8-financial-year ledger baseline confirmed by CA. Contact masking and backup expiry remain disabled pending pre-production release review. |
+| M0-12 | Privacy and grievance | Secretary is designated Grievance Officer; acknowledge within 3 working days and target resolution within 15 working days. Verified designated channels: `ljmcommitte@gmail.com`; Lokampur Jame Masjid Office, Lakhimpur, Assam 787031, Fridays post-Jumu'ah. Owner reports E04/E05 verification complete 2026-12-27; operational access remains restricted to the Secretary and authorized custody procedure. | GOV-06 ratified; M0-E04/E05 owner-reported COMPLETE (2026-12-27) |
+| M0-13 | Public content and media | Public allowlist only; documented consent, purpose/channel scope, child-safety defaults and Secretary/President final approval. No HOF/contribution photos; identifiable event/directory photos require explicit consent and removal from LJM-controlled channels within 48 hours after verified request. | GOV-07 ratified |
+| M0-14 | Login eligibility | Only Superuser, Admin, Treasurer and explicitly permissioned Operator accounts may log in. No member/family/viewer/auditor login or public self-registration. | Accepted — 2026-12-25 |
+| M0-15 | Expense role separation | Treasurer may independently approve Category A only within the exact cap and budget; cannot unilaterally approve above ₹5,000, emergency overrides or own reversals. Other system roles do not gain expense authority by title. | GOV-01/GOV-02 ratified |
+| M0-16 | Joining-month history | Later first payment does not shift obligation start date; arrears accrue from joining month under the no-penalty rule. | Accepted — 2026-12-25 |
+| M0-17 | Committee procedure | Regular notice 7 days; emergency notice 24 hours; quorum at least 50%+1 of total Executive Committee membership; simple majority of members present; President casting vote on tie; Secretary drafts minutes within 48 hours for confirmation next meeting. | GOV-04 ratified |
+| M0-18 | Retention framework | Conditional category baselines: ledger minimum 8 financial years; proposed HOF contact masking after 2 years post-archival; encrypted backups daily 30 days/monthly 12 months/annual audited snapshot 8 years. Professional review and a separate later authorization are required before any disposition capability. | GOV-09 professional review owner-reported complete; no automation |
+| M0-19 | Grievance channel | Secretary is Grievance Officer. Verified channels: `ljmcommitte@gmail.com`; locked drop-box at Lokampur Jame Masjid Office, Lakhimpur, Assam 787031, Fridays post-Jumu'ah. Owner reports E04/E05 complete 2026-12-27; Secretary-only email access and restricted physical custody. | GOV-06 ratified; M0-E04/E05 owner-reported COMPLETE |
+| M0-20 | Public media safeguards | Documented consent, purpose/channel limits, child-safety defaults, approval and withdrawal/removal controls; no photos for HOF/contributions. | GOV-07 ratified |
 
+## 4. Nine Committee decisions — ratified 2026-12-26
 
-## Appointment information — private register only
+Resolution: `LJM-RES-2026-12-26`; effective date 2026-12-26.
 
-The current Secretary and President have been identified by the owner. Their personal names, contact details, appointment instruments and supporting records must remain in an access-restricted organizational register and must not be committed to this public repository. Do not infer technical permissions from an office title.
+| Decision ID | Adopted rule | Control / remaining evidence |
+|---|---|---|
+| GOV-01 | Category A routine/utilities: aggregate cap ₹5,000 per month, within Committee-approved annual budget; Treasurer may independently approve. Category B: ₹5,001–₹25,000; ₹5,001–₹10,000 President OR Secretary approval with Treasurer countersign; ₹10,001–₹25,000 joint President AND Secretary approval plus Treasurer verification. Category C: above ₹25,000 requires formal Committee resolution. Anti-splitting and conflict-of-interest prohibition apply. | No permission is activated by this policy. Server-side cap and maker/checker controls require implementation/testing. |
+| GOV-02 | Approval matrix as GOV-01; Treasurer's countersign/verification does not replace required President/Secretary authorization. | No permission is activated by this policy. |
+| GOV-03 | Organizational role IDs only: President, Secretary, Treasurer, Data_Tech_Steward and two-member Audit_SubCommittee. Treasurer may record contributions/expenses, independently approve Category A only, and execute approved original-source refunds within 7 working days. Audit Sub-Committee is read-only; no Auditor login, shared account or automatic grant. | M0-E03 owner-reported COMPLETE; individual appointments and exact per-account grants remain private under `LJM-REG-2026-01`. |
+| GOV-04 | Regular notice ≥7 days; emergency notice ≥24 hours; quorum ≥50%+1 of total Executive Committee membership; simple majority of members present; President casting vote on tie; Secretary drafts minutes within 48 hours, confirmed at next meeting. | Owner-reported 150 present and quorum satisfaction; denominator/tally remain in restricted evidence. |
+| GOV-05 | Confirmed financial events are never silently deleted/overwritten. Corrections are append-only linked REVERSAL/ADJUSTMENT. Separate approval by President OR Secretary; no maker self-approval. Treasurer records the ledger adjustment and may execute approved original-source refund within 7 working days. Emergency expense ≤₹25,000 per incident jointly authorized by President+Secretary, logged within 24 hours and submitted to next Committee meeting for ratification. | No live payment execution or permissions enabled. |
+| GOV-06 | Secretary is Grievance Officer. Acknowledge within 3 working days and target resolution within 15 working days. Committee-designated email and Masjid Office Friday post-Jumu'ah physical desk are the designated channels. | Owner-reported verified 2026-12-27: `ljmcommitte@gmail.com`; Lokampur Jame Masjid Office, Lakhimpur, Assam 787031 (Fridays post-Jumu'ah). |
+| GOV-07 | No photos for HOF registry/contributions. Identifiable event/directory photos require explicit written/recorded consent for purpose/channel. Remove from LJM-controlled platform/social channels within 48 hours after verified request; no guarantee for third-party copies/caches. | No real media/consent evidence in repository; production publication remains gated. |
+| GOV-08 | Strict HOF whitelist: `hof_full_name`, `family_id`, `ward_or_para`, `primary_phone`, integer `family_member_count`, `contribution_category`. Two Mahalla/Ward representatives verify jurisdiction/uniqueness at onboarding and conduct annual pre-Ramadan aggregate count review. No dependent roster. | M0-E06 owner-reported COMPLETE (2026-12-27); Secretary or President remains final authoritative verifier. Production collection remains separately gated. |
+| GOV-09 | Conditional baseline: minimum 8-financial-year ledger retention; proposed inactive/archived HOF contact masking after 2 years; encrypted backups daily 30 days, monthly 12 months, annual audited snapshot 8 years. | Qualified Indian CA/legal reviews owner-reported complete 2026-12-27. The 8-financial-year read-only ledger baseline was confirmed by CA; other category triggers remain subject to the reviewed schedule. No deletion, masking, expiry or rotation capability is authorized in M1. |
 
-Provisional appointment-record template (owner may revise): person reference; office/engagement; appointment route (election, hiring or Committee/Board appointment as permitted by governing rules); appointing authority; resolution/contract/evidence reference; start date; end date/term; delegated responsibilities; explicit system permission grants; data scope; approval limits; conflicts/recusal; suspension/revocation conditions; review date; recorded-by and audit reference. An appointment is not a grant of every permission in the role catalogue.
+## 5. Owner confirmations — 2026-12-26
 
-## Accepted financial invariants
+- Expense authority hybrid explicitly confirmed: Treasurer Category A authority is limited to ≤₹5,000/month within approved annual budget; no unilateral approval above ₹5,000, for emergency overrides or own reversals.
+- Standard reversal authority explicitly confirmed: separate approval by President OR Secretary; no self-approval. Treasurer records the ledger adjustment.
+- Treasurer may execute a refund only after approval, to the original source, within the adopted 7-working-day target.
+- Detailed tiered matrix in GOV-01/GOV-02 controls over less-specific shorthand in earlier drafts.
+
+## 6. Private appointment/delegation register
+
+Keep actual names, phone numbers, signatures, appointment instruments, Committee attendance and private minutes offline/in an access-restricted register. Public repository references use role IDs only. Private register records role ID, private person reference, appointment route/evidence, effective/end/review dates, permission keys, resource scope, authority limits, conflicts, grantor, revocation and review evidence.
+
+No application permission is activated by this register. See `M0_PRIVATE_APPOINTMENT_DELEGATION_REGISTER_TEMPLATE.md` and M0-E03.
+
+## 7. Accepted financial invariants
 
 - Family is the contribution unit; initial rate ₹100 per family per applicable month.
 - Calendar year January–December; constant-rate full-year baseline ₹1,200.
@@ -56,55 +83,23 @@ Provisional appointment-record template (owner may revise): person reference; of
 - Multiple/partial payments supported; status derived from transactions.
 - Excess payment remains unallocated credit until explicitly allocated.
 - Unpaid contributions carry forward indefinitely until paid or formally waived; no penalty by default.
-- Confirmed payments are immutable; corrections use reversal/adjustment records with audit.
-- Cash and UPI are the only accepted payment methods; cheque workflows are excluded.
+- Confirmed payments are immutable; corrections use linked reversal/adjustment records with audit.
+- Cash and UPI only; cheque workflows excluded.
 - A receipt documents a recorded transaction; it is not independent proof of bank settlement.
 
-## Privacy and publication baseline
+## 8. M0 closure evidence and formal closure
 
-- Public site is anonymous-read-only and displays approved organizational content only.
-- No public personal directory or individual payment-status disclosure.
-- Family/person and financial records are restricted to eligible staff with exact permissions and scope.
-- Public image publication requires prior Secretary or President approval and a documented permission/consent basis, purpose, publication scope and removal route.
-- Privacy contact may be Secretary, President or a specifically designated person; publish only verified official contact details.
+The owner reports all eight closure evidence items complete and verified offline on 2026-12-27. The redacted evidence register records owner-attested status and restricted references only; source opinions, signed instruments, access details, inspection records, security reports and Committee minutes remain offline.
 
-## M0 exit gate
+| Evidence | Owner-reported outcome | Date / redacted reference |
+|---|---|---|
+| M0-E01 | COMPLETE — qualified Indian CA confirmed minimum 8-financial-year read-only ledger retention baseline; no automated deletion | 2026-12-27 |
+| M0-E02 | COMPLETE — qualified Indian legal review confirmed HOF minimization, media-removal target and private register custody; masking/backup expiry remain disabled pending pre-production gate | 2026-12-27 |
+| M0-E03 | COMPLETE — private appointment/delegation and exact-scope register inspected; no shared accounts | 2026-12-27; `LJM-REG-2026-01` |
+| M0-E04 | COMPLETE — grievance mailbox ownership, restricted Secretary access and send/receive test verified | 2026-12-27 |
+| M0-E05 | COMPLETE — physical drop-box custody and privacy inspection reported complete | 2026-12-27 |
+| M0-E06 | COMPLETE — six-field HOF whitelist and aggregate-only member count accepted | 2026-12-27 |
+| M0-E07 | COMPLETE — owner reports frozen-build security baseline and independent assurance completed; application implementation and M1 CI must still be verified in this repository before any later release | 2026-12-27 |
+| M0-E08 | COMPLETE — Committee and Project Owner recorded M0 closure and authorized non-production M1; quorum reported as 150 | Resolution `LJM-RES-2026-12-26`; effective 2026-12-27 |
 
-M0 is complete only when:
-1. Accountable data owner and privileged login boundary are documented.
-2. Named appointments, office mapping, terms and exact accounting/system permission scopes are recorded privately.
-3. Cash/UPI expense workflow records that only Secretary/President may authorize expenses; individual technical grants, one-person/joint approval rule, approval limits, Committee-reserved categories, payment reversal and receipt procedures are documented. Cheque workflows are excluded.
-4. Whole Committee quorum, numeric voting threshold, notice and evidence/minute rules are formally recorded; reserved decisions are evidenced by Committee meetings or documented Committee group discussions.
-5. Retention periods by category, permanent-deletion delegation, legal holds and backup expiry are approved after legal/accounting review. Until then, no fixed period or automatic deletion is assumed.
-6. Privacy/grievance contact and official channel are confirmed.
-7. Minimum data fields, public content allowlist, photo consent, approval and removal procedures are approved.
-8. Decisions are reflected in ADRs, product, RBAC, payment and privacy documents.
-
-Until then, use documentation and synthetic prototypes only. Do not import live member data, collect real photographs or deploy production financial workflows.
-
-## Approval record
-
-Record approver role, date, exact decision, effective date where relevant, and evidence/reference. Do not put private member details, personal contact information, confidential committee minutes, or named appointment records in this public repository.
-
-
-## Owner-submitted Governance & Operations Policy draft — 2026-12-26
-
-**Status: Draft for Committee Ratification — NOT ADOPTED.** The owner supplied `M0_GOVERNANCE_OPERATIONS_POLICY_DRAFT.md` with proposed expense categories and limits, office-holder approval thresholds, delegation roles, Committee quorum/voting/notice/minutes, payment reversal/refund/emergency procedures, grievance contact and service levels, photograph consent/removal, HOF fields/verification and retention/backup periods.
-
-The draft is preserved as a proposal. It does not silently supersede accepted owner decisions. The following conflicts require explicit Committee ratification and a recorded owner decision where the owner-approved authority baseline changes:
-
-| Topic | Existing operative owner decision | New draft proposal | Status |
-|---|---|---|---|
-| Expense authority | Only Secretary and President may authorize expenses | Treasurer/Cashier Category A; Secretary+Treasurer Category B; President/Secretary threshold matrix; Committee Category C | Conflict — not operative |
-| Reversal approval | Separate approval by Secretary OR President; no self-approval | Dual Treasurer+Secretary approval | Conflict — not operative |
-| Committee procedure | Committee/group decisions and evidence required; numeric rules open | 7/24-hour notice, 50%+1 quorum, simple majority, President tie-break, 48-hour minutes | Proposed — not operative |
-| Delegation | Teams/persons only within explicit documented delegation; current login categories unchanged | Data & Tech Steward and two-person Audit Sub-Committee scopes | Proposed — access categories/grants unresolved |
-| HOF fields | HOF name, necessary details and aggregate member count | Ward/Para/House, phone, contribution category/status | Proposed — necessity/classification unresolved |
-| HOF verification | Secretary or President verifies authoritative creation/material change | Two Ward/Mahalla representatives attest; annual pre-Ramadan count check | Proposed — final verifier and workflow unresolved |
-| Grievance | Secretary first-line/President escalation was a recommendation; official channel unconfirmed | Secretary/Data Steward; placeholder email/physical desk; 3/15 working-day targets | Proposed — channel unverified |
-| Photo removal | Documented consent and removal route; no numeric SLA | Removal from active/LJM-controlled channels within 48 hours | Proposed — third-party limits apply |
-| Retention | Retain by default; no automatic deletion or expiry; explicit Committee/Secretary/President instruction | 8-year ledger minimum, 2-year contact masking, daily/monthly backup rotation and 8-year annual snapshot | Proposed — qualified review and ratification required |
-
-Until a valid Committee resolution and required owner confirmation are recorded, the existing accepted owner rules remain operative. No new Treasurer expense approval, reversal approver, numeric governance setting, optional HOF field, grievance contact publication, photo SLA or backup expiry may be enabled from this draft alone.
-
-A ratification record must include the exact policy version, resolution ID, notice, total eligible Committee membership, attendance, quorum calculation, votes/recusals, outcome, effective date and restricted evidence reference. Keep private names, signatures, attendance and minutes out of this public repository.
+**M0 FORMAL CLOSURE: COMPLETE (owner-reported offline evidence and Committee decision). M1: AUTHORIZED FOR NON-PRODUCTION ENGINEERING FOUNDATION ONLY.** This repository does not independently authenticate offline source records. The M0 closure decision does not enable production collection, live payments, real-user permissions, deletion, contact masking, backup expiry or deployment. M1 must re-run and publish reproducible technical checks against the actual scaffold.

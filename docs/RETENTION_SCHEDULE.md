@@ -1,92 +1,52 @@
-# Data retention and deletion control — pending legal schedule
+# Data retention and backup schedule
 
-Status: Owner-directed retain-by-default policy. No automatic deletion or expiry. The owner has directed that a record may be deleted only after an explicit instruction by the Committee, Secretary or President. Exact statutory/accounting retention periods and backup expiry remain deferred for later qualified review; this document assigns no arbitrary duration.
+**Policy status:** GOV-09 was ratified on 2026-12-26 subject to qualified Indian Chartered Accountant and legal review. The durations below are conditional Committee baselines, not statements of universal statutory requirements. **No retention-driven deletion, contact masking, backup expiry or rotation capability is authorized or enabled.**
 
-## 1. Governing principles
+## 1. Conditional Committee baseline — not an executable schedule
 
-- Retain organizational records by default. Do not automatically delete or expire records.
-- No record is deleted merely because a year has passed or an annual review occurred.
-- Deletion requires an explicit instruction by the Committee, Secretary or President. Record the issuing authority, scope, reason, affected category/records, effective date and evidence reference.
-- The application must separately verify the actor's active authority and explicit technical permission before execution.
-- Legal holds, disputes, investigations, claims, audit needs and mandatory legal/accounting retention duties block deletion.
-- Prefer archive, access restriction or minimization where deletion is not necessary or not yet lawful.
-- Financial corrections use linked adjustments/reversals, not deletion of original transactions.
-- Backups are a separate recovery control. Do not purge backup copies until an approved backup policy and expiry process exist.
-- User-facing restore/undelete remains out of current release scope.
-
-## 2. Category inventory (durations intentionally unspecified)
-
-| Category | Purpose | Default treatment | Exact period |
-|---|---|---|---|
-| Family/HOF record | Family administration and verification | Retain; review access and necessity | Not specified |
-| Family-member count history | Preserve authorized changes and family context | Retain change/audit history | Not specified |
-| Contribution obligations | Accounting history and dispute resolution | Retain immutable history | Not specified |
-| Payments and reversals | Collection, refunds and reconciliation | Retain immutable transaction chain | Not specified |
-| Receipts | Evidence of recorded transactions | Retain original and correction/void history | Not specified |
-| Expenses and bills | Accounting, budget and audit evidence | Retain approvals and evidence | Not specified |
-| Committee/team/delegation decisions | Governance authority and approval evidence | Retain decision and supersession history | Not specified |
-| Appointment and permission grants | Authority, accountability and access review | Retain authority periods and revocation history | Not specified |
-| Authentication/session logs | Security, fraud and incident response | Retain; minimize access and define expiry only after review | Not specified |
-| Audit/security events | Accountability and incident investigation | Retain; protect against alteration | Not specified |
-| Media and permission records | Publication authority and withdrawal | Remove public publication when approval is withdrawn; preserve necessary permission/removal evidence | Not specified |
-| Grievance/incident records | Respond, resolve and demonstrate handling | Restrict access; preserve where a hold or duty applies | Not specified |
-| Backups | Disaster recovery | Preserve until approved backup rotation/expiry policy exists | Not specified |
-
-## 3. Annual review (not automatic deletion)
-
-1. Inventory categories, systems, copies, exports and processors.
-2. Identify the purpose and any applicable legal/accounting duty.
-3. Check for open disputes, investigations, claims, audit requirements and legal holds.
-4. Recommend retain, restrict, archive, minimize/anonymize or deletion.
-5. If deletion is recommended, obtain an explicit instruction from the Committee, Secretary or President.
-6. Record authority, scope, reason, affected records, evidence and execution result.
-7. Report unresolved or legally uncertain cases for qualified review.
-
-## 4. Deletion authorization and execution
-
-A deletion request must include requester, category, exact scope, reason, dependency analysis, legal-hold/mandatory-retention check and proposed action.
-
-Deletion may be authorized only by:
-- the Committee; or
-- the Secretary; or
-- the President.
-
-The system must verify that the instruction is authentic, within the authority of the issuing body/office, and applies to the specified records. The executing account must also have a separate explicit technical permission. Record the instruction/evidence reference, approving authority, executor, timestamp, reason and outcome in an append-only audit event. Do not provide automatic expiry, unattended bulk deletion or a user-facing undelete feature.
-
-If a legal hold or mandatory retention obligation may apply, block deletion pending qualified review. This owner instruction does not override applicable law or legal preservation duties.
-
-## 5. Deferred legal/accounting review
-
-The owner deferred qualified Indian legal/accounting review to a later stage. Before enabling real personal-data collection, production financial operations or destructive deletion, obtain review of applicable organizational, tax, accounting, privacy, limitation, contract and dispute obligations. Confirm rules and commencement dates at that time. Do not infer one universal retention duration.
-
-## 6. Adoption and release boundary
-
-This document records the owner's retain-by-default and named deletion-authority direction. It does not set legal retention durations, authorize automatic deletion or establish backup expiry. Until those matters are reviewed and formally approved:
-- retain records by default;
-- disable destructive bulk-delete operations;
-- use archive/restrict-access where appropriate;
-- block deletion where legal/mandatory retention is uncertain;
-- preserve backups under the existing safe recovery policy.
-
-
-## 7. New proposed retention profile — not operative
-
-The owner-supplied draft dated 2026-12-26 proposes the following, subject to qualified Indian legal/Chartered Accountant review and Committee ratification:
-
-| Category | Proposed period or treatment | Current status |
+| Record/copy | Committee baseline for professional review | Unresolved matters |
 |---|---|---|
-| Contribution and expense ledgers | Minimum 8 financial years after year-end close, then read-only archival state | Proposed only; not verified as a universal statutory period |
-| Inactive/relocated HOF | Archive on relocation/household merger; mask contact details after 2 years of inactivity; preserve anonymized contribution totals | Proposed only; requires defined inactivity trigger, authority, legal-hold and re-identification review |
-| Encrypted daily backups | Rolling 30 days | Proposed expiry |
-| Encrypted monthly snapshots | Rolling 12 months | Proposed expiry |
-| Annual audited snapshot | 8 years in encrypted offline/cold storage | Proposed retention |
+| Financial and contribution ledgers | Minimum 8 financial years | Applicable record classes, commencement event, longer holds and source evidence |
+| Inactive/archived HOF | Proposed contact-field masking 2 years after archival/inactivity | Exact trigger, fields, reversibility, financial traceability and legal basis |
+| Encrypted daily backups | Proposed 30-day lifecycle | Backup inventory, restore requirements, legal holds and secure destruction design |
+| Encrypted monthly backups | Proposed 12-month lifecycle | Same review required |
+| Annual audited encrypted snapshot | Proposed 8-year lifecycle | Audit scope, integrity, legal holds and secure destruction design |
+| Receipts, vouchers, invoices, bank/UPI reconciliation, grievance, media consent, governance, access/security logs | No final duration adopted here | Category-specific period and trigger must be specified by qualified reviewers |
 
-The proposed eight-year ledger duration is a minimum proposal, not a verified legal statement and not a maximum retention period. A qualified reviewer must identify the exact record categories, applicable rule, commencement event, minimum/maximum period and legal-hold exceptions.
+These are review inputs only. They must not be translated into automatic expiry, masking, deletion, purge, overwrite or rotation jobs. The schedule is not a maximum retention rule and does not displace longer legal, audit, dispute, investigation, claim or organizational preservation duties.
 
-The proposed backup schedule distinguishes live records from backup copies: live records remain non-expiring under the currently operative owner instruction, while backup rotation would expire old copies. That is still destruction of data and must not be enabled until expressly ratified with documented legal-hold exclusions, inventory, encryption/key custody, restore tests and deletion evidence. Do not start 30-day or 12-month backup expiry merely because it appears in this draft.
+## 2. M0 technical boundary — mandatory
 
-The proposed two-year HOF contact masking rule also remains disabled until the Committee confirms its trigger and authority and legal/accounting review confirms that the contact data is no longer required. Masking must not destroy historical financial auditability or allow re-identification through retained linked data.
+During M0 and until a separately approved later release:
+- No delete-request or delete-execution permission key.
+- No hard-delete endpoint, destructive migration, record-deletion UI or bulk-disposition tool.
+- No automated record deletion, expiry, contact masking, export purge or backup expiry/rotation.
+- No background job or administrator override that bypasses these prohibitions.
+- `data.retention.review` is a read-only review permission only; it may inventory records, document categories, identify holds and prepare recommendations. It cannot change records, access grants or backup lifecycle.
+- Financial corrections remain append-only linked reversals/adjustments. Preserve original transactions and evidence.
+- Annual retention review is inventory and recommendation only; it is not an instruction to delete or mask.
 
-## 8. Current precedence
+## 3. Professional review required before a future disposition proposal
 
-Until a valid Committee resolution and qualified review are recorded, the operative rule remains: retain records by default, no automatic deletion or expiry, and no scheduled backup expiry. Deletion or other destructive treatment requires the existing explicit instruction by the Committee, Secretary or President, plus authority, scope, reason, technical permission, legal-hold and mandatory-retention checks. The draft retention profile is not an instruction to delete or expire anything.
+A qualified Indian CA and qualified Indian legal professional must separately review:
+1. responsible legal/organizational entity and applicable record classes;
+2. applicable statutory, contractual, tax, audit, limitation, dispute and claim obligations and commencement triggers;
+3. ledger, receipt, expense, contribution, governance, HOF, grievance, media, security, access and backup categories;
+4. minimum/maximum periods, longer retention, legal holds, investigation and dispute exceptions;
+5. whether HOF contact fields may be masked while preserving accounting and governance integrity;
+6. backup inventory, encryption, key custody, recovery, rotation and destruction evidence;
+7. approval authority, execution scope, exception handling, notice and audit requirements.
+
+Reconcile disagreements in a written issue log. A professional memorandum is not itself a Committee amendment; the Committee must formally adopt any revised schedule. Store full opinions and private evidence in restricted offline records. Public Git records only redacted status and evidence references.
+
+## 4. No inferred deletion authority
+
+No person or role has a current M0 permission to delete, mask or expire records or backups. Secretary/President authority over other organizational matters must not be interpreted as technical disposition authority. A future proposal requires, at minimum, accepted CA/legal advice, category-specific schedule, legal-hold and dependency controls, independent security review, recovery testing, separate Committee decision, explicit later-phase authorization and separately reviewed implementation. Until all gates are met, do not build or enable the capability.
+
+## 5. Annual non-destructive review
+
+The review may inventory record categories, systems, copies, exports and processors; identify purpose and evidence needs; check disputes/holds; assess access minimization; and recommend retain, restrict or archive. It must not perform destructive action. Record reviewer, date, scope, findings, recommendations and restricted evidence reference.
+
+## 6. Current release status
+
+GOV-09's CA/legal gate remains OPEN. No professional opinion is certified by this document. No automated deletion, contact masking, backup expiry/rotation, hard-delete endpoint or disposition permission may be enabled. M0 formal closure remains OPEN; M1 and production use remain gated.

@@ -1,110 +1,62 @@
 # Cash and UPI expense workflow
 
-Status: Existing owner-approved baseline remains operative pending Committee ratification. Cash and UPI are the only accepted payment methods. Cheques are excluded. **Only the Secretary and President may authorize expenses under the currently operative baseline.** The new draft in `M0_GOVERNANCE_OPERATIONS_POLICY_DRAFT.md` proposes Category A Treasurer/Cashier authority, Category B Secretary+Treasurer approval and new thresholds. Those proposals are NOT adopted and do not change this workflow until a valid Committee resolution and explicit owner confirmation are recorded.
+**Policy status:** GOV-01/GOV-02 ratified by `LJM-RES-2026-12-26`, effective 2026-12-26. This is a policy specification only; no application permissions, live payment execution or production flags are enabled.
 
-## 1. Scope
+## 1. Scope and payment methods
 
-Covers routine organizational expenses, bills/vouchers, cash disbursements and UPI transfers. It does not authorize a payment merely because the software permits data entry. Organizational authority, approved budget and Committee decisions remain controlling.
+Covers routine organizational expenses, bills/vouchers, cash disbursements and UPI transfers. Accepted methods are CASH and UPI only. Cheques and all other methods remain excluded. Never collect UPI PIN, OTP, password, card credentials or internet-banking credentials.
 
-## 2. Payment method policy
+## 2. Ratified approval matrix
 
-- Accepted: cash and UPI.
-- Excluded: cheque, bank draft, card, cash-equivalent or any other method until separately approved and documented.
-- Never collect UPI PIN, OTP, password, card credentials or internet-banking credentials.
-- Store only a minimal UPI transaction reference and evidence needed for reconciliation. Mask or minimise account identifiers.
+| Tier | Amount/category | Organizational authority | Treasurer's role |
+|---|---|---|---|
+| Category A — Routine/utilities | Aggregate maximum ₹5,000 per calendar month across related routine/utilities expenses; within Committee-approved annual budget | Treasurer may independently approve Category A | Approver for Category A; records/reconciles |
+| Category B1 | ₹5,001–₹10,000 | President OR Secretary independently approves | Countersign for recording/budget/reconciliation; not a substitute approver |
+| Category B2 | ₹10,001–₹25,000 | President AND Secretary jointly approve | Verifies budget/ledger evidence; not a substitute approver |
+| Category C | Above ₹25,000 | Formal Committee resolution | Records/reconciles after required decision and execution authority |
+| Emergency expense | Up to ₹25,000 per incident | Joint President AND Secretary authorization; record within 24 hours as `EMERGENCY_OVERRIDE`; submit to next Committee meeting for ratification | May record/reconcile; cannot authorize alone |
 
-## 3. Recommended workflow states
+Thresholds are evaluated against the total related commitment/incident, not invoice fragments. Splitting, staged invoicing or multiple vouchers to evade a threshold is prohibited. Category A is a monthly aggregate cap, not a per-invoice or per-vendor allowance. No expense may exceed the approved annual budget without the appropriate Committee budget decision. Committee-reserved categories require Committee resolution regardless of an otherwise lower amount.
+
+Conflict of interest applies to all tiers: no person may approve an expense benefiting themselves, immediate family, an owned/controlled business or a material interest. A conflicted person must disclose and recuse. Do not infer an alternate approver where the required approver is conflicted or unavailable; route for a valid Committee decision or defer.
+
+## 3. Separation of duties and permissions
+
+Organizational authority and technical permission are independent requirements. The relevant approver must hold an explicit, active, resource-scoped application permission. A role title, login category or Committee resolution does not automatically grant that permission. No permission is activated by this document.
+
+Treasurer may record contributions and expenses, approve Category A only within the exact monthly and annual budget constraints, and reconcile cash/UPI. Treasurer cannot unilaterally approve expenses above ₹5,000, emergency overrides, or their own reversal. Admin, Superuser and Permissioned Operator gain no expense approval by account category.
+
+## 4. Workflow states
 
 `DRAFT → SUBMITTED → UNDER_REVIEW → APPROVED → EXECUTED → RECONCILED`
 
-Alternative terminal states: `REJECTED`, `CANCELLED`. A submitted or approved item must not be silently deleted. A post-execution correction is an adjustment/reversal with linked audit evidence, not an overwrite.
+Terminal alternatives: `REJECTED`, `CANCELLED`. Preserve submitted/approved/executed records. Never silently delete or overwrite a financial event. Post-execution corrections use linked append-only adjustment/reversal records.
 
-| State | Required actor/action | Required evidence |
+| State | Required action | Evidence |
 |---|---|---|
 | DRAFT | Preparer enters expense | Purpose, category, payee, amount, proposed method |
 | SUBMITTED | Preparer submits | Date, supporting bill/voucher or missing-evidence explanation |
-| UNDER_REVIEW | Reviewer checks | Policy/budget/category check and review outcome |
-| APPROVED | Secretary or President approves, and only if the account has the exact scoped technical permission | Permission plus Committee decision if reserved |
-| EXECUTED | Authorized executor records payment | Cash handover acknowledgement or UPI transaction reference |
-| RECONCILED | Treasurer/reconciler matches evidence | Cash book/UPI record and discrepancy result |
+| UNDER_REVIEW | Reviewer checks | Category, total related commitment, budget, conflicts and decision requirement |
+| APPROVED | Correct tier approver(s) approve | Authority reference, explicit scoped technical permission, approver identities, timestamp and evidence |
+| EXECUTED | Authorized executor records payment | Cash acknowledgement or UPI transaction reference/status |
+| RECONCILED | Treasurer/reconciler matches evidence | Cash book/UPI record and discrepancy outcome |
 
-Only the Secretary or President may perform the expense-authorization step. A Treasurer, Admin, Superuser or Permissioned Operator must not approve an expense solely because of their account category or other permissions. The Secretary or President must also hold an explicit scoped application permission. Whether one of them may approve alone or both must approve for specified categories remains unresolved. A single person may perform non-approval steps only where the formally approved procedure permits it; record every actor and use independent compensating review where separation is not practical.
+## 5. Minimum fields and audit
 
-## 4. Required expense fields
+Store immutable expense ID, timestamps, transaction date, category, payee, purpose, integer-paise amount, CASH/UPI method, minimal UPI reference or cash voucher, evidence reference, preparer/approver/executor/reconciler IDs, budget and Committee decision references, workflow state, reasons and audit IDs. Never store payment credentials. Every transition and approval is auditable.
 
-- Immutable expense ID and created timestamp.
-- Transaction date and category.
-- Payee/vendor display name and minimal necessary contact/reference.
-- Business purpose and description.
-- Amount as integer paise; currency INR.
-- Method: CASH or UPI only.
-- For UPI: transaction reference, transaction date/time and minimal proof reference.
-- For cash: custodian, recipient acknowledgement and cash-voucher reference.
-- Bill/voucher attachment reference or reason evidence is unavailable.
-- Preparer, recorder, reviewer, approver, executor and reconciler account IDs.
-- Budget/approval reference where applicable.
-- Committee decision reference if the action is Committee-reserved.
-- State, state-change timestamps, rejection/cancellation reason and audit IDs.
+## 6. Cash, UPI and evidence
 
-## 5. Approval and Committee gate
+Cash: record custodian, handover, recipient acknowledgement, sequential voucher reference and cash-book reconciliation. Explain voucher gaps and discrepancies; do not silently alter balances.
 
-The owner has confirmed that some actions require Committee permission and that only the Secretary and President may authorize expenses. The Committee decision gate is an additional organizational requirement, not a substitute for the named expense authorizer. The exact reserved categories and amount thresholds are not yet known. Until those are formally approved:
-- do not invent monetary limits;
-- route uncertain, exceptional, unbudgeted, recurring, policy-changing or high-impact expenses for Committee discussion;
-- record the Committee meeting or documented Committee group discussion reference;
-- do not treat a one-to-one message or undocumented verbal instruction as Committee approval;
-- do not execute if the required approval evidence is missing.
+UPI: verify available transaction status before marking executed; retain only minimal reference/evidence. A screenshot alone may not conclusively prove settlement if disputed. Reject/investigate duplicate references and submissions.
 
-A Committee decision does not itself grant an application permission. Both the organizational approval and the actor's technical permission are required.
+Bills: record issuer, date, amount, purpose, category and evidence reference. If unavailable, record reason and review; never fabricate a bill.
 
-## 6. Cash-specific controls
+## 7. Rejection, cancellation and correction
 
-- Record who held, handed over and received the cash.
-- Use sequential voucher references; gaps must be explainable.
-- Record opening balance, receipts, disbursements and closing balance in the cash book.
-- Reconcile physical cash to the recorded balance at an approved frequency.
-- Record shortages/overages as discrepancies; never silently alter the book balance.
-- Do not assume a cash handover is complete without recipient acknowledgement or documented exception.
+Rejection/cancellation requires reason and actor. Before execution, preserve cancellation history. After execution, use the approved GOV-05 reversal/adjustment workflow. Preserve original values and audit evidence; never hard-delete a financial event.
 
-## 7. UPI-specific controls
+## 8. Activation gate
 
-- Verify transaction status from available transaction evidence before marking executed.
-- Record the UPI reference and evidence location; do not store secrets or authentication factors.
-- A screenshot alone may be supporting evidence but is not conclusive proof of settlement if transaction status is disputed.
-- Reconcile UPI transaction references to the relevant statement/merchant record where available.
-- Duplicate references and duplicate submissions must be rejected or investigated.
-
-## 8. Bills and missing evidence
-
-A bill record should include issuer/payee, date, amount, category, purpose, evidence reference and linked expense. If a bill is unavailable, record the reason, person responsible for follow-up and review decision. Do not fabricate invoices or mark missing documents as received.
-
-## 9. Rejection, cancellation and correction
-
-- Rejection requires a reason and actor.
-- Cancellation before execution preserves the record and reason.
-- After execution, use an adjustment/refund/reversal workflow with separate approval where required.
-- Preserve original values, evidence references and all state transitions.
-- Never hard-delete a financial event to conceal an error.
-
-## 10. Owner-approved boundary and M0 items still requiring formal decision
-
-**Accepted boundary:** Only the Secretary and President may authorize organizational expenses. The application must deny expense-approval actions to all other account categories unless a future explicit owner/Committee decision changes this policy. An account category, system-administrator status or Treasurer role does not itself confer expense-approval authority.
-
-The following details remain open:
-
-1. Approved expense categories and prohibited categories.
-2. Amount limits and who may approve each tier.
-3. Which categories/exception types require Whole Committee approval.
-4. Budget creation and variance authority.
-5. Whether either Secretary or President may approve alone, or whether both must jointly approve particular categories; do not assume either model until formally decided.
-6. Frequency and evidence standard for physical cash counts.
-7. UPI account ownership/mandate and who may execute transfers.
-8. Emergency expense process and retrospective reporting boundaries.
-9. Required bill/voucher threshold and missing-bill exception process.
-
-No live financial execution should be enabled until these controls are formally approved and tested.
-
-
-## 11. New Committee-ratification proposal (not operative)
-
-The owner supplied a Governance & Operations Policy draft on 2026-12-26. It proposes Category A/B/C limits, a ₹10,000 independent/joint approval threshold, Committee approval above ₹25,000, conflict-of-interest controls and a ₹25,000 emergency path. See `M0_GOVERNANCE_OPERATIONS_POLICY_DRAFT.md` Sections 1, 2, 10 and 12. The draft contains unresolved overlaps between category authority, amount thresholds and Committee sign-off. Until ratification, retain the currently operative Secretary/President-only expense-authority rule. Do not grant Treasurer/Cashier expense-approval permissions or enable numeric threshold enforcement from the draft.
+Before implementation or live use, require M0 formal closure, private appointment and permission-scope evidence, server-side authorization tests, maker/checker tests, budget/anti-splitting tests, audit integrity, and later release/security approvals. No live payment execution, payment gateway or production financial workflow is authorized at this stage.
