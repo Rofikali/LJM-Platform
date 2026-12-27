@@ -46,9 +46,9 @@ Read in order:
 
 Status terms: Proposed, Accepted, Implemented, Blocked, Not started. Documentation never implies implementation; implemented claims require code, tests, CI or operational evidence.
 
-The Committee ratification record and decision register document GOV-01–GOV-09 adopted under `LJM-RES-2026-12-26` and the explicit owner confirmations. M0 remains open pending the GOV-09 CA/legal gate and other closure evidence; ratification does not activate permissions or production workflows.
+The Committee ratification record and decision register document GOV-01–GOV-09 adopted under `LJM-RES-2026-12-26`. The owner reports M0-E01–E08 complete offline and M0 formal closure effective 2026-12-27. The public repository contains redacted status only; source evidence remains offline. M1 non-production engineering foundation is authorized; production permissions/data/payments/deployment remain gated.
 
-The M0 closure package provides evidence requirements and templates. It does not represent completed professional reviews, verified grievance channels, accepted HOF privacy assessment, technical security testing, M0 closure or M1 authorization.
+The M0 closure package includes templates and a redacted owner-reported completion attestation for E01–E08. The repository does not independently authenticate offline professional opinions, appointment instruments, channel inspections or security reports. M0 closure is recorded as owner-reported COMPLETE; M1 is authorized for non-production foundation only.
 
 ## Documentation validation
 
