@@ -1,7 +1,7 @@
 # Financial period close and reconciliation SOP
 
-**Status:** Proposed accounting operating procedure; not active.  
-**Scope:** Cash and UPI contribution/expense records, reconciliation, period review and evidence.  
+**Status:** Proposed accounting operating procedure; not active.
+**Scope:** Cash and UPI contribution/expense records, reconciliation, period review and evidence.
 **Gate:** No live financial processing is authorized by this document.
 
 ## 1. Objectives
