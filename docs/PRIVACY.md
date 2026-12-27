@@ -30,11 +30,11 @@ The approved grievance contact is `ljmcommitte@gmail.com`; physical grievance de
 - Restrict disputed content promptly while the request and authority are checked. Remove content from LJM-controlled active/public channels within 48 hours after a verified request, as adopted under GOV-07. Do not promise removal of third-party copies or caches.
 - Keep consent evidence and private subject details access-restricted; do not commit them or identifiable photographs to the public source repository.
 
-## 5. Grievance and privacy contact — GOV-06 ratified, channels unverified
+## 5. Grievance and privacy contact — GOV-06 ratified, channels owner-reported verified
 
 Resolution `LJM-RES-2026-12-26` designates the Committee Secretary as Grievance Officer. Acknowledge grievances within 3 working days and target resolution within 15 working days. These are adopted operational targets, not statutory deadline claims. If the Secretary is implicated or conflicted, route to the President or an independent Committee-designated person under the conflict procedure.
 
-The Committee-designated official email is intentionally not reproduced here and must not be published or used until organizational ownership, authorized custodians, MFA, recovery, monitoring and offboarding are verified. The proposed Masjid Office Friday post-Jumu'ah physical channel must not be represented as active until secure custody, two-person opening, privacy and alternative routing are inspected and accepted. See `M0_GRIEVANCE_OPERATIONS_SOP.md`.
+Owner-reported E04/E05 verification is COMPLETE (2026-12-27): the official email and locked physical drop-box listed above are verified grievance channels. Access is restricted to the Secretary/Grievance Officer under the approved custody procedure. Do not publish mailbox recovery details, complaint content, private custodian information or case records. Re-verify account access and physical custody after every custodian succession, compromise, relocation or material process change. See `M0_GRIEVANCE_OPERATIONS_SOP.md`.
 
 ## 6. Notice and legal review
 
