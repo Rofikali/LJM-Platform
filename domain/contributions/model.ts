@@ -1,5 +1,5 @@
-import { isValidPaise } from '../ledger/money'
-import { isCalendarDate, isUtcInstant } from '../family/family'
+import { isValidPaise } from '../ledger/money.ts'
+import { isCalendarDate, isUtcInstant } from '../family/family.ts'
 
 export interface ContributionPolicy {
   readonly id: string

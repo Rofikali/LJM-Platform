@@ -1,4 +1,4 @@
-import { isUtcInstant } from '../family/family'
+import { isUtcInstant } from '../family/family.ts'
 
 export interface ReceiptRecord {
   readonly id: string

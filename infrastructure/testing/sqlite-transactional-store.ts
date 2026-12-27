@@ -1,11 +1,11 @@
 import process from 'node:process'
 import type { DatabaseSync as DatabaseSyncInstance } from 'node:sqlite'
-import { validateAuditEvent } from '../../domain/audit/events'
-import { validateContributionPolicy, validateMonthlyObligation } from '../../domain/contributions/model'
-import { validateFamilyRecord } from '../../domain/family/family'
-import { validatePaymentRecord } from '../../domain/payments/model'
-import { validateReceiptRecord } from '../../domain/receipts/model'
-import { RepositoryConflictError } from '../../application/ports/repository-errors'
+import { validateAuditEvent } from '../../domain/audit/events.ts'
+import { validateContributionPolicy, validateMonthlyObligation } from '../../domain/contributions/model.ts'
+import { validateFamilyRecord } from '../../domain/family/family.ts'
+import { validatePaymentRecord } from '../../domain/payments/model.ts'
+import { validateReceiptRecord } from '../../domain/receipts/model.ts'
+import { RepositoryConflictError } from '../../application/ports/repository-errors.ts'
 import type {
   AuditEventRepository,
   ContributionPolicyRepository,

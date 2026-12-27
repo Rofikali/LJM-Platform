@@ -1,5 +1,5 @@
-import { isValidPaise } from '../ledger/money'
-import { isUtcInstant } from '../family/family'
+import { isValidPaise } from '../ledger/money.ts'
+import { isUtcInstant } from '../family/family.ts'
 
 export const PAYMENT_METHODS = ['CASH', 'UPI'] as const
 export type PaymentMethod = typeof PAYMENT_METHODS[number]

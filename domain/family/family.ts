@@ -1,4 +1,4 @@
-import { validateHofRecord, type HofRecord } from '../hof/schema'
+import { validateHofRecord, type HofRecord } from '../hof/schema.ts'
 
 export const FAMILY_STATES = ['ACTIVE', 'ARCHIVED'] as const
 export type FamilyState = typeof FAMILY_STATES[number]
