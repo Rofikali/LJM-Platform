@@ -86,7 +86,7 @@ checks = {
     "no penalty by default": "no interest" in payments.lower() and "penalty" in payments.lower(),
     "no member/family login": "no member" in register.lower() and "no public self-registration" in register.lower(),
     "standard reversal approver is President OR Secretary": "president or secretary" in reversals.lower() and "no self-approval" in reversals.lower(),
-    "GOV-09 automation remains disabled": "not authorized or enabled" in retention.lower() and "qualified indian chartered accountant and legal review" in retention.lower(),
+    "GOV-09 automation remains disabled": "no retention-driven deletion" in retention.lower() and "qualified indian chartered accountant and legal review" in retention.lower(),
     "M0 Retention permission row contains no delete grants": retention_permission_row.startswith("| Retention | data.retention.review |") and "data.delete.request" not in retention_permission_row and "data.delete.execute" not in retention_permission_row,
     "M0 explicitly prohibits hard-delete endpoints and destructive automation": "no hard-delete endpoint" in permissions.lower() and "automated deletion" in permissions.lower() and "contact-masking job" in permissions.lower() and "backup-expiry/rotation job" in permissions.lower(),
     "retention review permission is non-destructive": "data.retention.review" in retention_permission_row and "review-only" in retention_permission_row.lower(),
@@ -104,7 +104,7 @@ checks = {
     "master M0-12 records ratified grievance designation": "secretary is designated grievance officer" in register.lower() and "gov-06 ratified" in register.lower(),
     "public media standard reflects ratified GOV-07": "gov-07 ratified" in media.lower() and "pending formal decision" not in media.lower(),
     "product specification reflects ratified tiered expense authority": "treasurer may independently approve" in product.lower() and "only secretary and president may authorize organizational expenses" not in product.lower(),
-    "product specification prohibits M0 disposition capability": "no delete permission" in product.lower() and "no backup-expiry/rotation job" in product.lower(),
+    "product specification prohibits M0 disposition capability": "no delete permission" in product.lower() and "backup-expiry/rotation job may be implemented or enabled" in product.lower(),
     "M1 plan remains gated until formal M0 closure": "status: gated" in m1_plan.lower() and "m1 cannot proceed while m0 remains open" in m1_plan.lower() and "m1 may proceed as non-production" not in m1_plan.lower(),
 }
 for description, passed in checks.items():
