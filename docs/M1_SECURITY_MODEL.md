@@ -40,7 +40,7 @@ These modules evaluate policy only. They do not post or execute actual payments,
 
 ## 4. Retention and runtime safety
 
-All five runtime flags are hard-coded false in the server safety module and mirrored in Nuxt runtime config. Nitro startup fails if any runtime override is true. Nitro startup fails if any runtime override is true:
+All five runtime flags are hard-coded false in the server safety module and mirrored in Nuxt runtime config. Nitro startup fails if any runtime override is true:
 - ENABLE_PRODUCTION_DATA
 - ENABLE_LIVE_PAYMENTS
 - ENABLE_AUTO_DELETION
