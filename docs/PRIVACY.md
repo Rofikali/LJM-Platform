@@ -1,6 +1,6 @@
 # Privacy and data governance
 
-**Status:** Privacy baseline and public-media safeguards are documented. Production collection is not authorized. The Committee's GOV-06 and GOV-08 decisions are ratified, but operational channel verification and field-level necessity/privacy acceptance remain outstanding. This document is not legal advice.
+**Status:** Privacy baseline and public-media safeguards are documented. Production collection is not authorized. The Committee's GOV-06 and GOV-08 decisions are ratified. The owner reports M0-E04/E05 channel verification and M0-E06 HOF privacy acceptance complete on 2026-12-27; source evidence remains restricted offline. This document is not legal advice. This document is not legal advice.
 
 ## 1. Data minimization and purpose
 
@@ -18,7 +18,7 @@ Family/HOF records are internal administrative records. The initial registry use
 
 Exact addresses, phone numbers, family records, payment status, payment amounts, receipts, bank/UPI references and private notes must never be public by default. Do not publish a public family directory, individual payment status, donor list or contribution history.
 
-Public content may include approved organization description/history, public event/activity announcements, general public contact/location information and official notices. Non-identifying premises/activity images are preferred. Do not expose private individuals, contact details, financial data or security-sensitive information.
+The approved grievance contact is `ljmcommitte@gmail.com`; physical grievance desk: Lokampur Jame Masjid Office, Lakhimpur, Assam 787031, Fridays post-Jumu'ah. Access is restricted to the Secretary/Grievance Officer and verified custody process. Public content may include approved organization description/history, public event/activity announcements, general public contact/location information and official notices. Non-identifying premises/activity images are preferred. Do not expose private individuals, contact details, financial data or security-sensitive information.
 
 ## 4. Photographs and media
 
