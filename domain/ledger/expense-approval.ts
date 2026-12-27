@@ -49,7 +49,13 @@ export function determineExpenseTier(input: Pick<
     return 'INVALID'
   }
 
-  const basis = Math.max(input.relatedCommitmentPaise, input.monthlyAggregatePaise)
+  if (input.relatedCommitmentPaise < input.amountPaise) return 'INVALID'
+  if (input.category === 'ROUTINE_UTILITY' && input.monthlyAggregatePaise < input.amountPaise) return 'INVALID'
+
+  const basis = Math.max(
+    input.relatedCommitmentPaise,
+    input.category === 'ROUTINE_UTILITY' ? input.monthlyAggregatePaise : input.amountPaise
+  )
   if (
     input.category === 'ROUTINE_UTILITY'
     && basis <= INR_PAISE.CATEGORY_A_LIMIT
@@ -63,8 +69,17 @@ export function determineExpenseTier(input: Pick<
 
 export function evaluateExpenseApproval(input: ExpenseApprovalInput): ExpenseApprovalResult {
   if (!input.requesterId || !input.resourceScope) return reject('A', 'INVALID_REQUESTER_OR_SCOPE')
+  if (
+    input.category === 'ROUTINE_UTILITY'
+    && input.relatedCommitmentPaise <= INR_PAISE.CATEGORY_A_LIMIT
+    && input.monthlyAggregatePaise <= INR_PAISE.CATEGORY_A_LIMIT
+    && input.annualBudgetRemainingPaise < input.relatedCommitmentPaise
+  ) return reject('A', 'ANNUAL_BUDGET_EXCEEDED')
   const tier = determineExpenseTier(input)
   if (tier === 'INVALID') return reject('A', 'INVALID_INTEGER_PAISE_AMOUNT')
+  if (input.approvals.some(event => event.actorId === input.requesterId && event.officeRole !== 'Committee')) {
+    return reject(tier, 'SELF_APPROVAL_PROHIBITED')
+  }
 
   if (tier === 'A') {
     const approvers = input.approvals.filter(event => event.action === 'APPROVE' && event.officeRole === 'Treasurer')
@@ -87,7 +102,8 @@ export function evaluateExpenseApproval(input: ExpenseApprovalInput): ExpenseApp
       && event.officeRole === 'Treasurer'
       && assertNotSelfApproval(input.requesterId, event.actorId)
     )
-    if (senior && treasurer && senior.actorId !== treasurer.actorId) {
+    if (senior && treasurer && senior.actorId === treasurer.actorId) return reject(tier, 'SEPARATION_OF_DUTIES_VIOLATION')
+    if (senior && treasurer) {
       return { tier, state: 'APPROVED', required: ['President OR Secretary:APPROVE', 'Treasurer:COUNTERSIGN'], missing: [], reason: 'TIER_B_APPROVED' }
     }
     const missing = [
@@ -111,7 +127,8 @@ export function evaluateExpenseApproval(input: ExpenseApprovalInput): ExpenseApp
       && assertNotSelfApproval(input.requesterId, event.actorId)
     )
     const actors = [president?.actorId, secretary?.actorId, treasurer?.actorId].filter((id): id is string => Boolean(id))
-    if (actors.length === 3 && assertDistinctActors(actors)) {
+    if (actors.length === 3 && !assertDistinctActors(actors)) return reject(tier, 'SEPARATION_OF_DUTIES_VIOLATION')
+    if (actors.length === 3) {
       return { tier, state: 'APPROVED', required: ['President:APPROVE', 'Secretary:APPROVE', 'Treasurer:VERIFY'], missing: [], reason: 'TIER_C_APPROVED' }
     }
     const missing = [
