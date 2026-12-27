@@ -97,6 +97,8 @@ checks = {
     "historical owner addendum is explicitly superseded": "historical / superseded" in owner_history.lower() and "not an operative policy" in owner_history.lower(),
     "pre-ratification operations draft is archived": "superseded historical draft" in old_policy.lower() and "not an operative policy" in old_policy.lower(),
     "public historical addendum contains no office-holder name mapping": "mobin-da" not in owner_history.lower() and "putul-babu" not in owner_history.lower(),
+    "master M0-11 decision denies disposition capability": "no delete permission" in register.lower() and "no office-holder title" in register.lower() and "no deletion" in register.lower(),
+    "master M0-12 records ratified grievance designation": "secretary is designated grievance officer" in register.lower() and "gov-06 ratified" in register.lower(),
 }
 for description, passed in checks.items():
     if not passed:
