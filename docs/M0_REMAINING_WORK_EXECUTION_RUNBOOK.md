@@ -133,4 +133,4 @@ Public repository update format: evidence ID, status (NOT STARTED / IN PROGRESS 
 
 ## 10. Current status declaration
 
-At the time this runbook is added, no new real-world evidence has been inspected or accepted by the authoring agent. All E01–E07 items remain pending acceptance; E08 is blocked. M0 remains OPEN and M1 remains GATED.
+Historical note at original runbook publication: no evidence had then been inspected. This note is superseded by the owner-reported E01–E08 completion attestation dated 2026-12-27 and recorded in M0_CLOSURE_EVIDENCE_REGISTER.md. M0 is recorded COMPLETE; M1 non-production foundation is authorized.
