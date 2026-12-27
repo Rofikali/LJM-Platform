@@ -1,11 +1,11 @@
 import process from 'node:process'
 import type { DatabaseSync as DatabaseSyncInstance } from 'node:sqlite'
-import { validateAuditEvent } from '../../domain/audit/events'
-import { validateContributionPolicy, validateMonthlyObligation } from '../../domain/contributions/model'
-import { validateFamilyRecord } from '../../domain/family/family'
-import { validatePaymentRecord } from '../../domain/payments/model'
-import { validateReceiptRecord } from '../../domain/receipts/model'
-import { RepositoryConflictError } from '../../application/ports/repository-errors'
+import { validateAuditEvent } from '../../domain/audit/events.ts'
+import { validateContributionPolicy, validateMonthlyObligation } from '../../domain/contributions/model.ts'
+import { validateFamilyRecord } from '../../domain/family/family.ts'
+import { validatePaymentRecord } from '../../domain/payments/model.ts'
+import { validateReceiptRecord } from '../../domain/receipts/model.ts'
+import { RepositoryConflictError } from '../../application/ports/repository-errors.ts'
 import type {
   AuditEventRepository,
   ContributionPolicyRepository,
@@ -502,28 +502,39 @@ function createRepositories(database: DatabaseSyncInstance, assertActive: () => 
  * one synchronous connection and serialized transactions. It is test-only.
  */
 export class SqliteTransactionalStore implements TransactionManager {
-  private readonly database: DatabaseSyncInstanceInstance
+  readonly path: string
+  private readonly database: DatabaseSyncInstance
   private queue: Promise<void> = Promise.resolve()
   private pendingTransactions = 0
   private closed = false
 
-  constructor(readonly path: string, busyTimeoutMs = 5_000) {
+  constructor(path: string, busyTimeoutMs = 5_000) {
     if (!path.trim()) throw new TypeError('DATABASE_PATH_REQUIRED')
-    this.database = new DatabaseSync(path, {
+    this.path = path
+    if (!Number.isInteger(busyTimeoutMs) || busyTimeoutMs < 0 || busyTimeoutMs > 30_000) {
+      throw new RangeError('BUSY_TIMEOUT_OUT_OF_RANGE')
+    }
+
+    const database = new DatabaseSync(path, {
       enableForeignKeyConstraints: true,
       defensive: true,
       timeout: busyTimeoutMs
     })
-    if (path !== ':memory:') this.database.exec('PRAGMA journal_mode = WAL')
-    this.database.exec('PRAGMA synchronous = FULL')
-    this.database.exec('PRAGMA foreign_keys = ON')
-    this.database.exec('PRAGMA secure_delete = ON')
-    const version = queryOne<{ user_version: number }>(this.database, 'PRAGMA user_version')?.user_version ?? 0
-    if (version > 1) {
-      this.database.close()
-      throw new Error('DATABASE_SCHEMA_VERSION_NEWER_THAN_ADAPTER')
+    try {
+      // Reject an unsupported file before changing journal mode or creating schema objects.
+      const version = queryOne<{ user_version: number }>(database, 'PRAGMA user_version')?.user_version ?? 0
+      if (version > 1) throw new Error('DATABASE_SCHEMA_VERSION_NEWER_THAN_ADAPTER')
+
+      if (path !== ':memory:') database.exec('PRAGMA journal_mode = WAL')
+      database.exec('PRAGMA synchronous = FULL')
+      database.exec('PRAGMA foreign_keys = ON')
+      database.exec('PRAGMA secure_delete = ON')
+      database.exec(SCHEMA)
+    } catch (error) {
+      database.close()
+      throw error
     }
-    this.database.exec(SCHEMA)
+    this.database = database
   }
 
   async runInTransaction<T>(work: (repositories: TransactionRepositories) => Promise<T>): Promise<T> {
