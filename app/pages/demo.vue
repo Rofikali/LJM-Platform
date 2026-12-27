@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import type { HofRecord } from '../../domain/hof/schema'
-
-const hof = reactive<HofRecord>({
+const hof = reactive({
   hof_full_name: 'Synthetic HOF One',
   family_id: 'HOF_SYNTH_001',
   ward_or_para: 'SYNTHETIC-PARA',
