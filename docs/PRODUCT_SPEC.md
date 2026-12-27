@@ -1,6 +1,6 @@
 # Product specification
 
-**Status:** Product direction and governance boundaries recorded. GOV-01 through GOV-09 were ratified under `LJM-RES-2026-12-26`. M0 formal closure remains OPEN; M1 remains GATED. This specification does not authorize production use.
+**Status:** Product direction and governance boundaries recorded. GOV-01 through GOV-09 were ratified under `LJM-RES-2026-12-26`. M0 formal closure is recorded COMPLETE by owner-reported E01–E08 offline acceptance and E08 Committee decision effective 2026-12-27. M1 non-production foundation is authorized; production use remains gated.
 
 ## 1. Purpose
 
@@ -40,7 +40,7 @@ Anti-splitting and conflict-of-interest prohibitions apply. Organizational autho
 
 Only Superuser, Admin, Treasurer and explicitly permissioned Operator accounts authenticate. System administration and financial authority are separate. Office titles do not automatically grant technical permissions. The organizational role IDs are President, Secretary, Treasurer, Data_Tech_Steward and two-member Audit_SubCommittee; these are governance designations, not extra login categories. No shared accounts or Auditor login.
 
-Record appointments, delegations, effective dates, exact grants, scope and revocation in private restricted registers; do not publish personal names or appointment evidence in this public repository. M0-E03 remains open until actual private evidence is inspected and accepted.
+Record appointments, delegations, effective dates, exact grants, scope and revocation in private restricted registers; do not publish personal names or appointment evidence in this public repository. M0-E03 is owner-reported COMPLETE (2026-12-27); private evidence remains offline under restricted register `LJM-REG-2026-01`.
 
 ## 5. Product surfaces and scope
 
@@ -61,7 +61,7 @@ Retain records by default; no automatic deletion or expiry. GOV-09 is conditiona
 
 Public content follows the approved allowlist. No public family roster, individual contribution status, amounts, receipts or donor history. No photos for HOF registry/contributions. Identifiable event/directory photos require explicit written/recorded consent for a specific purpose and channel; remove from LJM-controlled active/public channels within 48 hours after a verified request. Do not promise third-party copies/caches removal.
 
-Secretary is the designated Grievance Officer under GOV-06. Acknowledge within 3 working days and target resolution within 15 working days. The official email and physical desk remain unpublished/inactive until ownership, access, MFA, recovery, monitoring, custody and privacy are verified.
+Secretary is the designated Grievance Officer under GOV-06. Acknowledge within 3 working days and target resolution within 15 working days. Verified grievance channels (owner-reported 2026-12-27): `ljmcommitte@gmail.com`; locked drop-box at Lokampur Jame Masjid Office, Lakhimpur, Assam 787031, Fridays post-Jumu'ah. Access is restricted to the Secretary/Grievance Officer and approved custody procedure.
 
 ## 8. M0 closure and later milestone gates
 
@@ -69,8 +69,8 @@ M0 formal closure requires accepted evidence for:
 1. Qualified Indian CA review of GOV-09.
 2. Qualified Indian legal review of GOV-09 and applicable privacy/recordkeeping obligations.
 3. Private appointment/delegation instruments, terms, conflicts and exact individual permission/resource scopes.
-4. Grievance mailbox ownership/access/MFA/recovery/monitoring/offboarding verification.
-5. Physical grievance desk custody, privacy, two-person opening and alternative routing inspection.
+4. M0-E04 mailbox verification is owner-reported complete (2026-12-27); keep custody/recovery evidence offline.
+5. M0-E05 physical grievance desk inspection is owner-reported complete (2026-12-27); re-verify after custodian/location changes.
 6. HOF field necessity/privacy acceptance, especially `contribution_category`.
 7. Build-specific application security tests and independent competent review.
 8. Formal Committee M0 closure decision after the preceding evidence is accepted or justified not-applicable.
