@@ -1,7 +1,7 @@
 # M0 GOV-09 — CA and legal review templates
 
-**Status:** Template only — no professional review has been completed by this document.  
-**Decision reference:** `LJM-RES-2026-12-26`  
+**Status:** Template only — no professional review has been completed by this document.
+**Decision reference:** `LJM-RES-2026-12-26`
 **Control:** The adopted GOV-09 schedule remains conditional. No retention/deletion/masking automation is authorized.
 
 ## 1. Why two reviews are required
