@@ -1,6 +1,6 @@
 # Data classification and handling standard
 
-**Status:** Proposed handling standard; requires privacy and legal acceptance before production use.  
+**Status:** Proposed handling standard; requires privacy and legal acceptance before production use.
 **Gate:** M0-E06 and M0-E02 remain open. No production data collection is authorized.
 
 ## 1. Purpose
