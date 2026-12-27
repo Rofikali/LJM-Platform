@@ -7,7 +7,7 @@ Updated: 2026-12-27
 - **M0 formal closure:** COMPLETE — owner-reported E01–E08 accepted offline; Committee decision LJM-RES-2026-12-26, effective 2026-12-27.
 - **M1:** COMPLETE — PR #17 merged; exact-head CI and documentation validation passed.
 - **M2 identity architecture:** BASELINE MERGED — PR #18, merge commit 82f35b19a3ec1a74e0b6abb4db0a763f168a1978. Exact-head CI Run #101 and documentation validation Run #145 passed; post-merge main CI Run #102 and docs validation Run #146 passed.
-- **M3:** runtime contract slice MERGED through PR #21; merge commit `fa6d788f9329e9601116ee9a56851106c329cbdc`. Exact-head CI Run #114 and docs validation #158 passed; post-merge main CI Run #115 and docs validation #159 passed. Node SQLite test adapter is now available; worker isolation, cross-process concurrency, backup/restore, independent review and production approval remain outstanding.
+- **M3:** runtime contracts merged through PR #21; the test-only Node SQLite adapter merged through PR #22, merge commit `a29b02f6d17bca3cddc880f0edb36ae10aeaf72e`. Exact-head CI #121/docs #165 and post-merge main CI #122/docs #166 passed. Test-only independent-connection worker-thread contention and future-schema rejection are being added. Production worker/process isolation, cross-process deployment, backup/restore, independent review and approval remain outstanding.
 - **Production:** NOT AUTHORIZED. No real HOF/family data, staff login, live payments, production deployment, deletion, contact masking or backup expiry.
 
 ## M0 evidence — redacted owner-reported status
@@ -41,13 +41,18 @@ The public repository contains redacted owner-reported statuses only. Signed opi
 - Provider-neutral identity architecture, session/MFA/recovery requirements, threat register and provider-selection deferral.
 - No identity provider, credentials, MFA secrets, recovery codes, live sessions, staff account provisioning or active individual grants.
 
-## M3 domain and persistence — runtime contract slice merged (PR #21)
+## M3 domain and persistence — runtime contracts and test adapters merged (PR #21 / PR #22)
 
 - Design baseline PR #19 remains the architecture authority.
 - Runtime schemas cover family/HOF, contribution policy, monthly obligation, payment/allocation, receipt issuance and minimized audit event contracts.
 - Repository ports define scoped family, policy, obligation, payment, receipt and audit access.
 - A test-only in-memory reference adapter exercises uniqueness, idempotency, scope isolation, allocation limits, rollback, transaction-handle expiry and serialized concurrent writes.
-- A test-only Node SQLite file-backed adapter exercises database reopen, SQL foreign-key/unique constraints, idempotency, allocation limits, rollback and append-only triggers.
+- A test-only Node SQLite file-backed adapter merged through PR #22 exercises database reopen, SQL foreign-key/unique constraints, idempotency, allocation limits, rollback and append-only triggers.
+- PR #22 merge commit: `a29b02f6d17bca3cddc880f0edb36ae10aeaf72e`.
+- Exact-head CI #121: https://github.com/Rofikali/LJM-Platform/actions/runs/52120603682
+- Exact-head docs validation #165: https://github.com/Rofikali/LJM-Platform/actions/runs/52120603831
+- Post-merge main CI #122: https://github.com/Rofikali/LJM-Platform/actions/runs/52120869025
+- Post-merge docs validation #166: https://github.com/Rofikali/LJM-Platform/actions/runs/52120869084
 - PR #21 merge commit: `fa6d788f9329e9601116ee9a56851106c329cbdc`.
 - Exact-head CI #114: https://github.com/Rofikali/LJM-Platform/actions/runs/52118566680
 - Exact-head docs validation #158: https://github.com/Rofikali/LJM-Platform/actions/runs/52118566764
@@ -55,11 +60,12 @@ The public repository contains redacted owner-reported statuses only. Signed opi
 - Post-merge docs validation #159: https://github.com/Rofikali/LJM-Platform/actions/runs/52118756424
 - Owner authorized merge; no independent external application-security review is claimed.
 - Both adapters are test-only and not production-safe. The Node SQLite API is synchronous and a release candidate on the pinned Node 24 line; no production database, server write API or real financial transaction is enabled.
-- Independent review and SQLite transactional qualification remain outstanding.
+- Owner authorized the merge; no independent external application-security review is claimed.
+- Independent review, worker isolation and production SQLite qualification remain outstanding.
 
 ## Next steps
 
-1. Continue Node SQLite qualification: worker isolation, cross-process locking, API-stability strategy, migration, crash recovery and backup/restore tests.
+1. Complete the worker-thread contention and schema-version test slice; then evaluate process-level locking, API-stability strategy, migrations, crash recovery and backup/restore.
 2. Obtain independent application-security review of the M1/M2/M3 boundaries and remediate findings.
 3. Obtain owner/Committee approval before provider selection, production identity, durable persistence or live financial operations.
 4. Keep every production/payment/deletion/masking/backup-expiry flag false.

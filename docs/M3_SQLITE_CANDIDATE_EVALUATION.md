@@ -1,6 +1,6 @@
 # M3 SQLite candidate evaluation
 
-**Status:** Non-production evaluation only. No production database or persistence technology is selected.
+**Status:** Test-only Node SQLite adapter merged through PR #22. Non-production evaluation only; no production database or persistence technology is selected.
 
 ## Evaluation summary
 
@@ -25,7 +25,7 @@ The adapter uses:
 
 ## Limitations and production blockers
 
-Node's v24.23.0 documentation labels node:sqlite Stability 1.2 (release candidate). DatabaseSync operations execute synchronously, so a production service must not run unbounded database work on the main HTTP event loop. The test adapter's one-connection serialization does not establish cross-process concurrency or safe multi-instance deployment.
+Node's v24.23.0 documentation labels node:sqlite Stability 1.2 (release candidate). DatabaseSync operations execute synchronously, so a production service must not run unbounded database work on the main HTTP event loop. The test adapter's one-connection serialization does not establish cross-process concurrency or safe multi-instance deployment. A separate qualification test uses two independent connections in separate Node worker threads to exercise SQLite's write lock and prove a competing allocation cannot overrun the obligation. This is a test harness check, not a production worker-isolation architecture.
 
 Before any production consideration, a separate design and independent review must establish:
 1. Worker/process isolation for synchronous database calls and a bounded request queue.
@@ -34,6 +34,7 @@ Before any production consideration, a separate design and independent review mu
 4. File permissions, encryption-at-rest requirements, key custody and secure operational backups.
 5. Load limits, monitoring, failure handling and disaster-recovery objectives.
 6. Stable runtime API support and explicit owner/Committee approval.
+7. A real process-level contention and crash-recovery test in the target deployment environment.
 
 The current adapter is not imported by server routes, does not hold real family/financial data, and does not enable any production feature flag. It is a test harness, not a production database decision.
 

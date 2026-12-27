@@ -509,21 +509,30 @@ export class SqliteTransactionalStore implements TransactionManager {
 
   constructor(readonly path: string, busyTimeoutMs = 5_000) {
     if (!path.trim()) throw new TypeError('DATABASE_PATH_REQUIRED')
-    this.database = new DatabaseSync(path, {
+    if (!Number.isInteger(busyTimeoutMs) || busyTimeoutMs < 0 || busyTimeoutMs > 30_000) {
+      throw new RangeError('BUSY_TIMEOUT_OUT_OF_RANGE')
+    }
+
+    const database = new DatabaseSync(path, {
       enableForeignKeyConstraints: true,
       defensive: true,
       timeout: busyTimeoutMs
     })
-    if (path !== ':memory:') this.database.exec('PRAGMA journal_mode = WAL')
-    this.database.exec('PRAGMA synchronous = FULL')
-    this.database.exec('PRAGMA foreign_keys = ON')
-    this.database.exec('PRAGMA secure_delete = ON')
-    const version = queryOne<{ user_version: number }>(this.database, 'PRAGMA user_version')?.user_version ?? 0
-    if (version > 1) {
-      this.database.close()
-      throw new Error('DATABASE_SCHEMA_VERSION_NEWER_THAN_ADAPTER')
+    try {
+      // Reject an unsupported file before changing journal mode or creating schema objects.
+      const version = queryOne<{ user_version: number }>(database, 'PRAGMA user_version')?.user_version ?? 0
+      if (version > 1) throw new Error('DATABASE_SCHEMA_VERSION_NEWER_THAN_ADAPTER')
+
+      if (path !== ':memory:') database.exec('PRAGMA journal_mode = WAL')
+      database.exec('PRAGMA synchronous = FULL')
+      database.exec('PRAGMA foreign_keys = ON')
+      database.exec('PRAGMA secure_delete = ON')
+      database.exec(SCHEMA)
+    } catch (error) {
+      database.close()
+      throw error
     }
-    this.database.exec(SCHEMA)
+    this.database = database
   }
 
   async runInTransaction<T>(work: (repositories: TransactionRepositories) => Promise<T>): Promise<T> {

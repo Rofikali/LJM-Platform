@@ -1,6 +1,6 @@
 # M3 runtime domain and repository contracts
 
-**Status:** Runtime contract slice merged through PR #21. A non-production file-backed Node SQLite reference adapter is being contract-tested in a separate M3 slice. All test data is synthetic. Neither adapter is a production data service.
+**Status:** Runtime contracts merged through PR #21; the non-production file-backed Node SQLite reference adapter merged through PR #22. Exact-head and post-merge CI/docs checks passed. All test data is synthetic. Neither adapter is a production data service.
 
 ## Implemented runtime schemas
 
@@ -35,7 +35,7 @@ This adapter exists to test port semantics. It is not safe for multiple instance
 
 A second test adapter uses Node's built-in node:sqlite API against a temporary file. It exercises file reopen/persistence, foreign-key constraints, unique constraints, idempotency, allocation limits, transaction rollback, transaction-handle expiry and database triggers that reject update/delete attempts against immutable ledger/audit/receipt records. It uses one synchronous connection with serialized transactions, WAL for file-backed tests, FULL synchronous mode, a busy timeout, foreign-key enforcement, defensive mode and extension loading left disabled.
 
-The adapter is not wired into Nuxt server routes. Node 24.23.0 documents node:sqlite as Stability 1.2 (release candidate), and DatabaseSync operations are synchronous. This creates an event-loop blocking concern and prevents treating the adapter as a production-ready service. It is limited to isolated tests and does not establish cross-process concurrency, worker isolation, backup/restore, crash recovery or production filesystem guarantees.
+The adapter merged through PR #22 is not wired into Nuxt server routes. Node 24.23.0 documents node:sqlite as Stability 1.2 (release candidate), and DatabaseSync operations are synchronous. This creates an event-loop blocking concern and prevents treating the adapter as a production-ready service. A follow-on test slice exercises independent connections in Node worker threads, cross-scope repository rejection, append-only triggers for every ledger table and future-schema rejection before file mutation. These tests do not establish production worker/process architecture, process-level deployment, backup/restore, crash recovery or production filesystem guarantees.
 
 ## Explicitly not implemented
 

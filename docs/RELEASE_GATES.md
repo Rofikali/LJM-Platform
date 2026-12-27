@@ -5,7 +5,7 @@
 - M0 formal closure: COMPLETE by owner-reported E01–E08 offline evidence and Committee decision LJM-RES-2026-12-26, effective 2026-12-27.
 - M1: COMPLETE — PR #17 merged; exact-head CI and documentation validation passed.
 - M2: BASELINE MERGED — PR #18; identity design and pure-policy scaffold only.
-- M3: runtime contracts merged through PR #21. A test-only Node SQLite file-backed adapter adds reopen, transaction, SQL constraint and append-only trigger tests. No production database is connected.
+- M3: runtime contracts merged through PR #21 and the test-only Node SQLite adapter merged through PR #22. Exact-head CI #121/docs #165 and post-merge main CI #122/docs #166 passed. No production database is connected.
 - Production release: NOT AUTHORIZED.
 - No real family/HOF data, staff accounts, authentication provider, live payment execution, production deployment, deletion, contact masking or backup expiry.
 
@@ -40,6 +40,7 @@
 - [x] Typed runtime schemas implemented for family/HOF, contribution policy, monthly obligation, payment/allocation, receipt issuance and minimized audit event.
 - [x] Repository ports and contract tests implemented against a test-only in-memory reference adapter, including rollback, idempotency, scope, uniqueness and concurrent allocation checks.
 - [x] Test-only file-backed Node SQLite adapter exercises reopen/persistence, rollback, uniqueness, foreign keys, idempotency, allocation limits and append-only triggers.
+- [ ] Independent-connection worker-thread contention, complete append-only trigger coverage, scope isolation and future-schema rejection tests (qualification slice in progress).
 - [ ] Production persistence qualification: worker isolation, cross-process concurrency, backup/restore, crash recovery, migration and independent review.
 - [ ] Independent review of data model, authorization boundary and financial invariants.
 - [ ] Owner/Committee approval before any production data or financial write path.
