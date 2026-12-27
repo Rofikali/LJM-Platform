@@ -1,6 +1,6 @@
 # Durable checkpoint — LJM Platform
 
-Updated: 2026-12-27 — M0 evidence worksheets and private appointment/delegation template added to PR #15; M0 remains OPEN.
+Updated: 2026-12-27 — M0 evidence worksheets, private appointment/delegation template and explicit M0 destructive-operation guard added to PR #15; M0 remains OPEN.
 
 ## Repository and PR
 
@@ -24,7 +24,8 @@ Committee resolution: `LJM-RES-2026-12-26`, effective 2026-12-26. Owner reports 
 - `docs/M0_SECURITY_ASSURANCE_PLAN.md` — threat model, security control design, 24-test verification matrix, independent review criteria and release gates.
 - `docs/M0_PRIVATE_APPOINTMENT_DELEGATION_REGISTER_TEMPLATE.md` — offline-only schema separating office appointment, organizational delegation and exact individual technical grants; candidate permission scopes are explicitly unapproved.
 - `docs/M0_EVIDENCE_COLLECTION_WORKSHEETS.md` — practical checklists and evidence forms for M0-E01 through M0-E08.
-- `docs/README.md` — updated ordered index.
+- `docs/M0_PERMISSION_MATRIX.md` — explicit M0 prohibition on delete permission grants, hard-delete endpoints, destructive migrations, deletion UI, automated deletion, contact masking and backup-expiry/rotation jobs; retention review remains non-destructive.
+- `docs/README.md` — ordered documentation index.
 
 These are templates, process definitions and acceptance criteria only. They do not claim that professional advice, channel verification, privacy assessment, security testing or independent acceptance has occurred.
 
@@ -45,14 +46,16 @@ The following remain unverified/unaccepted and block formal closure:
 - Synthetic fixtures only.
 - No public family roster, member portal, public self-registration or individual payment status.
 - No application permissions enabled by policy documents or job titles.
-- No hard-delete endpoints, automated deletion, contact masking or backup expiry.
+- No delete permission grants, hard-delete endpoints, destructive migrations, deletion UI, automated deletion, contact masking or backup expiry/rotation.
 - No live payment gateway or payment execution.
 - No production deployment/flags.
 - M1/Phase C remains gated pending formal M0 closure and explicit authorization.
 
 ## PR and validation
 
-Documentation validation run #77 (GitHub Actions run ID `52051038860`) passed on PR #15 head `4729632cb6efebb7536a6593cedda026c8c74aa5`. This validates documentation checks only; it is not application security assurance, professional review, independent acceptance or M0 closure. Any subsequent commit requires fresh CI on its new head before merge.
+Documentation validation run #81 (GitHub Actions run ID `52051646064`) passed on exact PR #15 head `690a81a75822a6329387deece0b0a101542c63f1`. The run's sole job, "Validate documentation and M0 invariants", completed successfully. This validates documentation checks only; it is not application security assurance, professional review, independent acceptance or M0 closure. Any subsequent commit requires fresh CI on its new head before merge.
+
+Run #80 failed on the preceding head because the validator searched the whole permission-matrix document for delete permission strings, including their intentional occurrence in the prohibition text. The validator was corrected to inspect only the actual Retention permission-catalogue row, and run #81 passed. The failed run remains part of the audit history.
 
 ## Next authorized work
 
