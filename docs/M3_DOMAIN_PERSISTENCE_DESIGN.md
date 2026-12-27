@@ -1,6 +1,6 @@
 # M3 — Domain contracts and persistence boundary
 
-**Status:** Design baseline merged through PR #19; initial runtime schemas, repository ports and a test-only in-memory transaction reference adapter merged through PR #21. Exact-head CI/docs and post-merge main CI/docs passed. No durable persistence adapter, production database, production records or live write path is implemented. All fixtures remain synthetic.
+**Status:** Design baseline merged through PR #19; runtime schemas, repository ports and a test-only in-memory transaction reference adapter merged through PR #21. A separate non-production Node SQLite file-backed adapter is under contract test. No production database, production records or live write path is implemented. All fixtures remain synthetic.
 
 ## Scope and non-goals
 
@@ -67,7 +67,8 @@ No process-local mutex is considered a multi-instance concurrency control.
 - [x] Repository/transaction/clock/ID ports and idempotency rules documented.
 - [x] Storage decision criteria and migration/restore controls documented.
 - [x] Typed runtime schemas and repository contract tests implemented against the test-only in-memory reference adapter.
-- [ ] SQLite adapter and durable transactional integration tests implemented.
+- [x] Test-only file-backed SQLite adapter with reopen, transaction rollback, uniqueness, idempotency, allocation and append-only trigger tests.
+- [ ] Production persistence qualification: worker isolation, cross-process concurrency, backup/restore, crash recovery, migrations and independent review.
 - [ ] Independent review of schema, access boundary and financial invariants.
 - [ ] Explicit owner/Committee approval before production data or live operations.
 

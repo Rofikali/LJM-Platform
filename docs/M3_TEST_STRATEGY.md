@@ -1,6 +1,6 @@
 # M3 — Domain and persistence test strategy
 
-**Status:** Initial runtime schema and in-memory repository contract tests are merged through PR #21. Exact-head CI Run #114 and post-merge main CI Run #115 passed, along with documentation validation Runs #158 and #159. SQLite-specific adapter contracts, durable integration, backup/restore and independent review tests remain planned.
+**Status:** Runtime schema and in-memory repository contracts are merged through PR #21. A separate test-only file-backed Node SQLite adapter adds persistence/reopen, SQL constraint, rollback and append-only trigger tests. SQLite API stability, cross-process concurrency, worker isolation, backup/restore and independent review remain outstanding.
 
 ## Domain invariant tests
 
@@ -37,8 +37,8 @@ Inject failure before and after each persistence operation and prove transaction
 
 ## Implemented initial contract suite
 
-The initial suite validates strict family/HOF, contribution policy, monthly obligation, payment/allocation, receipt issuance and minimized audit schemas. The test-only in-memory reference adapter exercises scoped reads, stable IDs, family-period uniqueness, receipt-number uniqueness, idempotency replay/hash mismatch, allocation race rejection, defensive audit copies and all-or-nothing rollback for payment + receipt + audit writes. This adapter is not durable and does not qualify SQLite or production storage.
+The initial suite validates strict family/HOF, contribution policy, monthly obligation, payment/allocation, receipt issuance and minimized audit schemas. The in-memory reference adapter exercises scoped reads, stable IDs, family-period uniqueness, idempotency, allocation race rejection and rollback. The Node SQLite reference adapter adds file reopen/persistence, database uniqueness and foreign keys, transaction rollback and append-only trigger checks. Both remain test-only; neither qualifies production storage.
 
 ## Acceptance evidence
 
-A future SQLite implementation PR must attach exact-head CI, adapter contract results, migration dry-run, reconciliation report, restore rehearsal and independent review findings. Passing unit tests alone is insufficient for production qualification.
+A future production persistence decision must attach exact-head CI, cross-process concurrency and worker-isolation evidence, migration dry-run, backup/restore rehearsal, reconciliation report, crash-recovery evidence and independent review findings. Passing unit tests alone is insufficient for production qualification.

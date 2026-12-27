@@ -1,0 +1,45 @@
+# M3 SQLite candidate evaluation
+
+**Status:** Non-production evaluation only. No production database or persistence technology is selected.
+
+## Evaluation summary
+
+| Candidate | License / delivery | Relevant behavior | M3 conclusion |
+|---|---|---|---|
+| Node built-in node:sqlite | Bundled with the pinned Node runtime; no additional npm dependency or native addon | File-backed SQLite; foreign-key constraints and defensive mode can be enabled; busy timeout is configurable. Node 24.23.0 marks the API Stability 1.2 (release candidate), and DatabaseSync is synchronous. | Selected only for a test-only file-backed reference adapter. Not approved for production. |
+| sql.js | MIT; SQLite compiled to WebAssembly | The virtual database is held in memory; changes do not persist automatically. It imports and exports SQLite database files, which means persistence requires exporting the database image. | Suitable for browser/local/offline experiments, not selected for the server persistence adapter. |
+| @sqlite.org/sqlite-wasm | Apache-2.0 official SQLite Wasm package | Official package documentation says Node.js is supported only for in-memory databases without persistence. OPFS persistence is available in browser workers and requires cross-origin isolation headers. | Suitable for browser-local storage experiments, not selected for server persistence. |
+| better-sqlite3 / sqlite3 native addons | Third-party native bindings | Separate native addon/build chain and platform-specific deployment considerations. | Not selected; no native addon is introduced. |
+
+## Test-only adapter decision
+
+The test-only adapter uses Node 24.23.0's built-in node:sqlite API because it provides a file-backed SQLite implementation without adding an npm dependency or separate native addon. It is used only by Vitest integration tests and lives under infrastructure/testing.
+
+The adapter uses:
+- A single DatabaseSync connection and serialized transaction callbacks.
+- BEGIN IMMEDIATE, rollback on failure and savepoints around multi-row payment insertion.
+- WAL for file-backed tests and FULL synchronous mode.
+- Foreign-key constraints, defensive mode, a configurable busy timeout and extension loading left disabled.
+- STRICT tables, unique constraints, JSON payload validation and append-only triggers for policy, obligation, payment, allocation, receipt and audit records.
+- Synthetic fixtures and temporary database files that are deleted after tests.
+
+## Limitations and production blockers
+
+Node's v24.23.0 documentation labels node:sqlite Stability 1.2 (release candidate). DatabaseSync operations execute synchronously, so a production service must not run unbounded database work on the main HTTP event loop. The test adapter's one-connection serialization does not establish cross-process concurrency or safe multi-instance deployment.
+
+Before any production consideration, a separate design and independent review must establish:
+1. Worker/process isolation for synchronous database calls and a bounded request queue.
+2. Cross-process locking, busy timeout, WAL checkpoint and crash-recovery behavior.
+3. Schema migration, backup, restore and reconciliation procedures.
+4. File permissions, encryption-at-rest requirements, key custody and secure operational backups.
+5. Load limits, monitoring, failure handling and disaster-recovery objectives.
+6. Stable runtime API support and explicit owner/Committee approval.
+
+The current adapter is not imported by server routes, does not hold real family/financial data, and does not enable any production feature flag. It is a test harness, not a production database decision.
+
+## Source references
+
+- Node.js v24.23.0 SQLite API: https://nodejs.org/download/release/v24.23.0/docs/api/sqlite.html
+- sql.js README: https://github.com/sql-js/sql.js/
+- Official SQLite Wasm README: https://github.com/sqlite/sqlite-wasm
+- @sqlite.org/sqlite-wasm package metadata and license: https://www.npmjs.com/package/@sqlite.org/sqlite-wasm
