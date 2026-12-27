@@ -152,6 +152,10 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
         const updatePayment = database.prepare('UPDATE payments SET amount_paise = 1 WHERE payment_id = ?')
         expect(() => updatePayment.run('PAYMENT_SYNTH_001')).toThrow()
         updatePayment.close()
+
+        const updateFamily = database.prepare('UPDATE families SET resource_scope = ? WHERE family_id = ?')
+        expect(() => updateFamily.run('org:tampered', 'FAM_SYNTH_001')).toThrow()
+        updateFamily.close()
       } finally {
         database.close()
       }
