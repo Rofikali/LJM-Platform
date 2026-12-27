@@ -1,5 +1,7 @@
 # M0 remaining-work execution runbook
 
+**Historical status:** The owner reports M0-E01–E08 complete offline and formal M0 closure effective 2026-12-27. This runbook is retained as the evidence-collection method record; its former pending/blocked statements are superseded by the redacted closure attestation in `M0_CLOSURE_EVIDENCE_REGISTER.md`. No private evidence is stored here. Verified GOV-06 channels: `ljmcommitte@gmail.com`; Lokampur Jame Masjid Office, Lakhimpur, Assam 787031, Fridays post-Jumu'ah. M1 non-production foundation is authorized.
+
 **Status:** Execution guide only. No outstanding real-world evidence is represented as completed.
 **Resolution:** `LJM-RES-2026-12-26`
 **M0 status:** OPEN
