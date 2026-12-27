@@ -30,6 +30,31 @@ test('expense preview returns the required approval tier without posting a trans
   await expect(page.getByTestId('expense-result')).toContainText('Treasurer:APPROVE')
 })
 
+test('valid synthetic HOF payload is accepted without persistence', async ({ page }) => {
+  const response = await page.request.post('/api/demo/hof', { data: syntheticHof })
+  expect(response.status()).toBe(200)
+  const body = await response.json() as { persisted: boolean; familyId: string }
+  expect(body.persisted).toBe(false)
+  expect(body.familyId).toBe('HOF_SYNTH_001')
+})
+
+test('expense preview API returns Category A steps without persistence', async ({ page }) => {
+  const response = await page.request.post('/api/demo/expense', {
+    data: {
+      amountPaise: 300_000,
+      relatedCommitmentPaise: 300_000,
+      monthlyAggregatePaise: 300_000,
+      annualBudgetRemainingPaise: 10_000_000,
+      category: 'ROUTINE_UTILITY'
+    }
+  })
+  expect(response.status()).toBe(200)
+  const body = await response.json() as { persisted: boolean; tier: string; requiredApprovals: string[] }
+  expect(body.persisted).toBe(false)
+  expect(body.tier).toBe('A')
+  expect(body.requiredApprovals).toContain('Treasurer:APPROVE')
+})
+
 test('HOF endpoint rejects additional dependent-person fields', async ({ page }) => {
   const response = await page.request.post('/api/demo/hof', {
     data: { ...syntheticHof, dependent_names: ['Synthetic dependent'] }
