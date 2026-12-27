@@ -30,7 +30,7 @@ The approved grievance contact is `ljmcommitte@gmail.com`; physical grievance de
 - Restrict disputed content promptly while the request and authority are checked. Remove content from LJM-controlled active/public channels within 48 hours after a verified request, as adopted under GOV-07. Do not promise removal of third-party copies or caches.
 - Keep consent evidence and private subject details access-restricted; do not commit them or identifiable photographs to the public source repository.
 
-## 5. Grievance and privacy contact — GOV-06 ratified, channels unverified
+## 5. Grievance and privacy contact — GOV-06 ratified, channels owner-reported verified
 
 Resolution `LJM-RES-2026-12-26` designates the Committee Secretary as Grievance Officer. Acknowledge grievances within 3 working days and target resolution within 15 working days. These are adopted operational targets, not statutory deadline claims. If the Secretary is implicated or conflicted, route to the President or an independent Committee-designated person under the conflict procedure.
 
