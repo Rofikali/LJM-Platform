@@ -92,4 +92,46 @@ describe('expense approval tiers (integer paise)', () => {
     })
     expect(result.state).not.toBe('APPROVED')
   })
+  it('rejects approval events from a different resource scope', () => {
+    const result = evaluateExpenseApproval({
+      ...base,
+      amountPaise: 600_000,
+      relatedCommitmentPaise: 600_000,
+      monthlyAggregatePaise: 600_000,
+      approvals: [
+        { actorId: 'PRESIDENT-001', officeRole: 'President', action: 'APPROVE', resourceScope: 'family:FAM-OTHER' },
+        { actorId: 'TREASURER-001', officeRole: 'Treasurer', action: 'COUNTERSIGN', resourceScope: 'org:ljm' }
+      ]
+    })
+    expect(result.state).toBe('PENDING_APPROVAL')
+    expect(result.missing).toContain('President OR Secretary:APPROVE')
+  })
+
+  it('rejects the same actor acting as both Tier B approvers', () => {
+    const result = evaluateExpenseApproval({
+      ...base,
+      amountPaise: 600_000,
+      relatedCommitmentPaise: 600_000,
+      monthlyAggregatePaise: 600_000,
+      approvals: [
+        { actorId: 'DUAL-ROLE-001', officeRole: 'President', action: 'APPROVE', resourceScope: 'org:ljm' },
+        { actorId: 'DUAL-ROLE-001', officeRole: 'Treasurer', action: 'COUNTERSIGN', resourceScope: 'org:ljm' }
+      ]
+    })
+    expect(result.state).toBe('REJECTED')
+    expect(result.reason).toBe('SEPARATION_OF_DUTIES_VIOLATION')
+  })
+
+  it('rejects Category A when the annual budget remaining is insufficient', () => {
+    const result = evaluateExpenseApproval({
+      ...base,
+      amountPaise: 300_000,
+      relatedCommitmentPaise: 300_000,
+      monthlyAggregatePaise: 300_000,
+      annualBudgetRemainingPaise: 200_000
+    })
+    expect(result.state).toBe('REJECTED')
+    expect(result.reason).toBe('ANNUAL_BUDGET_EXCEEDED')
+  })
+
 })
