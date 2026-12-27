@@ -15,22 +15,32 @@ def fail(message: str) -> None:
     errors.append(message)
 
 
-# Validate the documentation index and all indexed paths.
+# Validate documentation index paths, numbering and uniqueness.
 index = ROOT / "docs" / "README.md"
 if not index.is_file():
     fail("Missing docs/README.md")
 else:
-    for number, line in enumerate(index.read_text(encoding="utf-8").splitlines(), 1):
-        match = re.match(r"^\s*\d+\.\s+(.+?)\s*$", line)
+    numbered: list[tuple[int, str, int]] = []
+    for line_no, line in enumerate(index.read_text(encoding="utf-8").splitlines(), 1):
+        match = re.match(r"^\s*(\d+)\.\s+(.+?)\s*$", line)
         if not match:
             continue
-        target = match.group(1).strip().strip("`")
+        number = int(match.group(1))
+        target = match.group(2).strip().strip("`")
+        numbered.append((number, target, line_no))
         candidate = ROOT / "docs" / target
         if not candidate.exists():
-            fail(f"docs/README.md:{number}: indexed path does not exist: {target}")
+            fail(f"docs/README.md:{line_no}: indexed path does not exist: {target}")
+    actual_numbers = [item[0] for item in numbered]
+    expected_numbers = list(range(1, len(numbered) + 1))
+    if actual_numbers != expected_numbers:
+        fail("docs/README.md: numbered entries must be consecutive and start at 1")
+    targets = [item[1] for item in numbered]
+    if len(targets) != len(set(targets)):
+        fail("docs/README.md: duplicate indexed target")
 
-# Validate UTF-8, final newline, and whitespace hygiene in tracked Markdown docs.
-for path in sorted((ROOT / "docs").rglob("*.md")) + [ROOT / "README.md", ROOT / "next.md"]:
+# Validate UTF-8, final newline, and whitespace hygiene in documentation.
+for path in sorted((ROOT / "docs").rglob("*.md")) + [ROOT / "README.md", ROOT / "next.md", ROOT / "AGENTS.md"]:
     if not path.is_file():
         continue
     try:
@@ -52,6 +62,8 @@ payments = (ROOT / "docs" / "PAYMENT_RULES.md").read_text(encoding="utf-8")
 reversals = (ROOT / "docs" / "REVERSAL_WORKFLOW.md").read_text(encoding="utf-8")
 retention = (ROOT / "docs" / "RETENTION_SCHEDULE.md").read_text(encoding="utf-8")
 permissions = (ROOT / "docs" / "M0_PERMISSION_MATRIX.md").read_text(encoding="utf-8")
+agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+privacy = (ROOT / "docs" / "PRIVACY.md").read_text(encoding="utf-8")
 retention_permission_row = next(
     (line for line in permissions.splitlines() if line.startswith("| Retention |")),
     "",
@@ -71,6 +83,10 @@ checks = {
     "M0 Retention permission row contains no delete grants": retention_permission_row.startswith("| Retention | data.retention.review |") and "data.delete.request" not in retention_permission_row and "data.delete.execute" not in retention_permission_row,
     "M0 explicitly prohibits hard-delete endpoints and destructive automation": "no hard-delete endpoint" in permissions.lower() and "automated deletion" in permissions.lower() and "contact-masking job" in permissions.lower() and "backup-expiry/rotation job" in permissions.lower(),
     "retention review permission is non-destructive": "data.retention.review" in retention_permission_row and "review-only" in retention_permission_row.lower(),
+    "agent contract prohibits all M0 disposition implementation": "no delete permissions" in agents.lower() and "no record-disposition implementation is permitted under m0" in agents.lower(),
+    "privacy policy prohibits delete, masking and expiry capabilities in M0": "no delete permission" in privacy.lower() and "no automated deletion" in privacy.lower() and "no office-holder title" in privacy.lower(),
+    "GOV-06 grievance designation is ratified, not pending": "gov-06 ratified" in privacy.lower() and "remain pending" not in privacy.lower(),
+    "conditional retention proposal is not executable": "not executable schedule" in retention.lower() and "no inferred deletion authority" in retention.lower(),
 }
 for description, passed in checks.items():
     if not passed:
@@ -83,4 +99,4 @@ if errors:
     sys.exit(1)
 
 print("Documentation validation passed.")
-print("Validated documentation index, Markdown hygiene, and core M0 policy invariants.")
+print("Validated documentation index, Markdown hygiene, and core M0 governance invariants.")
