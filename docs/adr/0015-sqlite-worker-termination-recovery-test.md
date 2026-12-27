@@ -1,6 +1,6 @@
 # ADR-0015: Worker-thread termination rollback test
 
-- Status: Proposed for test-only evaluation in PR #25; not production crash-recovery qualification
+- Status: Accepted and implemented for test-only evaluation in PR #25; exact-head CI #136/docs #180 and post-merge main CI #137/docs #181 passed. Not production crash-recovery qualification.
 - Date: 2026-12-27
 
 ## Context

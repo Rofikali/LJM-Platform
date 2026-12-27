@@ -1,8 +1,10 @@
+import { fork } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import process from 'node:process'
+import { fileURLToPath } from 'node:url'
 import { Worker } from 'node:worker_threads'
 import { describe, expect, it } from 'vitest'
 
@@ -94,6 +96,59 @@ function waitForWorkerMessage(
 function waitForWorkerExit(worker: Worker): Promise<number> {
   return new Promise((resolve) => {
     worker.once('exit', resolve)
+  })
+}
+
+function waitForChildMessage(
+  child: ReturnType<typeof fork>,
+  expectedType: string,
+  timeoutMs = 10_000
+): Promise<SqliteWorkerMessage> {
+  return new Promise((resolve, reject) => {
+    let timer: ReturnType<typeof setTimeout> | undefined
+    let onMessage: (message: SqliteWorkerMessage) => void = () => undefined
+    let onError: (error: Error) => void = () => undefined
+    let onExit: (code: number | null, signal: NodeJS.Signals | null) => void = () => undefined
+
+    const cleanup = () => {
+      if (timer) clearTimeout(timer)
+      child.off('message', onMessage)
+      child.off('error', onError)
+      child.off('exit', onExit)
+    }
+    onMessage = (message: SqliteWorkerMessage) => {
+      if (message.type === 'fatal') {
+        cleanup()
+        reject(new Error(message.error ?? 'SQLITE_CHILD_PROCESS_FAILED'))
+      } else if (message.type === expectedType) {
+        cleanup()
+        resolve(message)
+      }
+    }
+    onError = (error: Error) => {
+      cleanup()
+      reject(error)
+    }
+    onExit = (code, signal) => {
+      cleanup()
+      reject(new Error(`SQLITE_CHILD_EXITED_BEFORE_${expectedType}:${code ?? signal ?? 'unknown'}`))
+    }
+    timer = setTimeout(() => {
+      cleanup()
+      reject(new Error(`SQLITE_CHILD_TIMEOUT:${expectedType}`))
+    }, timeoutMs)
+    child.on('message', onMessage)
+    child.on('error', onError)
+    child.on('exit', onExit)
+  })
+}
+
+function waitForChildExit(child: ReturnType<typeof fork>): Promise<{
+  readonly code: number | null
+  readonly signal: NodeJS.Signals | null
+}> {
+  return new Promise((resolve) => {
+    child.once('exit', (code, signal) => resolve({ code, signal }))
   })
 }
 
@@ -531,6 +586,54 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
         Atomics.store(signal, 0, 1)
         Atomics.notify(signal, 0)
         await worker.terminate().catch(() => 0)
+      }
+    })
+  }, 20_000)
+
+  it.skipIf(process.platform === 'win32')('recovers SQLite after the owning OS process is killed during an uncommitted write', async () => {
+    await withTemporaryStore(async (seedStore, path) => {
+      await seedStore.runInTransaction(repositories => seedBase(repositories))
+      seedStore.close()
+
+      const child = fork(
+        fileURLToPath(new URL('../fixtures/m3-sqlite-process-crash.ts', import.meta.url)),
+        [path],
+        { execArgv: ['--import', 'tsx'], stdio: ['ignore', 'ignore', 'ignore', 'ipc'] }
+      )
+      const childExit = waitForChildExit(child)
+
+      try {
+        await waitForChildMessage(child, 'ready')
+        await waitForChildMessage(child, 'transaction-held')
+        expect(child.kill('SIGKILL')).toBe(true)
+        expect(await childExit).toEqual({ code: null, signal: 'SIGKILL' })
+
+        const recovered = new SqliteTransactionalStore(path, 1_000)
+        try {
+          expect(recovered.countsForTests()).toMatchObject({
+            families: 1,
+            policies: 1,
+            obligations: 1,
+            payments: 0,
+            receipts: 0,
+            auditEvents: 0
+          })
+
+          const verification = new DatabaseSync(path, {
+            enableForeignKeyConstraints: true,
+            defensive: true
+          })
+          try {
+            expect(verification.prepare('PRAGMA integrity_check').get()).toMatchObject({ integrity_check: 'ok' })
+            expect(verification.prepare('PRAGMA foreign_key_check').all()).toHaveLength(0)
+          } finally {
+            verification.close()
+          }
+        } finally {
+          recovered.close()
+        }
+      } finally {
+        if (child.exitCode === null && child.signalCode === null) child.kill('SIGKILL')
       }
     })
   }, 20_000)

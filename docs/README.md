@@ -56,10 +56,11 @@ Read in order:
 53. adr/0013-node-sqlite-test-adapter.md
 54. adr/0014-node-sqlite-test-backup.md
 55. adr/0015-sqlite-worker-termination-recovery-test.md
+56. adr/0016-sqlite-process-termination-recovery-test.md
 
 Status terms: Proposed, Accepted, Implemented, Blocked, Not started. Documentation never implies implementation; implemented claims require code, tests, CI or operational evidence.
 
-The Committee ratification record and decision register document GOV-01–GOV-09 adopted under LJM-RES-2026-12-26. The owner reports M0-E01–E08 complete offline and M0 formal closure effective 2026-12-27. The public repository contains redacted status only; source evidence remains offline. M1 is a non-production engineering foundation. M2 is identity architecture and pure policy evaluation; it does not activate staff accounts or authentication. M3 design/runtime contracts and the test-only Node SQLite adapters are merged through PRs #21–#24. PR #25 adds a worker-thread termination test. Strict runtime schemas, repository ports, worker-thread contention and snapshot/restore harnesses are covered by CI. No production database, server write API or live financial operation is implemented.
+The Committee ratification record and decision register document GOV-01–GOV-09 adopted under LJM-RES-2026-12-26. The owner reports M0-E01–E08 complete offline and M0 formal closure effective 2026-12-27. The public repository contains redacted status only; source evidence remains offline. M1 is a non-production engineering foundation. M2 is identity architecture and pure policy evaluation; it does not activate staff accounts or authentication. M3 design/runtime contracts and test-only Node SQLite adapters are merged through PRs #21–#25. PR #25 worker-thread termination rollback/reopen passed exact-head and post-merge CI/docs checks. PR #26 adds an OS-process SIGKILL recovery test. Strict runtime schemas, repository ports, worker-thread contention and snapshot/restore harnesses are covered by CI. No production database, server write API or live financial operation is implemented.
 
 ## Documentation validation
 
