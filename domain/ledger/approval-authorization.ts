@@ -46,7 +46,8 @@ export function createAuthorizedExpenseApproval(
   return Object.freeze({
     actorId: principal.accountId,
     officeRole,
-    action
+    action,
+    resourceScope
   })
 }
 
