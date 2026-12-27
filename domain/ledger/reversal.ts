@@ -32,9 +32,11 @@ export function createApprovedReversal(input: ReversalInput): ReversalResult {
   }
   if (input.amountPaise > input.original.amountPaise) return { success: false, reason: 'REVERSAL_EXCEEDS_ORIGINAL' }
   if (!hasOfficeRole(input.recorder, 'Treasurer')) return { success: false, reason: 'RECORDER_MUST_BE_TREASURER' }
+  if (input.recorder.accountCategory !== 'TREASURER' && input.recorder.accountCategory !== 'PERMISSIONED_OPERATOR') return { success: false, reason: 'RECORDER_ACCOUNT_CATEGORY_NOT_ELIGIBLE' }
   if (!hasOfficeRole(input.approver, 'President') && !hasOfficeRole(input.approver, 'Secretary')) {
     return { success: false, reason: 'APPROVER_MUST_BE_PRESIDENT_OR_SECRETARY' }
   }
+  if (input.approver.accountCategory !== 'PERMISSIONED_OPERATOR') return { success: false, reason: 'APPROVER_ACCOUNT_CATEGORY_NOT_ELIGIBLE' }
   if (!assertNotSelfApproval(input.requesterId, input.approver.accountId)) {
     return { success: false, reason: 'SELF_APPROVAL_PROHIBITED' }
   }
