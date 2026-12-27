@@ -18,7 +18,7 @@ This document describes the implemented repository layout. Future directories ap
     │   ├── payments/
     │   └── receipts/
     ├── infrastructure/
-    │   └── testing/             # test-only in-memory transaction reference adapter
+    │   └── testing/             # test-only in-memory and Node SQLite reference adapters
     ├── server/
     │   ├── api/
     │   ├── config/
@@ -46,7 +46,7 @@ This document describes the implemented repository layout. Future directories ap
 - server/: HTTP adapters, session resolution, CSRF and authorization enforcement. No M3 repository write API is currently connected.
 - domain/: framework-independent family, contribution, payment, receipt, audit and authorization invariants.
 - application/ports/: inward-facing repository and transaction contracts; no infrastructure implementation.
-- infrastructure/testing/: process-local, non-durable reference adapter used only by contract tests. It is not production storage and must not be wired into production runtime.
+- infrastructure/testing/: process-local in-memory and file-backed Node SQLite reference adapters used only by contract tests. They are not production storage and must not be wired into production runtime.
 - tests/: synthetic fixtures and domain/repository contract tests.
 - docs/adr/: material decisions and supersession.
 

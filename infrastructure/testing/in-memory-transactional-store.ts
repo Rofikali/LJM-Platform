@@ -8,6 +8,7 @@ import type { PaymentRecord } from '../../domain/payments/model'
 import { validatePaymentRecord } from '../../domain/payments/model'
 import type { ReceiptRecord } from '../../domain/receipts/model'
 import { validateReceiptRecord } from '../../domain/receipts/model'
+import { RepositoryConflictError } from '../../application/ports/repository-errors'
 import type {
   AuditEventRepository,
   ContributionPolicyRepository,
@@ -20,13 +21,6 @@ import type {
   TransactionRepositories
 } from '../../application/ports/repositories'
 
-export class RepositoryConflictError extends Error {
-  constructor(readonly code: string) {
-    super(code)
-    this.name = 'RepositoryConflictError'
-  }
-}
-
 interface StoreState {
   families: Map<string, FamilyRecord>
   policies: Map<string, ContributionPolicy>
@@ -38,6 +32,8 @@ interface StoreState {
   obligationKeys: Set<string>
   receiptNumbers: Set<string>
 }
+
+export { RepositoryConflictError }
 
 function cloneFamily(record: FamilyRecord): FamilyRecord {
   return { ...record, hof: { ...record.hof } }

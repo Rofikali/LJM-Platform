@@ -1,6 +1,6 @@
 # M3 runtime domain and repository contracts
 
-**Status:** Initial implementation slice merged through PR #21. Exact-head CI #114 and post-merge main CI #115 passed. All test data is synthetic. The implementation is not a production data service.
+**Status:** Runtime contract slice merged through PR #21. A non-production file-backed Node SQLite reference adapter is being contract-tested in a separate M3 slice. All test data is synthetic. Neither adapter is a production data service.
 
 ## Implemented runtime schemas
 
@@ -31,9 +31,15 @@ The infrastructure/testing adapter is intentionally process-local and non-durabl
 
 This adapter exists to test port semantics. It is not safe for multiple instances, has no durability, backup, encryption or recovery, and is not connected to Nuxt server routes. It must never be used as production persistence.
 
+## Test-only SQLite reference adapter
+
+A second test adapter uses Node's built-in node:sqlite API against a temporary file. It exercises file reopen/persistence, foreign-key constraints, unique constraints, idempotency, allocation limits, transaction rollback, transaction-handle expiry and database triggers that reject update/delete attempts against immutable ledger/audit/receipt records. It uses one synchronous connection with serialized transactions, WAL for file-backed tests, FULL synchronous mode, a busy timeout, foreign-key enforcement, defensive mode and extension loading left disabled.
+
+The adapter is not wired into Nuxt server routes. Node 24.23.0 documents node:sqlite as Stability 1.2 (release candidate), and DatabaseSync operations are synchronous. This creates an event-loop blocking concern and prevents treating the adapter as a production-ready service. It is limited to isolated tests and does not establish cross-process concurrency, worker isolation, backup/restore, crash recovery or production filesystem guarantees.
+
 ## Explicitly not implemented
 
-- SQLite or any other durable database adapter.
+- A production durable database adapter or production database selection.
 - Production authentication, staff sessions, account provisioning or production permission grants.
 - Server-side payment, receipt issuance, expense or family write APIs.
 - Live payment execution, bank/UPI integration or production data import.
@@ -43,9 +49,9 @@ This adapter exists to test port semantics. It is not safe for multiple instance
 
 ## Remaining M3 gates
 
-1. Evaluate and qualify a SQLite adapter in a separate non-production implementation slice, including transaction, uniqueness, idempotency, concurrency and fault-injection contracts.
-2. Prove durable backup/restore and reconciliation behavior before production qualification.
+1. Complete Node SQLite qualification for worker isolation, cross-process locking and API-stability strategy.
+2. Prove durable backup/restore, crash recovery, migration and reconciliation behavior before any production qualification.
 3. Obtain independent application-security review of M1/M2/M3 and remediate findings.
 4. Obtain explicit owner/Committee authorization before any production identity, storage, real records or live financial write path.
 
-The test-only adapter and passing unit tests do not constitute production qualification or an independent security audit.
+Neither test adapter nor passing unit/integration tests constitute production qualification or an independent security audit.
