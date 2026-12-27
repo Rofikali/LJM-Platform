@@ -71,6 +71,8 @@ product = (ROOT / "docs" / "PRODUCT_SPEC.md").read_text(encoding="utf-8")
 m1_plan = (ROOT / "docs" / "M1_FOUNDATION_PLAN.md").read_text(encoding="utf-8")
 owner_history = (ROOT / "docs" / "M0_OWNER_DECISIONS_FOLLOWUP.md").read_text(encoding="utf-8")
 old_policy = (ROOT / "docs" / "M0_GOVERNANCE_OPERATIONS_POLICY_DRAFT.md").read_text(encoding="utf-8")
+data_model = (ROOT / "docs" / "DATA_MODEL.md").read_text(encoding="utf-8")
+api_spec = (ROOT / "docs" / "API_SPEC.md").read_text(encoding="utf-8")
 retention_permission_row = next(
     (line for line in permissions.splitlines() if line.startswith("| Retention |")),
     "",
@@ -106,6 +108,10 @@ checks = {
     "product specification reflects ratified tiered expense authority": "treasurer may independently approve" in product.lower() and "only secretary and president may authorize organizational expenses" not in product.lower(),
     "product specification prohibits M0 disposition capability": "no delete permission" in product.lower() and "backup-expiry/rotation job may be implemented or enabled" in product.lower(),
     "M1 plan remains gated until formal M0 closure": "status: gated" in m1_plan.lower() and "m1 cannot proceed while m0 remains open" in m1_plan.lower() and "m1 may proceed as non-production" not in m1_plan.lower(),
+    "data model matches ratified tiered expense authority": "treasurer may independently approve category a" in data_model.lower() and "president and secretary jointly approve the upper tier" in data_model.lower(),
+    "data model contains no M0 deletion instruction": "no delete permission" in data_model.lower() and "instruction is required for deletion" not in data_model.lower(),
+    "API spec exposes no M0 deletion endpoint or instruction": "no record-disposition or deletion-instruction endpoint is permitted under m0" in api_spec.lower() and "deletion instruction" not in api_spec.lower().replace("no record-disposition or deletion-instruction endpoint is permitted under m0", ""),
+    "API spec requires server-side authority and permission checks": "every mutation must enforce" in api_spec.lower() and "client-supplied role names" in api_spec.lower(),
 }
 for description, passed in checks.items():
     if not passed:
