@@ -4,7 +4,7 @@ The Committee ratified the strict HOF whitelist under GOV-08: `hof_full_name`, `
 
 # M0 minimum data fields specification
 
-**Status:** Ratified family-centric field baseline; production collection is not authorized. The initial registry is not a person-by-person roster.
+**Status:** Ratified family-centric field baseline; M0-E06 field-necessity/privacy acceptance is owner-reported COMPLETE (2026-12-27). Production collection remains separately gated. The initial registry is not a person-by-person roster.
 
 ## 1. Data design principles
 
@@ -70,7 +70,7 @@ Public endpoints use explicit allowlisted projections. Never serialize internal 
 
 Retain records by default. Corrections preserve prior values and append an audit event; financial corrections use linked reversal/adjustment entries.
 
-Under M0, no delete permission, hard-delete endpoint, destructive migration, deletion UI, automated deletion/expiry, contact-masking job, export purge or backup-expiry/rotation job may be implemented or enabled. No office-holder title or general organizational authority creates technical disposition permission. `data.retention.review` is read-only and non-destructive.
+M0 closure does not grant disposition authority. M1 prohibits delete permission, hard-delete endpoint, destructive migration, deletion UI, automated deletion/expiry, contact-masking job, export purge or backup-expiry/rotation job. No office-holder title or general organizational authority creates technical disposition permission. `data.retention.review` is read-only and non-destructive.
 
 Any future disposition proposal requires accepted qualified CA/legal review, a category-specific Committee-approved schedule, legal-hold and dependency controls, independent security review, recovery testing and separate later-phase authorization. See `RETENTION_SCHEDULE.md`.
 
