@@ -1,61 +1,57 @@
 # Durable checkpoint — LJM Platform
 
-Updated: 2026-12-26 — Phase B governance reconciliation committed to PR #15 branch; M0 formal closure remains open.
+Updated: 2026-12-27 — M0 closure evidence package added to PR #15; M0 remains OPEN.
 
 ## Repository and PR
 
-Repository: https://github.com/Rofikali/LJM-Platform
-Default branch: main
-M0 governance branch: docs/m0-governance-policy-ratification-draft
+Repository: https://github.com/Rofikali/LJM-Platform  
+Default branch: main  
+M0 governance branch: docs/m0-governance-policy-ratification-draft  
 PR #15: https://github.com/Rofikali/LJM-Platform/pull/15
 
-PR #15 contains the M0 governance/rule documentation. Phase B updates record Committee resolution `LJM-RES-2026-12-26`, effective 2026-12-26, and explicit owner confirmations. Do not merge until required CI, review and governance gates pass. No permission grant or production feature is activated by this documentation update.
+PR #15 contains the Phase B Committee ratification reconciliation and the documentation-only M0 closure evidence package. Keep the PR open, Ready for review and unmerged until independent review and repository gates are satisfied. No permission grant, production feature or M1 implementation is activated by these documents.
 
-## Ratification evidence (redacted)
+## Ratification baseline
 
-- Owner reports signed original resolution, attendance and private minutes are stored in the restricted offline Masjid register and excluded from GitHub.
-- Resolution/effective date: 2026-12-26.
-- Quorum: owner reports satisfied; 150 present. Exact Executive Committee denominator and vote tally remain private; public summary states adoption by majority.
-- All nine GOV decisions are adopted. The detailed hybrid expense matrix and standard reversal Option 1 owner confirmation control over less-specific proposal wording.
+Committee resolution: `LJM-RES-2026-12-26`, effective 2026-12-26. Owner reports signed original resolution, attendance and private minutes are held in the restricted offline register. Public repository uses only redacted decision summaries and role IDs. GOV-01 through GOV-09 and owner-confirmed expense/reversal rules are documented in `docs/M0_DECISION_REGISTER.md` and the ratification record.
 
-## Adopted governance decisions
+## M0 closure package added
 
-1. **GOV-01/GOV-02 — Expense authority:** Category A routine/utilities ≤₹5,000 aggregate/month within Committee-approved annual budget: Treasurer may independently approve. ₹5,001–₹10,000: President OR Secretary approval plus Treasurer countersign. ₹10,001–₹25,000: joint President AND Secretary approval plus Treasurer verification. Above ₹25,000: formal Committee resolution. No invoice/commitment splitting. Conflict-of-interest prohibition applies to all roles.
-2. **GOV-03 — Delegation:** Role IDs only: President, Secretary, Treasurer, Data_Tech_Steward, Audit_SubCommittee (two read-only members). Treasurer records contributions/expenses, approves Category A only, executes separately approved original-source refunds within 7 working days; no unilateral approval above ₹5,000, emergency override or own reversal. No Auditor login category/shared account/automatic grant.
-3. **GOV-04 — Committee procedure:** 7-day regular notice; 24-hour emergency notice; quorum ≥50%+1 of total Executive Committee membership; simple majority of members present; President casting vote on tie; minutes drafted within 48 hours and confirmed next meeting.
-4. **GOV-05 — Reversals/refunds/emergency:** append-only linked REVERSAL/ADJUSTMENT; separate approval by President OR Secretary, no self-approval; Treasurer records adjustment and may execute approved refund to original source within 7 working days. Emergency expense ≤₹25,000 per incident jointly authorized by President+Secretary, logged within 24 hours as EMERGENCY_OVERRIDE and submitted to next Committee meeting for ratification.
-5. **GOV-06 — Grievance:** Secretary is Grievance Officer; 3-working-day acknowledgement and 15-working-day resolution target; official email not published/used until mailbox ownership, access, monitoring and recovery verified; physical desk custody/privacy verification required.
-6. **GOV-07 — Photos:** no photos for HOF/contributions; explicit written/recorded consent for identifiable event/directory photos; remove from LJM-controlled channels within 48 hours after verified request; no third-party cache/copy guarantee.
-7. **GOV-08 — HOF:** strict whitelist `hof_full_name`, `family_id`, `ward_or_para`, `primary_phone`, integer `family_member_count`, `contribution_category`; two Mahalla/Ward reps verify onboarding jurisdiction/uniqueness and annual pre-Ramadan count; Secretary/President final verifier; no dependent roster.
-8. **GOV-09 — Retention:** 8 financial years ledger baseline; inactive/archived HOF contact masking after 2 years from archival; encrypted daily backups 30 days, monthly 12 months, annual audited snapshot 8 years. All subject to qualified Indian CA/legal review; eight years is not a universal legal claim. Automated record deletion, contact masking and backup expiry remain DISABLED.
+- `docs/M0_CLOSURE_EVIDENCE_REGISTER.md` — master evidence IDs, owners, acceptance authority, status vocabulary, required package contents and formal closure checklist.
+- `docs/M0_CA_LEGAL_REVIEW_TEMPLATES.md` — separate CA and legal memorandum templates, record-category questions, consolidated retention matrix and automation hold.
+- `docs/M0_HOF_PRIVACY_ASSESSMENT.md` — field-by-field necessity/classification/access review, verification workflow, public boundary and production-readiness checklist.
+- `docs/M0_GRIEVANCE_OPERATIONS_SOP.md` — email/physical-channel verification gates, intake, conflict routing, confidentiality, service targets and activation checklist.
+- `docs/M0_SECURITY_ASSURANCE_PLAN.md` — threat model, security control design, 24-test verification matrix, independent review criteria and release gates.
+- `docs/README.md` — updated ordered index.
 
-## Phase B files updated
+These are templates, process definitions and acceptance criteria only. They do not claim that professional advice, channel verification, privacy assessment, security testing or independent acceptance has occurred.
 
-- `docs/M0_DECISION_REGISTER.md` — adopted GOV-01…GOV-09, owner confirmations and open closure gates.
-- `docs/M0_COMMITTEE_RATIFICATION_DECISION_WORKSHEET.md` — converted to redacted adopted decision record.
-- `docs/COMMITTEE_RATIFICATION_SHEET.md` — redacted adoption record; no PII.
-- `docs/M0_PERMISSION_MATRIX.md` — ratified authority policy, no technical grants.
-- `docs/EXPENSE_WORKFLOW.md`, `docs/REVERSAL_WORKFLOW.md` — detailed tiered expense and reversal/refund rules.
-- `docs/RETENTION_SCHEDULE.md` — conditional GOV-09 schedule; destructive automation disabled.
-- `docs/COMMITTEE_DECISION_PROTOCOL.md` — adopted committee procedure.
-- `docs/PRIVACY.md`, `docs/PUBLIC_MEDIA_STANDARD.md`, `docs/M0_DATA_FIELDS_SPEC.md` — authoritative overlays for grievance, media and HOF.
-- `AGENTS.md`, `README.md`, `docs/README.md` — policy/status cross-references.
+## M0 status — OPEN
 
-## M0 closure — OPEN (not complete)
+The following remain unverified/unaccepted and block formal closure:
 
-Committee ratification and owner confirmations are complete. Formal M0 closure is still blocked by:
-1. Qualified Indian CA/legal review of GOV-09, including category-specific periods, legal holds, HOF masking and backup expiry.
-2. Private appointment/delegation register verification: appointment instruments, terms, grantors, exact permission keys/resource scopes, review and revocation.
-3. Verification of the designated grievance mailbox ownership/access/monitoring/recovery and physical desk custody/privacy.
-4. HOF field necessity, classification, privacy notice and access review before production collection.
-5. Technical-control evidence and security review before M1.
+1. Qualified Indian CA review and qualified Indian legal review of GOV-09, including category-specific retention, start events, legal holds, HOF masking and backup expiry.
+2. Restricted appointment/delegation register verification, including appointment instruments, terms, grantor, exact permission keys/resource scopes, conflicts, review and revocation.
+3. Official grievance mailbox ownership/access/MFA/recovery/monitoring and physical desk custody/privacy verification.
+4. HOF field necessity, especially the meaning and sensitivity implications of `contribution_category`, field-level access, notice, correction and retention.
+5. Technical security-control evidence and independent review against a specific build/environment.
+6. Formal Committee M0 closure decision after all required evidence is accepted.
 
-No automatic deletion, contact masking or backup expiry. No hard-delete endpoints. No live payments, gateways, production flags, real HOF data or elevated RBAC grants. Synthetic fixtures only.
+## Safety invariants
 
-## PR #15 / CI
+- No real HOF/member data, private names, phone numbers, signatures, attendance, minutes, appointment instruments, complaint content or private mailbox address in GitHub.
+- Synthetic fixtures only.
+- No public family roster, member portal, public self-registration or individual payment status.
+- No application permissions enabled by policy documents or job titles.
+- No hard-delete endpoints, automated deletion, contact masking or backup expiry.
+- No live payment gateway or payment execution.
+- No production deployment/flags.
+- M1/Phase C remains gated pending formal M0 closure and explicit authorization.
 
-PR #15 is marked Ready for review, open and unmerged. The latest successful Documentation validation run is recorded in the PR body and GitHub Actions. Re-check CI against the current head before merging; any subsequent commit requires a fresh validation run. Do not claim M0 complete.
+## PR and validation
 
-## Phase C / M1 gate
+The prior Phase B validation run #69 applied to its then-current head only. The new documentation commits require fresh CI on the current PR head. Do not reuse the earlier green result as evidence for this new head. Confirm every required workflow completes successfully and review the final diff before merge.
 
-Phase C is **not yet authorized to start**. After M0 formal closure is evidenced, begin the non-production M1 foundation: Nuxt 4, Vue 3, strict TypeScript, Tailwind, Nitro, exact pnpm version/frozen lockfile, modular monolith, server-side authorization, strict HOF whitelist, append-only ledger, Vitest and Playwright synthetic fixtures. No production flags, live payment gateways, hard-delete endpoints or automated backup expiry.
+## Next authorized work
+
+Collect the real-world evidence privately, obtain qualified professional reviews, complete the HOF and grievance readiness checks, and commission independent technical assurance. Update this register only from inspected evidence. Once every gate is accepted, submit a separate formal M0 closure decision for Committee approval. Do not begin M1 before that decision.
