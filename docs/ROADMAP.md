@@ -50,4 +50,4 @@ Work: transactional storage qualification; threat model; independent security te
 Acceptance: all gates pass; no unresolved critical/high issue; tested restore and rollback; explicit human owner go/no-go. No automatic deployment/release from docs PR.
 
 ## Dependency order
-M0 (CLOSED) → M1 (COMPLETE) → M2 (BASELINE MERGED) → M3 (DESIGN SUBMISSION) → M4 (approved authentication implementation) → M5–M8 (application capabilities) → M9 (production qualification). Security and privacy are continuous gates, not final-phase-only.
+M0 (CLOSED) → M1 (COMPLETE) → M2 (BASELINE MERGED) → M3 (RUNTIME CONTRACTS + TEST ADAPTERS MERGED; production persistence gated) → M4 (approved authentication implementation) → M5–M8 (application capabilities) → M9 (production qualification). Security and privacy are continuous gates, not final-phase-only.
