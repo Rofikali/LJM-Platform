@@ -19,7 +19,7 @@ All must pass on the exact proposed M1 PR head. Historical runs validate their r
 - [x] Nuxt/Nitro production build succeeds (Run #74; build artifact is not deployed).
 - [x] No-delete route/source invariant passes (Vitest, Run #74).
 - [x] All five safety flags are false and startup fails closed if overridden (Vitest + Playwright exact-value check, Run #74).
-- [x] Exact-head CI for clean PR #17 complete (Run #86 on `ef8e75200ff5b8d7a4a46bca350d923220e5b6fd`).
+- [x] Exact-head CI for clean PR #17 complete (Run #87 on `ef8e75200ff5b8d7a4a46bca350d923220e5b6fd`).
 - [ ] Independent code review complete (review remains outstanding).
 - [ ] Independent secret/privacy review complete; repository changes use synthetic fixtures only.
 
@@ -41,6 +41,6 @@ No deployment workflow or production credentials are configured in M1.
 
 - Run #82: https://github.com/Rofikali/LJM-Platform/actions/runs/52080113447 — SUCCESS on previous source branch commit `73e7f9616d509bd02c7efd054ac355ff2d3f0eb9`.
 - Run #83: https://github.com/Rofikali/LJM-Platform/actions/runs/52080326143 — SUCCESS on previous source branch commit `b84c50aa7e2656b20afd50645a4cf247beb7071e`. All steps passed: frozen install, lint, strict typecheck, Vitest, Nuxt/Nitro build, Playwright Chromium installation and non-production browser smoke tests.
-- Clean replacement branch: `feat/m1-foundation-clean`; Run #86 passed on exact PR #17 head `ef8e75200ff5b8d7a4a46bca350d923220e5b6fd`. Documentation validation Run #131 also passed on that head. The checkpoint update that records these results requires a fresh CI run on the new documentation-only head.
-- PR #17: https://github.com/Rofikali/LJM-Platform/pull/17 — DRAFT, unmerged; branch rebuilt directly on main, 0 commits behind main. Exact-head CI and documentation validation passed before this checkpoint-only update. Independent review remains outstanding.
+- Clean replacement branch: `feat/m1-foundation-clean`; Run #87 passed on exact PR #17 head `ef8e75200ff5b8d7a4a46bca350d923220e5b6fd`. Documentation validation Run #131 also passed on that head. The latest checkpoint-only documentation correction requires a fresh CI run on the new documentation-only head.
+- PR #17: https://github.com/Rofikali/LJM-Platform/pull/17 — DRAFT, unmerged; branch rebuilt directly on main, 0 commits behind main. Prior exact-head CI and documentation validation passed before this checkpoint-only correction. Independent review remains outstanding.
 - PR #16: https://github.com/Rofikali/LJM-Platform/pull/16 — historical draft only; not the merge target.
