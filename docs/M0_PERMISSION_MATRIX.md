@@ -45,10 +45,12 @@ Permission keys are stable identifiers. Implementation may refine naming only th
 | Audit | audit.read, audit.export | Audit export restricted |
 | Governance decisions | governance.decisions.read, governance.decisions.record, governance.decisions.attachEvidence, governance.decisions.verify | Recorder/verifier assignments remain to be designated |
 | Settings | settings.read, settings.manage, backups.manage | Admin boundary |
-| Retention | data.retention.review, data.delete.request, data.delete.execute | Requires Committee/Secretary/President instruction and legal-hold checks |
+| Retention | data.retention.review | Review-only; no record deletion, contact masking or backup-expiry permission |
 | Media | media.read, media.submit, media.approve, media.publish, media.remove | Consent and publication scope |
 
 Cheque-related permissions do not exist. No cheque prepare/sign/deposit/clearing/reconciliation feature is to be built.
+
+**M0 destructive-operation prohibition:** No `data.delete.request` or `data.delete.execute` permission exists in this baseline. Do not add or grant either key. No hard-delete endpoint, destructive migration, record-deletion UI, automated deletion, contact-masking job or backup-expiry/rotation job may be implemented or activated under M0. `data.retention.review` is non-destructive review only. Any future disposition capability requires completed CA/legal review, a category-specific approved retention matrix, legal-hold controls, independent security review, a separate Committee decision and a separately authorized implementation phase.
 
 ## 3. Proposed role templates (not automatic grants)
 
@@ -108,7 +110,7 @@ Deny by default. Never trust client-supplied role, permission, actor ID, family 
 
 ## 8. Audit events
 
-Record grant creation/change/revocation, authentication and session security events, sensitive reads/exports, family/HOF changes, contribution/payment/expense mutations, approvals/rejections, receipt issue/correction/void, Committee/team/person decision references, media publication/removal, retention review and deletion. Do not log passwords, OTPs, UPI PINs, secrets or unnecessary personal data.
+Record grant creation/change/revocation, authentication and session security events, sensitive reads/exports, family/HOF changes, contribution/payment/expense mutations, approvals/rejections, receipt issue/correction/void, Committee/team/person decision references, media publication/removal, retention review and any future separately authorized disposition event. Do not log passwords, OTPs, UPI PINs, secrets or unnecessary personal data.
 
 ## 9. M0 completion evidence
 
@@ -117,7 +119,6 @@ Record grant creation/change/revocation, authentication and session security eve
 - Approved separation-of-duty and Whole-Committee-reserved action list.
 - Approved numeric thresholds only where the organization has formally decided them.
 - Security tests proving server-side enforcement and denial by default.
-
 
 ## 10. Proposed operational assignments — not yet permission grants
 
