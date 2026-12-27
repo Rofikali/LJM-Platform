@@ -1,7 +1,7 @@
 # M0 grievance operations SOP
 
-**Status:** Operational design; channels are NOT VERIFIED and must not be published or activated yet.  
-**Owner:** Secretary — designated Grievance Officer under GOV-06.  
+**Status:** Operational design; channels are NOT VERIFIED and must not be published or activated yet.
+**Owner:** Secretary — designated Grievance Officer under GOV-06.
 **Escalation:** President or an independent Committee-designated person if the Secretary is implicated or conflicted.
 
 ## 1. Service standard
