@@ -1,4 +1,4 @@
-import { SAFETY_FLAGS } from '../../config/safety'
+import { SAFETY_FLAGS } from '../config/safety'
 
 export default defineEventHandler(() => ({
   status: 'ok',
