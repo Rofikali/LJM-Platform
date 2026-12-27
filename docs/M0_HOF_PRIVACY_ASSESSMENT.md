@@ -2,7 +2,7 @@
 
 **Status:** M0-E06 field-necessity/privacy acceptance is owner-reported COMPLETE (2026-12-27). Production collection remains separately gated; this assessment does not authorize data import.
 **Decision reference:** GOV-08, `LJM-RES-2026-12-26`
-**Data rule:** Synthetic fixtures only until this assessment is completed and accepted.
+**Data rule:** M0-E06 acceptance is owner-reported complete; synthetic fixtures only until separate production release gates pass.
 
 ## 1. Purpose and boundaries
 
