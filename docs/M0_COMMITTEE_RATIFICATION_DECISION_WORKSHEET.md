@@ -2,7 +2,7 @@
 
 **Organization:** Lokampur Jame Masjid (LJM)
 **System:** Family Contribution & Administration Platform
-**Status:** RATIFIED — 2026-12-26 (GOV-09 remains subject to qualified Indian CA/legal review)
+**Status:** RATIFIED — 2026-12-26. Owner reports GOV-09 CA/legal reviews complete on 2026-12-27; contact masking and backup expiry remain disabled pending separate pre-production release review.
 **Resolution ID:** `LJM-RES-2026-12-26`
 **Resolution/effective date:** 2026-12-26
 **Quorum evidence:** Owner reports quorum satisfied; 150 members present. Exact eligible Executive Committee denominator, attendance and vote tally remain in the restricted offline register.
