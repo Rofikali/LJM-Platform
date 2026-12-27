@@ -350,7 +350,8 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
         await holderCommitted
         const result = await contenderResult
         expect(result.error).toBe('OBLIGATION_ALLOCATION_EXCEEDS_REMAINING_DUE')
-        await Promise.all([holderExit, contenderExit])
+        const exitCodes = await Promise.all([holderExit, contenderExit])
+        expect(exitCodes).toEqual([0, 0])
 
         const reopened = new SqliteTransactionalStore(path)
         try {
