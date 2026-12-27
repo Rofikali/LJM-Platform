@@ -502,13 +502,15 @@ function createRepositories(database: DatabaseSyncInstance, assertActive: () => 
  * one synchronous connection and serialized transactions. It is test-only.
  */
 export class SqliteTransactionalStore implements TransactionManager {
-  private readonly database: DatabaseSyncInstanceInstance
+  readonly path: string
+  private readonly database: DatabaseSyncInstance
   private queue: Promise<void> = Promise.resolve()
   private pendingTransactions = 0
   private closed = false
 
-  constructor(readonly path: string, busyTimeoutMs = 5_000) {
+  constructor(path: string, busyTimeoutMs = 5_000) {
     if (!path.trim()) throw new TypeError('DATABASE_PATH_REQUIRED')
+    this.path = path
     if (!Number.isInteger(busyTimeoutMs) || busyTimeoutMs < 0 || busyTimeoutMs > 30_000) {
       throw new RangeError('BUSY_TIMEOUT_OUT_OF_RANGE')
     }
