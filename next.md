@@ -33,7 +33,7 @@ The repository contains redacted owner-reported statuses only. Signed opinions, 
 ## M1 engineering foundation
 
 **Branch:** feat/m1-engineering-foundation  
-**M1 source verification:** Run #80 passed on PR #16 head `80795c645724a4c8428e2b4f09b796f300ccfae8`; final documentation checkpoint changes follow and will receive a new CI run.  
+**M1 source verification:** Run #82 passed on exact PR #16 head `73e7f9616d509bd02c7efd054ac355ff2d3f0eb9`.  
 **Technology pins:** Nuxt 4.3.0, Vue 3.5.27, TypeScript 5.9.3 strict, Tailwind CSS 4.1.18, Nitro node-server, Node 24.23.0, pnpm 9.12.0, Vitest 1.6.1, Playwright 1.58.1. Frozen pnpm lockfile committed.
 
 ### Implemented scaffold
@@ -57,8 +57,8 @@ The repository contains redacted owner-reported statuses only. Signed opinions, 
 - M1 run #54 failed at Node setup because pnpm caching was configured before pnpm installation; cache prerequisite removed.
 - M1 run #56: Node 24.23.0 setup and frozen pnpm install passed; lint exposed style-policy noise.
 - M1 run #58: Node setup and frozen install passed; lint reduced to one TypeError-style finding; corrected on the latest commit.
-- Run #80 (`52079881422`) passed on PR #16 head `80795c645724a4c8428e2b4f09b796f300ccfae8`: frozen install, lint, strict typecheck, unit/policy tests, Nuxt/Nitro build, Playwright Chromium install and browser smoke tests all succeeded.
-- `docs/RELEASE_GATES.md` records the same exact-head result. The checkpoint-only update below requires one final CI confirmation.
+- Run #82 (`52080113447`) passed on exact PR #16 head `73e7f9616d509bd02c7efd054ac355ff2d3f0eb9`: frozen install, lint, strict typecheck, unit/policy tests, Nuxt/Nitro build, Playwright Chromium install and browser smoke tests all succeeded.
+- `docs/RELEASE_GATES.md` records the previous exact-head run #80; run #82 is the newer full verification.
 - PR #16: https://github.com/Rofikali/LJM-Platform/pull/16 — open, DRAFT, unmerged. Independent review and branch synchronization remain outstanding.
 
 ## Not implemented / not authorized
@@ -71,7 +71,7 @@ The repository contains redacted owner-reported statuses only. Signed opinions, 
 
 ## Next actions
 
-1. Confirm final CI passes after this checkpoint-only update.
+1. Keep PR #16 DRAFT until branch divergence is resolved and an independent review is recorded.
 2. Obtain independent review of PR #16, especially authorization boundaries, threshold state machine, emergency approval, HOF privacy and append-only invariants.
 3. Resolve the branch's divergence from `main` before merge; do not force-push or bypass review/checks.
 4. Keep PR #16 DRAFT until exact-head CI and independent review are complete.
