@@ -2,6 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import process from 'node:process'
+import { Worker } from 'node:worker_threads'
 import { describe, expect, it } from 'vitest'
 
 import type { TransactionRepositories } from '../../application/ports/repositories'
@@ -37,6 +38,57 @@ async function seedBase(repositories: TransactionRepositories): Promise<void> {
   await repositories.families.create(syntheticFamily)
   await repositories.contributionPolicies.create(syntheticPolicy)
   await repositories.obligations.create(syntheticObligation)
+}
+
+interface SqliteWorkerMessage {
+  readonly type: string
+  readonly outcome?: string
+  readonly error?: string
+}
+
+function waitForWorkerMessage(
+  worker: Worker,
+  expectedType: string,
+  timeoutMs = 10_000
+): Promise<SqliteWorkerMessage> {
+  return new Promise((resolve, reject) => {
+    const cleanup = () => {
+      clearTimeout(timer)
+      worker.off('message', onMessage)
+      worker.off('error', onError)
+      worker.off('exit', onExit)
+    }
+    const onMessage = (message: SqliteWorkerMessage) => {
+      if (message.type === 'fatal') {
+        cleanup()
+        reject(new Error(message.error ?? 'SQLITE_WORKER_FAILED'))
+      } else if (message.type === expectedType) {
+        cleanup()
+        resolve(message)
+      }
+    }
+    const onError = (error: Error) => {
+      cleanup()
+      reject(error)
+    }
+    const onExit = (code: number) => {
+      cleanup()
+      reject(new Error(`SQLITE_WORKER_EXITED_BEFORE_${expectedType}:${code}`))
+    }
+    const timer = setTimeout(() => {
+      cleanup()
+      reject(new Error(`SQLITE_WORKER_TIMEOUT:${expectedType}`))
+    }, timeoutMs)
+    worker.on('message', onMessage)
+    worker.on('error', onError)
+    worker.on('exit', onExit)
+  })
+}
+
+function waitForWorkerExit(worker: Worker): Promise<number> {
+  return new Promise((resolve) => {
+    worker.once('exit', resolve)
+  })
 }
 
 describe('M3 Node SQLite non-production adapter contracts', () => {
@@ -161,11 +213,162 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
         const updateFamily = database.prepare('UPDATE families SET resource_scope = ? WHERE family_id = ?')
         expect(() => updateFamily.run('org:tampered', 'FAM_SYNTH_001')).toThrow()
         updateFamily.close()
+
+        const updatePolicy = database.prepare('UPDATE contribution_policies SET effective_from = ? WHERE policy_id = ?')
+        expect(() => updatePolicy.run('2027-01', 'POLICY_SYNTH_001')).toThrow()
+        updatePolicy.close()
+
+        const deletePolicy = database.prepare('DELETE FROM contribution_policies WHERE policy_id = ?')
+        expect(() => deletePolicy.run('POLICY_SYNTH_001')).toThrow()
+        deletePolicy.close()
+
+        const updateObligation = database.prepare('UPDATE obligations SET expected_amount_paise = 1 WHERE obligation_id = ?')
+        expect(() => updateObligation.run('OBLIGATION_SYNTH_001')).toThrow()
+        updateObligation.close()
+
+        const deleteObligation = database.prepare('DELETE FROM obligations WHERE obligation_id = ?')
+        expect(() => deleteObligation.run('OBLIGATION_SYNTH_001')).toThrow()
+        deleteObligation.close()
+
+        const updateAllocation = database.prepare('UPDATE payment_allocations SET amount_paise = 1 WHERE payment_id = ?')
+        expect(() => updateAllocation.run('PAYMENT_SYNTH_001')).toThrow()
+        updateAllocation.close()
+
+        const deleteAllocation = database.prepare('DELETE FROM payment_allocations WHERE payment_id = ?')
+        expect(() => deleteAllocation.run('PAYMENT_SYNTH_001')).toThrow()
+        deleteAllocation.close()
       } finally {
         database.close()
       }
     })
   })
+
+  it('rejects unsupported schema versions before mutating the database file', async () => {
+    const directory = mkdtempSync(join(tmpdir(), 'ljm-sqlite-version-'))
+    const path = join(directory, 'future-schema.sqlite')
+    const initial = new DatabaseSync(path)
+    try {
+      initial.exec('PRAGMA journal_mode = DELETE')
+      initial.exec('PRAGMA user_version = 2')
+    } finally {
+      initial.close()
+    }
+
+    try {
+      expect(() => new SqliteTransactionalStore(path)).toThrow('DATABASE_SCHEMA_VERSION_NEWER_THAN_ADAPTER')
+      const verification = new DatabaseSync(path)
+      try {
+        const version = verification.prepare('PRAGMA user_version').get() as { user_version: number }
+        const journal = verification.prepare('PRAGMA journal_mode').get() as { journal_mode: string }
+        const tables = verification.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all()
+        expect(version.user_version).toBe(2)
+        expect(journal.journal_mode).toBe('delete')
+        expect(tables).toHaveLength(0)
+      } finally {
+        verification.close()
+      }
+    } finally {
+      rmSync(directory, { recursive: true, force: true })
+    }
+  })
+
+  it('rejects invalid busy-timeout configuration before opening a database', () => {
+    expect(() => new SqliteTransactionalStore(':memory:', -1)).toThrow('BUSY_TIMEOUT_OUT_OF_RANGE')
+    expect(() => new SqliteTransactionalStore(':memory:', 30_001)).toThrow('BUSY_TIMEOUT_OUT_OF_RANGE')
+  })
+
+  it('enforces resource-scope isolation for family, obligation, payment and receipt repositories', async () => {
+    await withTemporaryStore(async (store) => {
+      await store.runInTransaction(async (repositories) => {
+        await seedBase(repositories)
+        expect(await repositories.families.getById('FAM_SYNTH_001', 'org:other')).toBeNull()
+        expect(await repositories.obligations.getByFamilyPeriod('FAM_SYNTH_001', 2026, 1, 'org:other')).toBeNull()
+
+        await expect(repositories.obligations.create({
+          ...syntheticObligation,
+          id: 'OBLIGATION_SYNTH_OTHER_SCOPE',
+          resourceScope: 'org:other'
+        })).rejects.toThrow('FAMILY_NOT_FOUND_OR_OUT_OF_SCOPE')
+
+        await expect(repositories.payments.createOrReplay({
+          ...syntheticPayment,
+          id: 'PAYMENT_SYNTH_OTHER_SCOPE',
+          idempotencyKey: 'IDEMPOTENCY-SYNTH-OTHER-SCOPE',
+          requestHash: 'sha256:synth-payment-other-scope',
+          resourceScope: 'org:other'
+        })).rejects.toThrow('FAMILY_NOT_FOUND_OR_OUT_OF_SCOPE')
+
+        await repositories.payments.createOrReplay(syntheticPayment)
+        await expect(repositories.receipts.create({
+          ...syntheticReceipt,
+          resourceScope: 'org:other'
+        })).rejects.toThrow('PAYMENT_NOT_FOUND_OR_OUT_OF_SCOPE')
+      })
+    })
+  })
+
+  it('serializes allocation checks across independent SQLite connections in worker threads', async () => {
+    await withTemporaryStore(async (seedStore, path) => {
+      await seedStore.runInTransaction(repositories => seedBase(repositories))
+      seedStore.close()
+
+      const signal = new Int32Array(new SharedArrayBuffer(Int32Array.BYTES_PER_ELEMENT * 3))
+      const workerUrl = new URL('../fixtures/m3-sqlite-concurrency-worker.ts', import.meta.url)
+      const workers: Worker[] = []
+      try {
+        const holder = new Worker(workerUrl, {
+          workerData: { mode: 'hold', path, signalBuffer: signal.buffer },
+          execArgv: ['--import', 'tsx']
+        })
+        workers.push(holder)
+        const holderExit = waitForWorkerExit(holder)
+        await waitForWorkerMessage(holder, 'ready')
+
+        const contender = new Worker(workerUrl, {
+          workerData: { mode: 'compete', path, signalBuffer: signal.buffer },
+          execArgv: ['--import', 'tsx']
+        })
+        workers.push(contender)
+        const contenderExit = waitForWorkerExit(contender)
+        await waitForWorkerMessage(contender, 'ready')
+
+        const holderLocked = waitForWorkerMessage(holder, 'transaction-held')
+        Atomics.store(signal, 0, 1)
+        Atomics.notify(signal, 0)
+        await holderLocked
+
+        const contenderAttempting = waitForWorkerMessage(contender, 'attempting')
+        const contenderResult = waitForWorkerMessage(contender, 'result')
+        const holderCommitted = waitForWorkerMessage(holder, 'committed')
+        Atomics.store(signal, 2, 1)
+        Atomics.notify(signal, 2)
+        await contenderAttempting
+        await new Promise(resolve => setTimeout(resolve, 100))
+
+        Atomics.store(signal, 1, 1)
+        Atomics.notify(signal, 1)
+        await holderCommitted
+        const result = await contenderResult
+        expect(result.error).toBe('OBLIGATION_ALLOCATION_EXCEEDS_REMAINING_DUE')
+        await Promise.all([holderExit, contenderExit])
+
+        const reopened = new SqliteTransactionalStore(path)
+        try {
+          expect(reopened.countsForTests()).toMatchObject({ payments: 1 })
+        } finally {
+          reopened.close()
+        }
+      } finally {
+        Atomics.store(signal, 1, 1)
+        Atomics.notify(signal, 1)
+        Atomics.store(signal, 0, 1)
+        Atomics.notify(signal, 0)
+        Atomics.store(signal, 2, 1)
+        Atomics.notify(signal, 2)
+        await Promise.all(workers.map(worker => worker.terminate().catch(() => 0)))
+      }
+    })
+  }, 20_000)
 
   it('invalidates repository handles after the SQLite transaction closes', async () => {
     await withTemporaryStore(async (store) => {
