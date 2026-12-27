@@ -6,7 +6,7 @@ Updated: 2026-12-27
 
 - **M0 formal closure:** COMPLETE — owner-reported E01–E08 accepted offline; Committee/Project Owner closure effective 2026-12-27.
 - **PR #15:** MERGED by squash as commit 4b1414bb00cdabc9fc1538cb372222f7d943fc23.
-- **M1:** AUTHORIZED / IN PROGRESS — non-production engineering foundation only.
+- **M1:** COMPLETE — non-production engineering foundation merged through PR #17 as merge commit `ec4f30ed249097c1fd34217e0f8a65615b024b96`.
 - **Production:** NOT AUTHORIZED. No real HOF/family data, real staff accounts, live payments, production deployment, deletion, contact masking or backup expiry.
 
 ## M0 exit evidence — redacted
@@ -30,39 +30,36 @@ The repository contains redacted owner-reported statuses only. Signed opinions, 
 - Physical desk: **locked grievance drop-box, Lokampur Jame Masjid Office, Lakhimpur, Assam 787031**, Fridays post-Jumu'ah.
 - Re-verify account access and physical custody after any custodian succession, suspected compromise, relocation or material process change. Keep complaint content and recovery details private.
 
-## M1 engineering foundation
+## M1 engineering foundation — complete
 
-**Branch:** feat/m1-foundation-clean (clean branch based directly on current main)
-**M1 source verification:** Clean PR #17 head `ef8e75200ff5b8d7a4a46bca350d923220e5b6fd` passed full M1 CI run #87; documentation validation run #131 also passed. Independent review remains outstanding.
-**Technology pins:** Nuxt 4.3.0, Vue 3.5.27, TypeScript 5.9.3 strict, Tailwind CSS 4.1.18, Nitro node-server, Node 24.23.0, pnpm 9.12.0, Vitest 1.6.1, Playwright 1.58.1. Frozen pnpm lockfile committed.
+**Merged PR:** https://github.com/Rofikali/LJM-Platform/pull/17  
+**Merge commit:** `ec4f30ed249097c1fd34217e0f8a65615b024b96`  
+**Merged head:** `9c97a34f6cf4b966cec52ca8b2422c6a6e39b5c0`  
+**Source branch:** `feat/m1-foundation-clean` (merged; 9 commits, no base divergence)  
+**Exact-head M1 CI:** Run #93 SUCCESS — https://github.com/Rofikali/LJM-Platform/actions/runs/52082012839  
+**Documentation validation:** Run #137 SUCCESS — https://github.com/Rofikali/LJM-Platform/actions/runs/52082012869
 
 ### Implemented scaffold
-
-- Nuxt application shell and synthetic admin/ledger demo UI.
-- Strict six-field HOF schema; unknown/dependent-person fields rejected.
-- Five synthetic fixtures HOF_SYNTH_001 through HOF_SYNTH_005.
-- Separate account categories, office roles and exact-scope grants.
+- Nuxt 4 / Vue 3 / strict TypeScript application shell and synthetic admin/ledger demo UI.
+- Strict six-field HOF schema; unknown/dependent-person fields rejected; five synthetic fixtures only.
+- Separate account categories, office roles and exact resource-scoped grants.
 - Server middleware applies explicit private-route policy and fails closed without a trusted principal.
 - Data_Tech_Steward financial boundary and Audit_SubCommittee read-only boundary.
 - Expense tier evaluation with integer paise, monthly Category A cap, annual budget check, anti-splitting and distinct maker/checker controls.
 - Linked append-only REVERSAL policy with President OR Secretary approval and cumulative reversal limit.
-- EMERGENCY_OVERRIDE joint President/Secretary authorization policy with mandatory 24-hour audit flag.
-- Append-only in-memory ledger primitive; no persistence, database, or DELETE route.
-- Five runtime safety flags hard-locked false; Nitro startup fails closed on any enabled override.
+- EMERGENCY_OVERRIDE capped at ₹25,000; distinct President and Secretary principals need exact same-scope emergency grants; Treasurer recorder needs exact ledger-record grant; 24-hour audit evidence is enforced.
+- Append-only in-memory ledger primitive; no persistence, database or DELETE route.
+- Five runtime safety flags hard-locked false; Nitro startup fails closed on enabled overrides.
 - Development-only HOF and expense preview endpoints; no persistence or payment execution.
-- Vitest unit/policy tests, Playwright browser smoke tests and non-deploy CI workflow.
+- Vitest unit/policy tests, eight Playwright browser smoke tests and non-deploy CI workflow.
 
-### CI history and current verification
+### Review and authorization note
+A pre-merge code review found and corrected an emergency-override trust-boundary weakness: role labels and actor IDs supplied by callers were replaced with verified principals and exact resource-scoped grants. The added negative tests cover missing grants, wrong scopes, non-Treasurer recorders and one actor attempting to fill both approval roles.
 
-- M1 run #54 failed at Node setup because pnpm caching was configured before pnpm installation; cache prerequisite removed.
-- M1 run #56: Node 24.23.0 setup and frozen pnpm install passed; lint exposed style-policy noise.
-- M1 run #58: Node setup and frozen install passed; lint reduced to one TypeError-style finding; corrected on the latest commit.
-- Run #82 (`52080113447`) passed on the previous source branch.
-- Run #83 (`52080326143`) passed on exact source head `b84c50aa7e2656b20afd50645a4cf247beb7071e`: frozen install, lint, strict typecheck, unit/policy tests, Nuxt/Nitro build, Playwright Chromium install and browser smoke tests all succeeded.
-- Replacement Draft PR #17 uses clean branch `feat/m1-foundation-clean`, rebuilt directly on M0-closed main. Its new exact-head CI is pending.
-- `docs/RELEASE_GATES.md` records the previous exact-head run #80; run #82 is the newer full verification.
-- PR #17: https://github.com/Rofikali/LJM-Platform/pull/17 — open, DRAFT, unmerged; clean branch is 1 commit ahead / 0 behind main. Independent review remains outstanding; the prior exact-head CI and documentation validation passed, and the latest checkpoint-only update is awaiting fresh exact-head CI.
-- PR #16: https://github.com/Rofikali/LJM-Platform/pull/16 — historical draft, retained temporarily; not the merge target.
+No independent external reviewer submitted a review. The repository owner explicitly authorized merging after exact-head CI and documentation validation passed. The merge is not represented as an independent security audit, legal certification or production approval.
+
+### Historical PR
+- PR #16: CLOSED without merge; superseded by PR #17. Its old branch is retained for traceability.
 
 ## Not implemented / not authorized
 
@@ -74,8 +71,7 @@ The repository contains redacted owner-reported statuses only. Signed opinions, 
 
 ## Next actions
 
-1. Obtain exact-head CI success on PR #17 after the clean-branch rebuild.
-2. Obtain independent review of PR #17, especially authorization boundaries, threshold state machine, emergency approval, HOF privacy and append-only invariants.
-3. Keep PR #17 DRAFT until exact-head CI and independent review are complete.
-4. Close historical PR #16 only after confirming PR #17 preserves the intended M1 scope and CI is green.
-5. Keep production use and all destructive/financial runtime flags disabled pending separate Committee authorization.
+1. Obtain independent application-security review of the merged M1 source before implementing production identity, persistence or live financial operations.
+2. Define the next milestone and its evidence gates; do not activate production data or financial capabilities without separate Committee authorization.
+3. Keep all five production/disposition flags disabled and preserve synthetic-only development fixtures.
+4. Retain PR #16's source branch only as historical traceability; PR #16 is closed without merge.
