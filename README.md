@@ -5,8 +5,8 @@
 ## Current milestone
 
 - **M0 formal closure:** COMPLETE — E01 CA, E02 legal, E03 appointments/scopes, E04 mailbox, E05 physical desk, E06 HOF privacy, E07 security assurance and E08 Committee closure are owner-reported complete from restricted offline evidence, effective 2026-12-27.
-- **M1:** AUTHORIZED / IN PROGRESS — non-production engineering foundation only.
-- **Production:** NOT AUTHORIZED — no real family data, live payments, staff account activation, deployment, contact masking, backup expiry or deletion automation.
+- **M1:** COMPLETE — non-production engineering foundation merged through PR #17 (`ec4f30ed249097c1fd34217e0f8a65615b024b96`). Exact-head CI Run #93 and documentation validation Run #137 passed.
+- **Production:** NOT AUTHORIZED — no real family data, production authentication, live payments, staff account activation, deployment, contact masking, backup expiry or deletion automation. Independent external security review remains required before production milestones.
 
 See [docs/README.md](docs/README.md) for the documentation index and [next.md](next.md) for the exact implementation checkpoint.
 
@@ -56,4 +56,4 @@ pnpm exec playwright install chromium
 pnpm test:e2e
 ```
 
-No deployment workflow is configured. Passing M1 checks does not authorize production use or later milestones.
+No deployment workflow is configured. Passing M1 checks and merging PR #17 do not authorize production use or later milestones. No independent external reviewer reviewed PR #17; the owner explicitly authorized its merge after CI passed.
