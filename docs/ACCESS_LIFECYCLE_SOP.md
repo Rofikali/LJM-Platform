@@ -1,6 +1,6 @@
 # Access lifecycle operating procedure
 
-**Status:** Proposed operational control; not activated.  
+**Status:** Proposed operational control; not activated.
 **Gate:** M0 remains OPEN. This procedure does not appoint people, create accounts, grant permissions or authorize production access.
 
 ## 1. Purpose and scope
