@@ -1,0 +1,48 @@
+import { assertDistinctActors, assertNotSelfApproval, type OfficeRole } from '../identity/access'
+import { INR_PAISE, isValidPaise } from './money'
+
+export interface EmergencyApproval {
+  readonly actorId: string
+  readonly officeRole: OfficeRole
+}
+
+export interface EmergencyOverrideInput {
+  readonly id: string
+  readonly requesterId: string
+  readonly amountPaise: number
+  readonly occurredAt: string
+  readonly auditLoggedAt: string
+  readonly approvals: readonly EmergencyApproval[]
+  readonly recordedBy: string
+}
+
+export interface EmergencyOverrideResult {
+  readonly success: boolean
+  readonly reason: string
+}
+
+export function validateEmergencyOverride(input: EmergencyOverrideInput): EmergencyOverrideResult {
+  if (!isValidPaise(input.amountPaise) || input.amountPaise <= 0 || input.amountPaise > INR_PAISE.CATEGORY_C_LIMIT) {
+    return { success: false, reason: 'EMERGENCY_LIMIT_EXCEEDED_OR_INVALID' }
+  }
+  const occurredAt = Date.parse(input.occurredAt)
+  const auditLoggedAt = Date.parse(input.auditLoggedAt)
+  if (!Number.isFinite(occurredAt) || !Number.isFinite(auditLoggedAt) || auditLoggedAt < occurredAt) {
+    return { success: false, reason: 'INVALID_AUDIT_TIMESTAMPS' }
+  }
+  if (auditLoggedAt - occurredAt > 24 * 60 * 60 * 1000) {
+    return { success: false, reason: 'AUDIT_MUST_BE_LOGGED_WITHIN_24_HOURS' }
+  }
+  const president = input.approvals.find(item => item.officeRole === 'President')
+  const secretary = input.approvals.find(item => item.officeRole === 'Secretary')
+  if (!president || !secretary) return { success: false, reason: 'JOINT_PRESIDENT_SECRETARY_AUTHORIZATION_REQUIRED' }
+  const actors = [president.actorId, secretary.actorId]
+  if (!assertDistinctActors(actors)) return { success: false, reason: 'APPROVERS_MUST_BE_DISTINCT' }
+  if (
+    !assertNotSelfApproval(input.requesterId, president.actorId)
+    || !assertNotSelfApproval(input.requesterId, secretary.actorId)
+    || !assertNotSelfApproval(input.recordedBy, president.actorId)
+    || !assertNotSelfApproval(input.recordedBy, secretary.actorId)
+  ) return { success: false, reason: 'SELF_APPROVAL_PROHIBITED' }
+  return { success: true, reason: 'EMERGENCY_OVERRIDE_AUTHORIZED_AND_AUDITED' }
+}
