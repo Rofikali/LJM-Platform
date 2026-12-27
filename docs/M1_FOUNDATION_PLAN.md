@@ -6,12 +6,12 @@
 
 M1 is intended to establish a reproducible, secure, non-production development toolchain. It does not implement production business workflows or authorize real data.
 
-- Nuxt 4, Vue 3 and strict TypeScript application baseline.
-- Node.js 24 LTS line, pinned to an exact supported patch; verify current package engine metadata during scaffold setup.
-- pnpm workspace/package manager with exact version and committed lockfile after dependency/license review.
+- Nuxt 4.3.0, Vue 3.5.27 and TypeScript 5.9.3 strict application baseline.
+- Node.js 24.23.0 (exact .nvmrc and engines floor); pnpm 9.12.0 (exact packageManager field).
+- pnpm 9.12.0 with committed frozen lockfile; dependency/license review remains a pre-release task.
 - Tailwind CSS and accessible baseline layout.
 - ESLint and formatting, type-check, unit-test and production-build commands.
-- Vitest unit-test harness and Playwright browser-test harness with synthetic fixtures.
+- Vitest 1.6.1 unit-test harness and Playwright 1.58.1 browser-test harness with synthetic fixtures.
 - GitHub Actions least-privilege CI; no deployment workflow.
 - .gitignore, .env.example, secret hygiene and safe runtime-storage boundaries.
 - Optional Docker development environment only if it improves reproducibility without adding paid services.
@@ -50,7 +50,7 @@ M1 is intended to establish a reproducible, secure, non-production development t
 - Pin action versions and dependencies; record versions and rationale.
 - Security checks are evidence, not a claim of complete security.
 
-## 5. M1 acceptance criteria — applicable only after authorization
+## 5. M1 acceptance criteria — authorized non-production foundation
 
 1. Clean checkout installs deterministically with documented Node/pnpm versions.
 2. Lockfile is committed and frozen-lockfile install passes.
@@ -68,4 +68,4 @@ M0 is recorded closed by the owner-reported E08 decision. M1 is limited to the n
 
 ## 7. M1 implementation checkpoint
 
-M1 scaffold work is authorized and in progress. Exact package versions, frozen lockfile, CI run IDs and actual test/build results must be recorded only after they are produced. The repository previously had no application manifest or lockfile on the M0 branch; no pre-existing scaffold is claimed. Keep all five runtime safety flags hard-locked false. M1 completion requires clean frozen install, lint, strict typecheck, Vitest, Playwright smoke and production build on the exact PR head.
+M1 scaffold work is authorized and in progress. Scaffold package pins: Nuxt 4.3.0, Vue 3.5.27, TypeScript 5.9.3, Tailwind 4.1.18, Node 24.23.0, pnpm 9.12.0, Vitest 1.6.1 and Playwright 1.58.1. Frozen lockfile is committed; frozen install and CI validation remain pending. Keep all five runtime safety flags hard-locked false. M1 completion requires clean frozen install, lint, strict typecheck, Vitest, Playwright smoke and production build on the exact PR head.
