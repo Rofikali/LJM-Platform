@@ -1,6 +1,6 @@
 # M3 — Domain and persistence test strategy
 
-**Status:** Runtime schema and in-memory repository contracts are merged through PR #21; the test-only file-backed Node SQLite adapter is merged through PR #22. Exact-head CI #121 and post-merge main CI #122 passed. PR #23 worker-thread contention, scope, append-only and future-schema tests passed exact-head CI #130/docs #174 and post-merge main CI #131/docs #175. PR #24 snapshot/restore tests passed exact-head CI #133/docs #177 and post-merge main CI #134/docs #178. PR #25 worker-thread termination rollback/reopen passed exact-head CI #136/docs #180 and post-merge main CI #137/docs #181. PR #26 OS-process SIGKILL rollback/reopen tests passed exact-head CI #138/docs #182 and post-merge main CI #140/docs #184. Production worker isolation, host/power-loss recovery, scheduled/encrypted backup and independent review remain outstanding.
+**Status:** Runtime schema and in-memory repository contracts are merged through PR #21; the test-only file-backed Node SQLite adapter is merged through PR #22. Exact-head CI #121 and post-merge main CI #122 passed. PR #23 worker-thread contention, scope, append-only and future-schema tests passed exact-head CI #130/docs #174 and post-merge main CI #131/docs #175. PR #24 snapshot/restore tests passed exact-head CI #133/docs #177 and post-merge main CI #134/docs #178. PR #25 worker-thread termination rollback/reopen passed exact-head CI #136/docs #180 and post-merge main CI #137/docs #181. PR #26 OS-process SIGKILL rollback/reopen tests passed exact-head CI #138/docs #182 and post-merge main CI #140/docs #184. PR #29 adds test-only schema v1-to-v2 migration, migration-history immutability, preflight rejection of invalid legacy scope relationships, and SQL-level insert guards. Production worker isolation, host/power-loss recovery, scheduled/encrypted backup, production migration and independent review remain outstanding.
 
 ## Domain invariant tests
 
@@ -68,6 +68,15 @@ The initial suite validates strict family/HOF, contribution policy, monthly obli
 - The test sends SIGKILL to the child process, waits for the OS process exit, reopens the SQLite file and verifies that the uncommitted payment and dependent rows were not committed.
 - SQLite integrity_check and foreign_key_check must pass after reopen.
 - The SIGKILL test is skipped on Windows runners; CI validation uses the supported Linux runner. It does not simulate host restart, power loss, filesystem corruption, kernel failure, multi-host storage or a production disaster-recovery event.
+
+## Schema migration qualification in PR #29
+
+- New temporary databases initialize at schema version 1 and migrate transactionally to version 2.
+- The migration preflights existing obligations, payments, allocations and receipts for resource-scope consistency before applying any schema change.
+- Migration version/name/time are recorded in an append-only schema_migrations table.
+- SQL triggers reject cross-scope obligation, payment, allocation and receipt inserts even when callers bypass repository validation.
+- A deliberately invalid legacy row causes the migration to roll back: user_version remains 1, migration metadata/triggers are absent, and the invalid row remains available for explicit remediation.
+- This remains a test adapter migration only. It does not authorize production data migration or imply that the production schema/provider has been selected.
 
 ## Acceptance evidence
 
