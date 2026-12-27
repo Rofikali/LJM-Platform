@@ -1,6 +1,6 @@
 # M1 security model — non-production baseline
 
-**Status:** Implemented in the M1 scaffold; verification is pending CI on the exact PR head.
+**Status:** Implemented in the M1 scaffold; exact-head CI is required for every source update.
 **Data class:** Synthetic only. No authentication provider, database, production data or payment integration is included.
 
 ## 1. Identity and authority separation
@@ -34,13 +34,13 @@ All monetary values are integer paise. Expense tier evaluation uses related comm
 - ₹10,001–₹25,000 — President AND Secretary approval plus Treasurer verification;
 - above ₹25,000 — Committee resolution reference and decision record.
 
-Standard reversal simulation creates a new linked REVERSAL entry; original ledger entries are immutable. President OR Secretary must separately approve; approver cannot be requester or recorder. Emergency override is capped at ₹25,000, requires distinct President and Secretary authorization, and must be audit-logged within 24 hours.
+Standard reversal simulation creates a new linked REVERSAL entry; original ledger entries are immutable. President OR Secretary must separately approve; approver cannot be requester or recorder. Emergency override is capped at ₹25,000, requires distinct President and Secretary principals with exact `ledger.expense.emergency.approve` grants for the same resource scope, and a Treasurer recorder with an exact `ledger.entry.record` grant. Neither approver may be the requester or recorder. The override must be audit-logged within 24 hours. Raw role labels or caller-supplied actor IDs are not accepted as emergency approvals.
 
 These modules evaluate policy only. They do not post or execute actual payments, issue receipts, persist entries or authorize real-world expenses.
 
 ## 4. Retention and runtime safety
 
-All five runtime flags are compile-time constants set to false and mirrored in Nuxt runtime config. Nitro startup fails if any runtime override is true:
+All five runtime flags are hard-coded false in the server safety module and mirrored in Nuxt runtime config. Nitro startup fails if any runtime override is true. Nitro startup fails if any runtime override is true:
 - ENABLE_PRODUCTION_DATA
 - ENABLE_LIVE_PAYMENTS
 - ENABLE_AUTO_DELETION
