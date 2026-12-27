@@ -4,7 +4,7 @@
 
 ## Current milestone
 
-- **M0 formal closure:** COMPLETE — E01–E08 completion and Committee closure are owner-reported from restricted offline evidence, effective 2026-12-27.
+- **M0 formal closure:** COMPLETE — E01 CA, E02 legal, E03 appointments/scopes, E04 mailbox, E05 physical desk, E06 HOF privacy, E07 security assurance and E08 Committee closure are owner-reported complete from restricted offline evidence, effective 2026-12-27.
 - **M1:** AUTHORIZED / IN PROGRESS — non-production engineering foundation only.
 - **Production:** NOT AUTHORIZED — no real family data, live payments, staff account activation, deployment, contact masking, backup expiry or deletion automation.
 
