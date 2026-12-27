@@ -1,6 +1,6 @@
 # M1 security model — non-production baseline
 
-**Status:** Implemented in the M1 scaffold; exact-head CI is required for every source update.
+**Status:** M1 implementation merged 2026-12-27 via PR #17; exact merged head passed CI Run #93 and documentation validation Run #137.
 **Data class:** Synthetic only. No authentication provider, database, production data or payment integration is included.
 
 ## 1. Identity and authority separation
@@ -53,4 +53,4 @@ There is no delete permission, DELETE route, hard-delete handler, destructive mi
 
 Vitest covers RBAC, exact resource scope, HOF extra-field rejection, monetary boundaries, self-approval, reversal linkage, emergency override and no-delete route checks. Playwright covers the non-production landing page, HOF validation, expense approval preview, rejection of extra HOF fields, absent DELETE route and false safety flags.
 
-Actual lint/typecheck/unit/E2E/build outcomes must be recorded from CI; this design document is not a test result.
+Exact merged-head evidence: M1 CI Run #93 passed frozen install, lint, strict typecheck, Vitest, Nuxt/Nitro build, Playwright Chromium installation and all 8 browser smoke tests. Documentation validation Run #137 passed. No independent external security reviewer submitted a review; external review remains required before production identity, persistence, real data or live financial capabilities. This document is not a legal certification or independent security audit.
