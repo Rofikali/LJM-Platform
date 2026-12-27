@@ -46,7 +46,7 @@ Only ACCEPTED or justified NOT APPLICABLE in the restricted evidence package sat
 
 ## 4. Redacted closure attestation
 
-The owner attests that all E01–E08 source packages were inspected and accepted offline on 2026-12-27 by the designated professional reviewers and organizational authorities. E03 restricted register reference: `LJM-REG-2026-01`. E08 resolution: `LJM-RES-2026-12-26`, quorum reported as 150, effective date 2026-12-27. No private source documents, reviewer identities, signatures, mailbox recovery details, staff names or complaint records are included here. The attestation is not an independent repository-side audit of those materials.
+The owner attests that all E01–E08 source packages were inspected and accepted offline on 2026-12-27 by the designated professional reviewers and organizational authorities. GOV-06 verified channels (owner-reported): `ljmcommitte@gmail.com`; locked drop-box at Lokampur Jame Masjid Office, Lakhimpur, Assam 787031, Fridays post-Jumu'ah. E03 restricted register reference: `LJM-REG-2026-01`. E08 resolution: `LJM-RES-2026-12-26`, quorum reported as 150, effective date 2026-12-27. No private source documents, reviewer identities, signatures, mailbox recovery details, staff names or complaint records are included here. The attestation is not an independent repository-side audit of those materials.
 
 **M0 formal closure: COMPLETE (owner-reported).** M1 non-production foundation is separately authorized by the Committee/Project Owner. Production use remains gated.
 
