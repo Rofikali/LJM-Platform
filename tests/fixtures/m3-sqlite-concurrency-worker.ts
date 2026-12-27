@@ -1,6 +1,6 @@
 import { parentPort, workerData } from 'node:worker_threads'
-import { SqliteTransactionalStore } from '../../infrastructure/testing/sqlite-transactional-store'
-import { syntheticPayment } from './m3-synthetic'
+import { SqliteTransactionalStore } from '../../infrastructure/testing/sqlite-transactional-store.ts'
+import { syntheticPayment } from './m3-synthetic.ts'
 
 interface WorkerInput {
   readonly mode: 'hold' | 'compete'
