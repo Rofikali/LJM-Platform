@@ -64,6 +64,8 @@ retention = (ROOT / "docs" / "RETENTION_SCHEDULE.md").read_text(encoding="utf-8"
 permissions = (ROOT / "docs" / "M0_PERMISSION_MATRIX.md").read_text(encoding="utf-8")
 agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
 privacy = (ROOT / "docs" / "PRIVACY.md").read_text(encoding="utf-8")
+rbac = (ROOT / "docs" / "RBAC.md").read_text(encoding="utf-8")
+fields = (ROOT / "docs" / "M0_DATA_FIELDS_SPEC.md").read_text(encoding="utf-8")
 retention_permission_row = next(
     (line for line in permissions.splitlines() if line.startswith("| Retention |")),
     "",
@@ -87,6 +89,9 @@ checks = {
     "privacy policy prohibits delete, masking and expiry capabilities in M0": "no delete permission" in privacy.lower() and "no automated deletion" in privacy.lower() and "no office-holder title" in privacy.lower(),
     "GOV-06 grievance designation is ratified, not pending": "gov-06 ratified" in privacy.lower() and "remain pending" not in privacy.lower(),
     "conditional retention proposal is not executable": "not executable schedule" in retention.lower() and "no inferred deletion authority" in retention.lower(),
+    "RBAC contains no delete permission or deletion authority": "no delete permission key exists" in rbac.lower() and "delete an eligible record" not in rbac.lower() and "deletion requires explicit instruction" not in rbac.lower(),
+    "RBAC reflects ratified tiered expense authority": "treasurer may independently approve" in rbac.lower() and "president AND secretary jointly approve" in rbac,
+    "HOF data specification prohibits disposition under M0": "no delete permission" in fields.lower() and "no office-holder title" in fields.lower() and "data.retention.review" in fields,
 }
 for description, passed in checks.items():
     if not passed:
