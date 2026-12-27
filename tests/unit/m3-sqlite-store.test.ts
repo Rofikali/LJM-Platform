@@ -443,7 +443,7 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
 
         const restored = new SqliteTransactionalStore(restorePath)
         try {
-          const records = await restored.runInTransaction(async (repositories) => ({
+          const records = await restored.runInTransaction(async repositories => ({
             family: await repositories.families.getById('FAM_SYNTH_001', 'org:ljm'),
             policy: await repositories.contributionPolicies.listAll(),
             obligation: await repositories.obligations.getByFamilyPeriod('FAM_SYNTH_001', 2026, 1, 'org:ljm'),
