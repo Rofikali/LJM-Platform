@@ -12,15 +12,17 @@ export default defineEventHandler(async (event) => {
     category?: unknown
   }>(event)
 
-  const values = [
-    body.amountPaise,
-    body.relatedCommitmentPaise,
-    body.monthlyAggregatePaise,
-    body.annualBudgetRemainingPaise
-  ]
+  const amountPaise = body.amountPaise
+  const relatedCommitmentPaise = body.relatedCommitmentPaise
+  const monthlyAggregatePaise = body.monthlyAggregatePaise
+  const annualBudgetRemainingPaise = body.annualBudgetRemainingPaise
+  const category = body.category
   if (
-    values.some(value => !isValidPaise(value))
-    || body.category !== 'ROUTINE_UTILITY' && body.category !== 'OTHER'
+    !isValidPaise(amountPaise)
+    || !isValidPaise(relatedCommitmentPaise)
+    || !isValidPaise(monthlyAggregatePaise)
+    || !isValidPaise(annualBudgetRemainingPaise)
+    || (category !== 'ROUTINE_UTILITY' && category !== 'OTHER')
   ) {
     throw createError({ statusCode: 400, statusMessage: 'Invalid synthetic expense preview input' })
   }
@@ -28,11 +30,11 @@ export default defineEventHandler(async (event) => {
   const result = evaluateExpenseApproval({
     requesterId: 'SYNTHETIC_REQUESTER',
     resourceScope: 'org:ljm',
-    category: body.category,
-    amountPaise: body.amountPaise,
-    relatedCommitmentPaise: body.relatedCommitmentPaise,
-    monthlyAggregatePaise: body.monthlyAggregatePaise,
-    annualBudgetRemainingPaise: body.annualBudgetRemainingPaise,
+    category,
+    amountPaise,
+    relatedCommitmentPaise,
+    monthlyAggregatePaise,
+    annualBudgetRemainingPaise,
     approvals: []
   })
 
