@@ -21,8 +21,8 @@ function isPlainRecord(value: unknown): value is Record<string, unknown> {
   return prototype === Object.prototype || prototype === null
 }
 
-function boundedText(value: unknown, max = 128): value is string {
-  return typeof value === 'string' && value.trim().length > 0 && value.trim().length <= max
+function boundedText(value: unknown, min = 1, max = 128): value is string {
+  return typeof value === 'string' && value.trim().length >= min && value.trim().length <= max
 }
 
 /** Receipt records are issuance facts. Corrections and voids are separate append-only events. */
