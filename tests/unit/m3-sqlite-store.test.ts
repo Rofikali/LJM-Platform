@@ -52,13 +52,18 @@ function waitForWorkerMessage(
   timeoutMs = 10_000
 ): Promise<SqliteWorkerMessage> {
   return new Promise((resolve, reject) => {
+    let timer: ReturnType<typeof setTimeout> | undefined
+    let onMessage: (message: SqliteWorkerMessage) => void = () => undefined
+    let onError: (error: Error) => void = () => undefined
+    let onExit: (code: number) => void = () => undefined
+
     const cleanup = () => {
-      clearTimeout(timer)
+      if (timer) clearTimeout(timer)
       worker.off('message', onMessage)
       worker.off('error', onError)
       worker.off('exit', onExit)
     }
-    const onMessage = (message: SqliteWorkerMessage) => {
+    onMessage = (message: SqliteWorkerMessage) => {
       if (message.type === 'fatal') {
         cleanup()
         reject(new Error(message.error ?? 'SQLITE_WORKER_FAILED'))
@@ -67,15 +72,15 @@ function waitForWorkerMessage(
         resolve(message)
       }
     }
-    const onError = (error: Error) => {
+    onError = (error: Error) => {
       cleanup()
       reject(error)
     }
-    const onExit = (code: number) => {
+    onExit = (code: number) => {
       cleanup()
       reject(new Error(`SQLITE_WORKER_EXITED_BEFORE_${expectedType}:${code}`))
     }
-    const timer = setTimeout(() => {
+    timer = setTimeout(() => {
       cleanup()
       reject(new Error(`SQLITE_WORKER_TIMEOUT:${expectedType}`))
     }, timeoutMs)
@@ -260,7 +265,7 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
       try {
         const version = verification.prepare('PRAGMA user_version').get() as { user_version: number }
         const journal = verification.prepare('PRAGMA journal_mode').get() as { journal_mode: string }
-        const tables = verification.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all()
+        const tables = verification.prepare('SELECT name FROM sqlite_master WHERE type = \'table\'').all()
         expect(version.user_version).toBe(2)
         expect(journal.journal_mode).toBe('delete')
         expect(tables).toHaveLength(0)
