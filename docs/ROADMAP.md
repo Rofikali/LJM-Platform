@@ -1,6 +1,6 @@
 # Engineering roadmap — M0 to M9
 
-Status: M0 formally closed by owner-reported E01–E08 evidence and E08 Committee decision effective 2026-12-27. M1 foundation and M2 identity architecture are merged. M3 design is merged and its initial runtime schema/repository contract slice is implemented; SQLite qualification, independent review and production approval remain outstanding. No production identity, real family/financial data or deployment.
+Status: M0 formally closed by owner-reported E01–E08 evidence and E08 Committee decision effective 2026-12-27. M1 foundation and M2 identity architecture are merged. M3 runtime contracts merged through PR #21; exact-head and post-merge CI/docs checks passed. SQLite qualification, independent review and production approval remain outstanding. No production identity, real family/financial data or deployment.
 
 ## M0 — Product specification and governance
 Goal: Resolve organizational and financial policy before code.

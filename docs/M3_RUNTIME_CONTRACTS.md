@@ -1,6 +1,6 @@
 # M3 runtime domain and repository contracts
 
-**Status:** Initial implementation slice. All test data is synthetic. The implementation is not a production data service.
+**Status:** Initial implementation slice merged through PR #21. Exact-head CI #114 and post-merge main CI #115 passed. All test data is synthetic. The implementation is not a production data service.
 
 ## Implemented runtime schemas
 

@@ -1,6 +1,6 @@
 # M3 — Domain and persistence test strategy
 
-**Status:** Initial runtime schema and in-memory repository contract tests are implemented in tests/unit/m3-domain-models.test.ts and tests/unit/m3-repository-contracts.test.ts. SQLite-specific adapter contracts, durable integration, backup/restore and independent review tests remain planned.
+**Status:** Initial runtime schema and in-memory repository contract tests are merged through PR #21. Exact-head CI Run #114 and post-merge main CI Run #115 passed, along with documentation validation Runs #158 and #159. SQLite-specific adapter contracts, durable integration, backup/restore and independent review tests remain planned.
 
 ## Domain invariant tests
 

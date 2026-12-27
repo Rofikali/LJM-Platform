@@ -7,7 +7,7 @@ Updated: 2026-12-27
 - **M0 formal closure:** COMPLETE — owner-reported E01–E08 accepted offline; Committee decision LJM-RES-2026-12-26, effective 2026-12-27.
 - **M1:** COMPLETE — PR #17 merged; exact-head CI and documentation validation passed.
 - **M2 identity architecture:** BASELINE MERGED — PR #18, merge commit 82f35b19a3ec1a74e0b6abb4db0a763f168a1978. Exact-head CI Run #101 and documentation validation Run #145 passed; post-merge main CI Run #102 and docs validation Run #146 passed.
-- **M3:** DESIGN baseline merged through PR #19. Runtime schema, repository-port and test-only in-memory transaction contract implementation is now in the M3 runtime implementation branch/PR. SQLite adapter qualification, independent review and production approval remain outstanding.
+- **M3:** runtime contract slice MERGED through PR #21; merge commit `fa6d788f9329e9601116ee9a56851106c329cbdc`. Exact-head CI Run #114 and docs validation #158 passed; post-merge main CI Run #115 and docs validation #159 passed. SQLite adapter qualification, independent review and production approval remain outstanding.
 - **Production:** NOT AUTHORIZED. No real HOF/family data, staff login, live payments, production deployment, deletion, contact masking or backup expiry.
 
 ## M0 evidence — redacted owner-reported status
@@ -41,21 +41,27 @@ The public repository contains redacted owner-reported statuses only. Signed opi
 - Provider-neutral identity architecture, session/MFA/recovery requirements, threat register and provider-selection deferral.
 - No identity provider, credentials, MFA secrets, recovery codes, live sessions, staff account provisioning or active individual grants.
 
-## M3 domain and persistence — runtime contract implementation slice
+## M3 domain and persistence — runtime contract slice merged (PR #21)
 
 - Design baseline PR #19 remains the architecture authority.
-- Runtime schemas now cover family/HOF, contribution policy, monthly obligation, payment/allocation, receipt issuance and minimized audit event contracts.
+- Runtime schemas cover family/HOF, contribution policy, monthly obligation, payment/allocation, receipt issuance and minimized audit event contracts.
 - Repository ports define scoped family, policy, obligation, payment, receipt and audit access.
-- A test-only in-memory reference adapter exercises uniqueness, idempotency, scope isolation, allocation limits, rollback and serialized concurrent writes.
+- A test-only in-memory reference adapter exercises uniqueness, idempotency, scope isolation, allocation limits, rollback, transaction-handle expiry and serialized concurrent writes.
+- PR #21 merge commit: `fa6d788f9329e9601116ee9a56851106c329cbdc`.
+- Exact-head CI #114: https://github.com/Rofikali/LJM-Platform/actions/runs/52118566680
+- Exact-head docs validation #158: https://github.com/Rofikali/LJM-Platform/actions/runs/52118566764
+- Post-merge main CI #115: https://github.com/Rofikali/LJM-Platform/actions/runs/52118756419
+- Post-merge docs validation #159: https://github.com/Rofikali/LJM-Platform/actions/runs/52118756424
+- Owner authorized merge; no independent external application-security review is claimed.
 - The adapter is process-local, non-durable and not production-safe. No SQLite adapter, production database, server write API or real financial transaction is enabled.
 - Independent review and SQLite transactional qualification remain outstanding.
 
 ## Next steps
 
-1. Complete exact-head CI and merge the M3 runtime contract implementation only after all required checks pass.
-2. Qualify a SQLite adapter in a separate, explicitly non-production engineering slice; do not provision production storage or import real data.
+1. Evaluate SQLite/WASM and other non-native candidates against the M3 persistence criteria; record licensing, durability, concurrency, migration and recovery trade-offs before selecting a dependency.
+2. Implement and qualify a SQLite adapter in a separate non-production PR using the same repository contract suite plus durable concurrency and fault-injection tests. Do not provision production storage or import real data.
 3. Obtain independent application-security review of M1/M2/M3 boundaries and remediate findings.
-4. Obtain owner/Committee approval before provider selection, production identity, persistence or live financial operations.
+4. Obtain owner/Committee approval before provider selection, production identity, durable persistence or live financial operations.
 5. Keep every production/payment/deletion/masking/backup-expiry flag false.
 
 PR #16 remains closed without merge; its source branch is retained for traceability. No production deployment is authorized.

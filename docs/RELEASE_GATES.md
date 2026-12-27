@@ -5,7 +5,7 @@
 - M0 formal closure: COMPLETE by owner-reported E01–E08 offline evidence and Committee decision LJM-RES-2026-12-26, effective 2026-12-27.
 - M1: COMPLETE — PR #17 merged; exact-head CI and documentation validation passed.
 - M2: BASELINE MERGED — PR #18; identity design and pure-policy scaffold only.
-- M3: design baseline merged through PR #19; runtime domain contracts, repository ports and test-only in-memory transaction reference adapter are implemented in the current M3 runtime slice. No SQLite or production database is connected.
+- M3: runtime contract slice merged through PR #21; exact-head CI #114, docs validation #158, post-merge main CI #115 and docs validation #159 passed. No SQLite or production database is connected.
 - Production release: NOT AUTHORIZED.
 - No real family/HOF data, staff accounts, authentication provider, live payment execution, production deployment, deletion, contact masking or backup expiry.
 

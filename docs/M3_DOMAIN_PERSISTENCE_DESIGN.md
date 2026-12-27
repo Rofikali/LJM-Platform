@@ -1,6 +1,6 @@
 # M3 — Domain contracts and persistence boundary
 
-**Status:** Design baseline merged through PR #19. Initial runtime schemas, repository ports and a test-only in-memory transaction reference adapter are implemented separately. No durable persistence adapter, production database, production records or live write path is implemented. All fixtures remain synthetic.
+**Status:** Design baseline merged through PR #19; initial runtime schemas, repository ports and a test-only in-memory transaction reference adapter merged through PR #21. Exact-head CI/docs and post-merge main CI/docs passed. No durable persistence adapter, production database, production records or live write path is implemented. All fixtures remain synthetic.
 
 ## Scope and non-goals
 
