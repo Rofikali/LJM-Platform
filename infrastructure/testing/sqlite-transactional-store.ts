@@ -1,13 +1,8 @@
 import { DatabaseSync } from 'node:sqlite'
-import type { AuditEvent } from '../../domain/audit/events'
 import { validateAuditEvent } from '../../domain/audit/events'
-import type { ContributionPolicy, MonthlyObligation } from '../../domain/contributions/model'
 import { validateContributionPolicy, validateMonthlyObligation } from '../../domain/contributions/model'
-import type { FamilyRecord } from '../../domain/family/family'
 import { validateFamilyRecord } from '../../domain/family/family'
-import type { PaymentRecord } from '../../domain/payments/model'
 import { validatePaymentRecord } from '../../domain/payments/model'
-import type { ReceiptRecord } from '../../domain/receipts/model'
 import { validateReceiptRecord } from '../../domain/receipts/model'
 import { RepositoryConflictError } from '../../application/ports/repository-errors'
 import type {

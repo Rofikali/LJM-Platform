@@ -49,7 +49,7 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
 
       const reopened = new SqliteTransactionalStore(path)
       try {
-        const records = await reopened.runInTransaction(async (repositories) => ({
+        const records = await reopened.runInTransaction(async repositories => ({
           family: await repositories.families.getById('FAM_SYNTH_001', 'org:ljm'),
           policy: await repositories.contributionPolicies.listAll(),
           obligation: await repositories.obligations.getByFamilyPeriod('FAM_SYNTH_001', 2026, 1, 'org:ljm'),
@@ -97,23 +97,23 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
       await store.runInTransaction(async (repositories) => {
         await seedBase(repositories)
       })
-      const first = await store.runInTransaction((repositories) =>
+      const first = await store.runInTransaction(repositories =>
         repositories.payments.createOrReplay(syntheticPayment)
       )
-      const replay = await store.runInTransaction((repositories) =>
+      const replay = await store.runInTransaction(repositories =>
         repositories.payments.createOrReplay(syntheticPayment)
       )
       expect(first.outcome).toBe('CREATED')
       expect(replay.outcome).toBe('REPLAYED')
 
-      await expect(store.runInTransaction((repositories) =>
+      await expect(store.runInTransaction(repositories =>
         repositories.payments.createOrReplay({
           ...syntheticPayment,
           requestHash: 'sha256:changed-request'
         })
       )).rejects.toThrow('IDEMPOTENCY_KEY_REUSED_WITH_DIFFERENT_REQUEST')
 
-      await expect(store.runInTransaction((repositories) =>
+      await expect(store.runInTransaction(repositories =>
         repositories.payments.createOrReplay({
           ...syntheticPayment,
           id: 'PAYMENT_SYNTH_002',
