@@ -1,3 +1,4 @@
+import type { H3Event } from 'h3'
 import { authorize, type Operation } from '../../domain/identity/access'
 
 export function requirePermission(
