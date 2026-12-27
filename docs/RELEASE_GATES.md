@@ -40,7 +40,8 @@
 - [x] Typed runtime schemas implemented for family/HOF, contribution policy, monthly obligation, payment/allocation, receipt issuance and minimized audit event.
 - [x] Repository ports and contract tests implemented against a test-only in-memory reference adapter, including rollback, idempotency, scope, uniqueness and concurrent allocation checks.
 - [x] Test-only file-backed Node SQLite adapter exercises reopen/persistence, rollback, uniqueness, foreign keys, idempotency, allocation limits and append-only triggers.
-- [ ] PR #23 qualification tests: independent-connection worker-thread contention, resource-scope isolation, complete append-only triggers and future-schema rejection (CI pending).
+- [x] PR #23 test-only qualification: independent-connection worker-thread contention, resource-scope isolation, complete append-only triggers and future-schema rejection. Exact-head CI #130/docs #174 and post-merge main CI #131/docs #175 passed.
+- [ ] PR #24 test-only snapshot/restore rehearsal with checksum, integrity and foreign-key validation (in progress).
 - [ ] Production persistence qualification: worker isolation, cross-process concurrency, backup/restore, crash recovery, migration and independent review.
 - [ ] Independent review of data model, authorization boundary and financial invariants.
 - [ ] Owner/Committee approval before any production data or financial write path.

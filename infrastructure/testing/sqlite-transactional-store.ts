@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs'
+import { resolve } from 'node:path'
 import process from 'node:process'
 import type { DatabaseSync as DatabaseSyncInstance } from 'node:sqlite'
 import { validateAuditEvent } from '../../domain/audit/events.ts'
@@ -19,7 +21,7 @@ import type {
 
 const sqliteBuiltin = process.getBuiltinModule('node:sqlite')
 if (!sqliteBuiltin) throw new Error('NODE_SQLITE_BUILTIN_UNAVAILABLE')
-const { DatabaseSync } = sqliteBuiltin as typeof import('node:sqlite')
+const { DatabaseSync, backup } = sqliteBuiltin as typeof import('node:sqlite')
 
 type SqlParameter = string | number | null
 type Validation<T> =
@@ -580,6 +582,38 @@ export class SqliteTransactionalStore implements TransactionManager {
       payments: count('payments'),
       receipts: count('receipts'),
       auditEvents: count('audit_events')
+    }
+  }
+
+  /**
+   * Test-only snapshot operation. It shares the transaction queue so the
+   * backup starts only after earlier writes commit and blocks later writes.
+   */
+  async backupTo(destinationPath: string): Promise<number> {
+    if (this.closed) throw new Error('DATABASE_CLOSED')
+    if (!destinationPath.trim()) throw new TypeError('BACKUP_DESTINATION_REQUIRED')
+    const targetPath = resolve(destinationPath)
+    if (this.path !== ':memory:' && targetPath === resolve(this.path)) {
+      throw new Error('BACKUP_DESTINATION_MUST_DIFFER')
+    }
+    if (existsSync(targetPath)) throw new Error('BACKUP_DESTINATION_ALREADY_EXISTS')
+
+    this.pendingTransactions += 1
+    let release: () => void = () => undefined
+    const previous = this.queue
+    this.queue = new Promise<void>((resolveQueue) => {
+      release = resolveQueue
+    })
+    await previous
+
+    try {
+      if (this.closed) throw new Error('DATABASE_CLOSED')
+      if (this.database.isTransaction) throw new Error('DATABASE_TRANSACTION_IN_PROGRESS')
+      if (existsSync(targetPath)) throw new Error('BACKUP_DESTINATION_ALREADY_EXISTS')
+      return await backup(this.database, targetPath)
+    } finally {
+      this.pendingTransactions -= 1
+      release()
     }
   }
 

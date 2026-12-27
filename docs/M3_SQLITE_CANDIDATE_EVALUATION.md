@@ -25,7 +25,7 @@ The adapter uses:
 
 ## Limitations and production blockers
 
-Node's v24.23.0 documentation labels node:sqlite Stability 1.2 (release candidate). DatabaseSync operations execute synchronously, so a production service must not run unbounded database work on the main HTTP event loop. The test adapter's one-connection serialization does not establish cross-process concurrency or safe multi-instance deployment. The open PR #23 adds a test using two independent SQLite connections in separate Node worker threads to exercise the write lock and prove a competing allocation cannot overrun the obligation. This is a test harness check, not a production worker-isolation architecture.
+Node's v24.23.0 documentation labels node:sqlite Stability 1.2 (release candidate). DatabaseSync operations execute synchronously, so a production service must not run unbounded database work on the main HTTP event loop. The test adapter's one-connection serialization does not establish cross-process concurrency or safe multi-instance deployment. PR #23 merged a test using two independent SQLite connections in separate Node worker threads to exercise the write lock and prove a competing allocation cannot overrun the obligation. PR #24 adds a test-only snapshot/restore rehearsal using Node's sqlite.backup() API, a SHA-256 manifest, PRAGMA integrity_check, PRAGMA foreign_key_check and repository-level record verification after restore. Neither test is a production backup/recovery design.
 
 Before any production consideration, a separate design and independent review must establish:
 1. Worker/process isolation for synchronous database calls and a bounded request queue.
@@ -35,12 +35,13 @@ Before any production consideration, a separate design and independent review mu
 5. Load limits, monitoring, failure handling and disaster-recovery objectives.
 6. Stable runtime API support and explicit owner/Committee approval.
 7. A real process-level contention and crash-recovery test in the target deployment environment.
+8. Encrypted/offsite backup handling, signed or otherwise trusted manifests, key custody, backup scheduling, restore-point objectives, recovery-time objectives and an independently witnessed restore rehearsal.
 
 The current adapter is not imported by server routes, does not hold real family/financial data, and does not enable any production feature flag. It is a test harness, not a production database decision.
 
 ## Source references
 
-- Node.js v24.23.0 SQLite API: https://nodejs.org/download/release/v24.23.0/docs/api/sqlite.html
+- Node.js v24.23.0 SQLite API, including sqlite.backup(): https://nodejs.org/download/release/v24.23.0/docs/api/sqlite.html
 - sql.js README: https://github.com/sql-js/sql.js/
 - Official SQLite Wasm README: https://github.com/sqlite/sqlite-wasm
 - @sqlite.org/sqlite-wasm package metadata and license: https://www.npmjs.com/package/@sqlite.org/sqlite-wasm

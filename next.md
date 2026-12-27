@@ -7,7 +7,7 @@ Updated: 2026-12-27
 - **M0 formal closure:** COMPLETE — owner-reported E01–E08 accepted offline; Committee decision LJM-RES-2026-12-26, effective 2026-12-27.
 - **M1:** COMPLETE — PR #17 merged; exact-head CI and documentation validation passed.
 - **M2 identity architecture:** BASELINE MERGED — PR #18, merge commit 82f35b19a3ec1a74e0b6abb4db0a763f168a1978. Exact-head CI Run #101 and documentation validation Run #145 passed; post-merge main CI Run #102 and docs validation Run #146 passed.
-- **M3:** runtime contracts merged through PR #21; the test-only Node SQLite adapter merged through PR #22, merge commit `a29b02f6d17bca3cddc880f0edb36ae10aeaf72e`. Exact-head CI #121/docs #165 and post-merge main CI #122/docs #166 passed. PR #23 adds non-production worker-thread contention, scope, append-only and schema-version tests. Production worker/process isolation, cross-process deployment, backup/restore, independent review and approval remain outstanding.
+- **M3:** runtime contracts merged through PR #21; the test-only Node SQLite adapter merged through PR #22, merge commit `a29b02f6d17bca3cddc880f0edb36ae10aeaf72e`. Exact-head CI #121/docs #165 and post-merge main CI #122/docs #166 passed. PR #23 merged non-production worker-thread contention, scope, append-only and schema-version tests. Exact-head CI #130/docs #174 and post-merge main CI #131/docs #175 passed. PR #24 adds a test-only SQLite snapshot/restore rehearsal; production worker/process isolation, cross-process deployment, backup/restore, independent review and approval remain outstanding.
 - **Production:** NOT AUTHORIZED. No real HOF/family data, staff login, live payments, production deployment, deletion, contact masking or backup expiry.
 
 ## M0 evidence — redacted owner-reported status
@@ -48,7 +48,8 @@ The public repository contains redacted owner-reported statuses only. Signed opi
 - Repository ports define scoped family, policy, obligation, payment, receipt and audit access.
 - A test-only in-memory reference adapter exercises uniqueness, idempotency, scope isolation, allocation limits, rollback, transaction-handle expiry and serialized concurrent writes.
 - A test-only Node SQLite file-backed adapter merged through PR #22 exercises database reopen, SQL foreign-key/unique constraints, idempotency, allocation limits, rollback and append-only triggers.
-- PR #23: https://github.com/Rofikali/LJM-Platform/pull/23 — adds independent-connection worker-thread contention, resource-scope checks, full append-only trigger coverage and future-schema rejection; CI validation is pending.
+- PR #23: https://github.com/Rofikali/LJM-Platform/pull/23 — merged as `2b67a90fdd129737b986defdb2490371748f53f2`; independent-connection worker-thread contention, resource-scope checks, full append-only trigger coverage and future-schema rejection. Exact-head CI #130/docs #174 and post-merge main CI #131/docs #175 passed.
+- PR #24: test-only backup/restore rehearsal using Node SQLite backup, checksum, integrity/foreign-key checks and synthetic record restoration; CI pending.
 - PR #22 merge commit: `a29b02f6d17bca3cddc880f0edb36ae10aeaf72e`.
 - Exact-head CI #121: https://github.com/Rofikali/LJM-Platform/actions/runs/52120603682
 - Exact-head docs validation #165: https://github.com/Rofikali/LJM-Platform/actions/runs/52120603831
@@ -65,7 +66,7 @@ The public repository contains redacted owner-reported statuses only. Signed opi
 
 ## Next steps
 
-1. Complete PR #23 exact-head CI and documentation validation; then evaluate process-level locking, API-stability strategy, migration, crash recovery and backup/restore.
+1. Complete PR #24 backup/restore tests; then evaluate process-level locking, schema migration, crash recovery and reconciliation.
 2. Obtain independent application-security review of the M1/M2/M3 boundaries and remediate findings.
 3. Obtain owner/Committee approval before provider selection, production identity, durable persistence or live financial operations.
 4. Keep every production/payment/deletion/masking/backup-expiry flag false.
