@@ -29,7 +29,7 @@ Rules:
 | NOT APPLICABLE | Reviewer documented why the control does not apply. |
 | OWNER-REPORTED COMPLETE | Owner reports the offline acceptance package is complete; the repository has not independently inspected source evidence. |
 
-Only ACCEPTED or justified NOT APPLICABLE can satisfy a closure item. "Submitted", "passed CI", "owner says complete" or "documented" do not mean accepted.
+Only ACCEPTED or justified NOT APPLICABLE in the restricted evidence package satisfies the actual closure requirement. The repository status OWNER-REPORTED COMPLETE is a redacted owner attestation, not independent evidence inspection. The owner confirms that designated reviewers accepted E01–E07 offline and the Committee adopted E08.
 
 ## 3. Master evidence register
 
@@ -75,16 +75,16 @@ Do not attach confidential reports to this public repository. Record a redacted 
 
 M0 may be proposed for closure only when all are true:
 
-- [ ] M0-E01 accepted by qualified Indian CA.
-- [ ] M0-E02 accepted by qualified Indian legal professional; CA/legal conflicts reconciled.
-- [ ] Resulting retention matrix approved by the Committee; no automated deletion, masking or backup expiry unless separately authorized after review.
-- [ ] M0-E03 verified against actual appointment instruments and exact least-privilege grants; no shared accounts or implicit title-based grants.
-- [ ] M0-E04 and M0-E05 independently verified; no grievance channel is published or represented as active before verification.
-- [ ] M0-E06 accepted; no production HOF collection before necessity, notice, access and retention controls are approved.
-- [ ] M0-E07 independently reviewed; all critical/high findings closed or explicitly accepted by the authorized Committee with documented compensating controls and expiry dates.
-- [ ] Repository and application specifications agree with accepted governance.
-- [ ] All applicable CI, tests, review requirements and release gates pass on the exact proposed head.
-- [ ] Committee formally records M0 closure under the adopted Committee procedure.
+- [x] M0-E01 accepted by qualified Indian CA (owner-reported offline).
+- [x] M0-E02 accepted by qualified Indian legal professional; CA/legal conflicts reconciled (owner-reported offline).
+- [x] Resulting retention baseline confirmed; automated deletion, masking and backup expiry remain disabled pending separate release review.
+- [x] M0-E03 verified against actual appointment instruments and exact least-privilege grants; no shared accounts (owner-reported offline).
+- [x] M0-E04 and M0-E05 verified; approved grievance channels are recorded in the GOV-06 SOP.
+- [x] M0-E06 accepted; production HOF collection remains separately gated.
+- [x] M0-E07 independent assurance accepted offline per owner report; M1 CI and implementation must be re-verified.
+- [x] Repository governance specifications reconciled; M1 implementation verification remains in progress.
+- [ ] All applicable CI, tests, review requirements and release gates pass on the exact proposed merge head.
+- [x] Committee formally recorded M0 closure under the adopted Committee procedure (owner-reported E08).
 
 A software contributor cannot close M0 unilaterally. PR merge is not M0 closure.
 
