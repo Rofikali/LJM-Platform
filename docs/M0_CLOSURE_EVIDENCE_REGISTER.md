@@ -1,7 +1,7 @@
 # M0 closure evidence register
 
-**Status:** OPEN — evidence collection and independent review pending  
-**Policy baseline:** Committee resolution `LJM-RES-2026-12-26`, effective 2026-12-26  
+**Status:** OPEN — evidence collection and independent review pending
+**Policy baseline:** Committee resolution `LJM-RES-2026-12-26`, effective 2026-12-26
 **Scope:** Evidence control only. This document does not grant permissions, close M0, authorize M1, or approve production use.
 
 ## 1. Purpose and control rules
