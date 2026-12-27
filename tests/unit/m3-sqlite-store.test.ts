@@ -1,8 +1,12 @@
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { DatabaseSync } from 'node:sqlite'
+import process from 'node:process'
 import { describe, expect, it } from 'vitest'
+
+const sqliteBuiltin = process.getBuiltinModule('node:sqlite')
+if (!sqliteBuiltin) throw new Error('NODE_SQLITE_BUILTIN_UNAVAILABLE')
+const { DatabaseSync } = sqliteBuiltin as typeof import('node:sqlite')
 import type { TransactionRepositories } from '../../application/ports/repositories'
 import { SqliteTransactionalStore } from '../../infrastructure/testing/sqlite-transactional-store'
 import {

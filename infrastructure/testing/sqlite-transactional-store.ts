@@ -1,4 +1,5 @@
-import { DatabaseSync } from 'node:sqlite'
+import process from 'node:process'
+import type { DatabaseSync as DatabaseSyncInstance } from 'node:sqlite'
 import { validateAuditEvent } from '../../domain/audit/events'
 import { validateContributionPolicy, validateMonthlyObligation } from '../../domain/contributions/model'
 import { validateFamilyRecord } from '../../domain/family/family'
@@ -15,6 +16,10 @@ import type {
   TransactionManager,
   TransactionRepositories
 } from '../../application/ports/repositories'
+
+const sqliteBuiltin = process.getBuiltinModule('node:sqlite')
+if (!sqliteBuiltin) throw new Error('NODE_SQLITE_BUILTIN_UNAVAILABLE')
+const { DatabaseSync } = sqliteBuiltin as typeof import('node:sqlite')
 
 type SqlParameter = string | number | null
 type Validation<T> =
@@ -123,7 +128,7 @@ CREATE TRIGGER IF NOT EXISTS audit_events_no_delete
 PRAGMA user_version = 1;
 `
 
-function queryOne<T>(database: DatabaseSync, sql: string, params: SqlParameter[] = []): T | undefined {
+function queryOne<T>(database: DatabaseSyncInstance, sql: string, params: SqlParameter[] = []): T | undefined {
   const statement = database.prepare(sql)
   try {
     return statement.get(...params) as unknown as T | undefined
@@ -132,7 +137,7 @@ function queryOne<T>(database: DatabaseSync, sql: string, params: SqlParameter[]
   }
 }
 
-function queryAll<T>(database: DatabaseSync, sql: string, params: SqlParameter[] = []): T[] {
+function queryAll<T>(database: DatabaseSyncInstance, sql: string, params: SqlParameter[] = []): T[] {
   const statement = database.prepare(sql)
   try {
     return statement.all(...params) as unknown as T[]
@@ -141,7 +146,7 @@ function queryAll<T>(database: DatabaseSync, sql: string, params: SqlParameter[]
   }
 }
 
-function execute(database: DatabaseSync, sql: string, params: SqlParameter[] = []): void {
+function execute(database: DatabaseSyncInstance, sql: string, params: SqlParameter[] = []): void {
   const statement = database.prepare(sql)
   try {
     statement.run(...params)
@@ -181,7 +186,7 @@ function validatePageSize(pageSize: number): void {
   }
 }
 
-function createRepositories(database: DatabaseSync, assertActive: () => void): TransactionRepositories {
+function createRepositories(database: DatabaseSyncInstance, assertActive: () => void): TransactionRepositories {
   const families: FamilyRepository = {
     async create(record) {
       assertActive()
@@ -497,7 +502,7 @@ function createRepositories(database: DatabaseSync, assertActive: () => void): T
  * one synchronous connection and serialized transactions. It is test-only.
  */
 export class SqliteTransactionalStore implements TransactionManager {
-  private readonly database: DatabaseSync
+  private readonly database: DatabaseSyncInstanceInstance
   private queue: Promise<void> = Promise.resolve()
   private pendingTransactions = 0
   private closed = false
