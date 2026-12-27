@@ -1,6 +1,6 @@
 # ADR-0016: OS-process termination rollback test
 
-- Status: Proposed for test-only evaluation in PR #26; not production crash-recovery qualification
+- Status: Accepted and implemented for test-only evaluation through PR #26; exact-head CI #138/docs #182 and post-merge main CI #140/docs #184 passed. Not production crash-recovery qualification
 - Date: 2026-12-27
 
 ## Context
