@@ -1,6 +1,6 @@
 # ADR-0014: Node SQLite snapshot and restore test harness
 
-- Status: Proposed for test-only evaluation in PR #24; not a production backup policy
+- Status: Accepted and implemented for test-only evaluation through PR #24; not a production backup policy
 - Date: 2026-12-27
 
 ## Context

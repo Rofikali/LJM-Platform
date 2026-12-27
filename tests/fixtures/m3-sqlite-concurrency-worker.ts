@@ -3,7 +3,7 @@ import { SqliteTransactionalStore } from '../../infrastructure/testing/sqlite-tr
 import { syntheticPayment } from './m3-synthetic.ts'
 
 interface WorkerInput {
-  readonly mode: 'hold' | 'compete'
+  readonly mode: 'hold' | 'compete' | 'crash'
   readonly path: string
   readonly signalBuffer: SharedArrayBuffer
 }
@@ -15,9 +15,12 @@ const input = workerData as WorkerInput
 const signal = new Int32Array(input.signalBuffer)
 
 function waitForSignal(index: number): void {
-  Atomics.wait(signal, index, 0, 15_000)
-  if (Atomics.load(signal, index) !== 1) {
-    throw new Error(`SQLITE_WORKER_SIGNAL_TIMEOUT:${index}`)
+  const deadline = Date.now() + 15_000
+  while (Atomics.load(signal, index) !== 1) {
+    const remainingMs = deadline - Date.now()
+    if (remainingMs <= 0) throw new Error(`SQLITE_WORKER_SIGNAL_TIMEOUT:${index}`)
+    // Short waits let the worker respond promptly to an external termination request.
+    Atomics.wait(signal, index, 0, Math.min(remainingMs, 100))
   }
 }
 
@@ -25,7 +28,7 @@ async function run(): Promise<void> {
   const store = new SqliteTransactionalStore(input.path, 10_000)
   try {
     port.postMessage({ type: 'ready' })
-    if (input.mode === 'hold') {
+    if (input.mode === 'hold' || input.mode === 'crash') {
       waitForSignal(0)
       await store.runInTransaction(async (repositories) => {
         await repositories.payments.createOrReplay(syntheticPayment)
