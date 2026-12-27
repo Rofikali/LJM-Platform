@@ -1,4 +1,5 @@
 import { fork } from 'node:child_process'
+import type { ForkOptions } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -724,6 +725,66 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
         Atomics.store(signal, 0, 1)
         Atomics.notify(signal, 0)
         await worker.terminate().catch(() => 0)
+      }
+    })
+  }, 20_000)
+
+  it('serializes competing allocations across independent OS processes', async () => {
+    await withTemporaryStore(async (seedStore, path) => {
+      await seedStore.runInTransaction(repositories => seedBase(repositories))
+      seedStore.close()
+
+      const fixturePath = fileURLToPath(new URL('../fixtures/m3-sqlite-process-concurrency.ts', import.meta.url))
+      const options: ForkOptions = { execArgv: ['--import', 'tsx'], stdio: ['ignore', 'ignore', 'ignore', 'ipc'] }
+      const holder = fork(fixturePath, ['hold', path], options)
+      const contender = fork(fixturePath, ['compete', path], options)
+      const holderExit = waitForChildExit(holder)
+      const contenderExit = waitForChildExit(contender)
+
+      try {
+        const holderReady = waitForChildMessage(holder, 'ready')
+        const contenderReady = waitForChildMessage(contender, 'ready')
+        await Promise.all([holderReady, contenderReady])
+
+        const transactionHeld = waitForChildMessage(holder, 'transaction-held')
+        const attempting = waitForChildMessage(contender, 'attempting')
+        const contenderResult = waitForChildMessage(contender, 'result')
+        const holderCommitted = waitForChildMessage(holder, 'committed')
+        holder.send({ type: 'start' })
+        await transactionHeld
+        contender.send({ type: 'start' })
+        await attempting
+
+        const beforeCommit = await Promise.race([
+          contenderResult.then(() => 'completed'),
+          new Promise<'blocked'>(resolve => setTimeout(() => resolve('blocked'), 100))
+        ])
+        expect(beforeCommit).toBe('blocked')
+
+        holder.send({ type: 'commit' })
+        await holderCommitted
+        const result = await contenderResult
+        expect(result.error).toBe('OBLIGATION_ALLOCATION_EXCEEDS_REMAINING_DUE')
+        expect(await holderExit).toEqual({ code: 0, signal: null })
+        expect(await contenderExit).toEqual({ code: 0, signal: null })
+
+        const reopened = new SqliteTransactionalStore(path)
+        try {
+          expect(reopened.countsForTests()).toMatchObject({
+            families: 1,
+            policies: 1,
+            obligations: 1,
+            payments: 1,
+            receipts: 0,
+            auditEvents: 0
+          })
+        } finally {
+          reopened.close()
+        }
+      } finally {
+        if (holder.exitCode === null && holder.signalCode === null) holder.kill('SIGKILL')
+        if (contender.exitCode === null && contender.signalCode === null) contender.kill('SIGKILL')
+        await Promise.all([holderExit, contenderExit])
       }
     })
   }, 20_000)

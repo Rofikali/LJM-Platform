@@ -5,7 +5,7 @@
 - M0 formal closure: COMPLETE by owner-reported E01–E08 offline evidence and Committee decision LJM-RES-2026-12-26, effective 2026-12-27.
 - M1: COMPLETE — PR #17 merged; exact-head CI and documentation validation passed.
 - M2: BASELINE MERGED — PR #18; identity design and pure-policy scaffold only.
-- M3: test-only runtime contracts and SQLite harnesses are merged through PR #26. PR #25 worker-thread termination exact-head CI #136/docs #180 and post-merge main CI #137/docs #181 passed. PR #26 OS-process termination exact-head CI #138/docs #182 and post-merge main CI #140/docs #184 passed. No production database is connected.
+- M3: test-only runtime contracts and SQLite harnesses are merged through PR #26. PR #25 worker-thread termination exact-head CI #136/docs #180 and post-merge main CI #137/docs #181 passed. PR #26 OS-process termination exact-head CI #138/docs #182 and post-merge main CI #140/docs #184 passed. PR #30 schema v1-to-v2 migration exact-head CI #146/docs #190 and post-merge main CI #148/docs #192 passed. PR #29 adds cross-process contention testing. No production database is connected.
 - Production release: NOT AUTHORIZED.
 - No real family/HOF data, staff accounts, authentication provider, live payment execution, production deployment, deletion, contact masking or backup expiry.
 
@@ -45,6 +45,7 @@
 - [x] PR #25 test-only abrupt worker-thread termination rollback and database reopen/integrity check. Exact-head CI #136/docs #180 and post-merge main CI #137/docs #181 passed.
 - [x] PR #26 test-only OS-process SIGKILL during an uncommitted write, followed by database reopen and integrity/foreign-key checks. Exact-head CI #138/docs #182 and post-merge main CI #140/docs #184 passed.
 - [x] PR #30 test-only schema v1-to-v2 migration, migration-history append-only ledger, resource-scope preflight, SQL-level scope guards and atomic rollback on invalid legacy rows. Exact-head CI #146/docs #190 and post-merge main CI #148/docs #192 passed.
+- [ ] PR #29 test-only separate-process write contention and allocation serialization (CI pending).
 - [ ] Production persistence qualification: worker isolation, cross-process concurrency, backup/restore, crash recovery, migration and independent review.
 - [ ] Independent review of data model, authorization boundary and financial invariants.
 - [ ] Owner/Committee approval before any production data or financial write path.

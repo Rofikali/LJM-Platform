@@ -7,7 +7,7 @@
 - **M0 formal closure:** COMPLETE — E01–E08 are owner-reported complete from restricted offline evidence under resolution LJM-RES-2026-12-26, effective 2026-12-27. Source evidence remains offline and is not independently verified by this repository.
 - **M1 engineering foundation:** COMPLETE — merged through PR #17; exact-head CI and documentation validation passed.
 - **M2 identity architecture:** BASELINE MERGED through PR #18 — provider-neutral architecture and pure policy scaffold; no provider, credentials or sessions.
-- **M3 domain/persistence:** runtime contracts and test-only Node SQLite qualification slices merged through PRs #21–#26. Exact-head and post-merge CI/docs checks passed for transaction, contention, snapshot/restore, worker-thread termination and OS-process SIGKILL tests. Test-only schema v1-to-v2 migration merged through PR #30; production persistence qualification and independent review remain outstanding.
+- **M3 domain/persistence:** runtime contracts and test-only Node SQLite qualification slices merged through PRs #21–#26. PR #30 merged a test-only v1-to-v2 migration and database-level resource-scope guards; PR #29 adds separate-process write-contention/allocation serialization tests. Production persistence qualification and independent review remain outstanding.
 - **Production:** NOT AUTHORIZED — no real family data, staff login, live payments, deployment, contact masking, backup expiry or deletion automation.
 
 See docs/README.md for the documentation index and next.md for the current checkpoint.
