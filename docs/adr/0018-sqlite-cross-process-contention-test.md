@@ -1,6 +1,6 @@
 # ADR-0018: Cross-process SQLite contention test
 
-- Status: Proposed for test-only evaluation in PR #29; not production multi-instance qualification
+- Status: Accepted and implemented for test-only evaluation through PR #29; exact-head CI #152/docs #196 and post-merge main CI #154/docs #198 passed. Not production multi-instance qualification
 - Date: 2026-12-27
 
 ## Context
