@@ -45,11 +45,13 @@ for path in sorted((ROOT / "docs").rglob("*.md")) + [ROOT / "README.md", ROOT / 
         if line.rstrip(" \t") != line:
             fail(f"{rel}:{line_no}: trailing whitespace")
 
-# Guard a small set of high-impact M0 invariants against accidental drift.
+# Guard high-impact M0 invariants against accidental documentation drift.
 register = (ROOT / "docs" / "M0_DECISION_REGISTER.md").read_text(encoding="utf-8")
 expenses = (ROOT / "docs" / "EXPENSE_WORKFLOW.md").read_text(encoding="utf-8")
 payments = (ROOT / "docs" / "PAYMENT_RULES.md").read_text(encoding="utf-8")
 reversals = (ROOT / "docs" / "REVERSAL_WORKFLOW.md").read_text(encoding="utf-8")
+retention = (ROOT / "docs" / "RETENTION_SCHEDULE.md").read_text(encoding="utf-8")
+permissions = (ROOT / "docs" / "M0_PERMISSION_MATRIX.md").read_text(encoding="utf-8")
 checks = {
     "family contribution starts in joining month": "joining calendar month" in register.lower(),
     "no earlier-month back-billing": "no earlier-month back-billing" in register.lower(),
@@ -61,7 +63,10 @@ checks = {
     "no penalty by default": "no interest" in payments.lower() and "penalty" in payments.lower(),
     "no member/family login": "no member" in register.lower() and "no public self-registration" in register.lower(),
     "standard reversal approver is President OR Secretary": "president or secretary" in reversals.lower() and "no self-approval" in reversals.lower(),
-    "GOV-09 automation remains disabled": "disabled" in (ROOT / "docs" / "RETENTION_SCHEDULE.md").read_text(encoding="utf-8").lower() and "ca/legal review" in (ROOT / "docs" / "RETENTION_SCHEDULE.md").read_text(encoding="utf-8").lower(),
+    "GOV-09 automation remains disabled": "disabled" in retention.lower() and "ca/legal review" in retention.lower(),
+    "M0 has no delete permission keys": "data.delete.request" not in permissions and "data.delete.execute" not in permissions,
+    "M0 explicitly prohibits hard-delete endpoints and destructive automation": "no hard-delete endpoint" in permissions.lower() and "no automated deletion" in permissions.lower(),
+    "retention review permission is non-destructive": "data.retention.review" in permissions and "review-only" in permissions.lower(),
 }
 for description, passed in checks.items():
     if not passed:
