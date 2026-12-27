@@ -66,6 +66,8 @@ agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
 privacy = (ROOT / "docs" / "PRIVACY.md").read_text(encoding="utf-8")
 rbac = (ROOT / "docs" / "RBAC.md").read_text(encoding="utf-8")
 fields = (ROOT / "docs" / "M0_DATA_FIELDS_SPEC.md").read_text(encoding="utf-8")
+owner_history = (ROOT / "docs" / "M0_OWNER_DECISIONS_FOLLOWUP.md").read_text(encoding="utf-8")
+old_policy = (ROOT / "docs" / "M0_GOVERNANCE_OPERATIONS_POLICY_DRAFT.md").read_text(encoding="utf-8")
 retention_permission_row = next(
     (line for line in permissions.splitlines() if line.startswith("| Retention |")),
     "",
@@ -92,6 +94,9 @@ checks = {
     "RBAC contains no delete permission or deletion authority": "no delete permission key exists" in rbac.lower() and "delete an eligible record" not in rbac.lower() and "deletion requires explicit instruction" not in rbac.lower(),
     "RBAC reflects ratified tiered expense authority": "treasurer may independently approve" in rbac.lower() and "president AND secretary jointly approve" in rbac,
     "HOF data specification prohibits disposition under M0": "no delete permission" in fields.lower() and "no office-holder title" in fields.lower() and "data.retention.review" in fields,
+    "historical owner addendum is explicitly superseded": "historical / superseded" in owner_history.lower() and "not an operative policy" in owner_history.lower(),
+    "pre-ratification operations draft is archived": "superseded historical draft" in old_policy.lower() and "not an operative policy" in old_policy.lower(),
+    "public historical addendum contains no office-holder name mapping": "mobin-da" not in owner_history.lower() and "putul-babu" not in owner_history.lower(),
 }
 for description, passed in checks.items():
     if not passed:
