@@ -2,7 +2,7 @@
 
 **Status:** Plan and acceptance criteria only — no security audit or implementation is claimed.
 **Target:** Demonstrate that the non-production M1 foundation can enforce the ratified governance rules before any production use.
-**Current gate:** M0 remains OPEN; M1 remains GATED.
+**Current status:** M0 closure is owner-reported COMPLETE (2026-12-27); M1 non-production foundation is authorized/in progress. E07 offline assurance is owner-reported complete; M1 CI and implementation checks must be repeated on the actual repository build.
 
 ## 1. Security objectives
 
