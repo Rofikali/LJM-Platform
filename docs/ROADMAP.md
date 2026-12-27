@@ -1,6 +1,6 @@
 # Engineering roadmap — M0 to M9
 
-Status: M0 formally closed by owner-reported E01–E08 evidence and E08 Committee decision effective 2026-12-27. M1 foundation is merged. M2 identity architecture is in progress. No production identity, real family/financial data or deployment before separate approval and independent review.
+Status: M0 formally closed by owner-reported E01–E08 evidence and E08 Committee decision effective 2026-12-27. M1 foundation and M2 identity architecture are merged. M3 domain/persistence design documentation is being submitted. No production identity, real family/financial data or deployment before separate approval and independent review.
 
 ## M0 — Product specification and governance
 Goal: Resolve organizational and financial policy before code.
@@ -12,18 +12,17 @@ Status: COMPLETE — Nuxt/Vue/strict TypeScript, pinned pnpm, lint/typecheck/bui
 
 ## M2 — Identity, authentication and permission architecture
 Goal: Define the trust model for individually authenticated privileged staff without activating credentials.
-Work: eligible account categories; separation of office authority and application grants; appointment/delegation evidence; account lifecycle; MFA and recovery requirements; provider evaluation criteria; session security; grant issuance/revocation; audit requirements; threat model; pure provisioning-readiness policy.
-Acceptance: documented architecture and threat model; pure policy tests pass; provider choice and production integration remain gated by independent security review and owner/Committee approval.
-Current status: architecture and policy scaffold in progress. No provider, credentials, sessions or real accounts.
+Status: BASELINE MERGED through PR #18; pure provisioning-readiness and lifecycle policy only. Provider selection, independent security review and production integration remain gated.
+No provider, credentials, sessions or real accounts are activated.
 
 ## M3 — Domain schemas and transactional persistence design
-Goal: Define safe domain contracts and persistence boundary.
-Work: HOF six-field schema; family aggregate and contribution obligation snapshots; typed repository ports; ID/clock ports; schema versioning; transactional storage selection; backup manifest and restore plan. JSON may be used only for synthetic local prototype tests; evaluate SQLite/transactional database before multi-admin financial use.
-Acceptance: schema and repository contract tests; migration/recovery/restore design; no production data until independent review and separate authorization.
+Goal: Define safe domain contracts and persistence boundary before implementing storage.
+Current submission: bounded contexts, aggregate boundaries, six-field HOF privacy boundary, paise/time/obligation/allocation invariants, repository/transaction ports, idempotency, persistence decision criteria, threat/recovery requirements and test strategy.
+Acceptance still requires typed runtime schemas, repository contract tests, a qualified transactional adapter, fault/concurrency tests and independent review. JSON is local synthetic single-process prototype only. SQLite is a candidate for evaluation, not an approved production selection. No production data or live write path.
 
 ## M4 — Authentication and staff access implementation
 Goal: Integrate the approved identity provider and enforce privileged staff access.
-Work: server-side OIDC/provider integration; callback and issuer/audience validation; MFA/passkeys; secure sessions/cookies; CSRF; throttling; account provisioning and lifecycle sync; exact permission grants; suspension/revocation; session invalidation; audit events.
+Work: server-side provider integration; callback and issuer/audience validation; MFA/passkeys; secure sessions/cookies; CSRF; throttling; account provisioning and lifecycle sync; exact permission grants; suspension/revocation; session invalidation; audit events.
 Acceptance: independent security review, auth/session tests, cross-resource IDOR and privilege-escalation tests. No member/family authentication.
 
 ## M5 — Family and HOF registry
@@ -52,4 +51,4 @@ Work: transactional storage qualification; threat model; independent security te
 Acceptance: all gates pass; no unresolved critical/high issue; tested restore and rollback; explicit human owner go/no-go. No automatic deployment/release from docs PR.
 
 ## Dependency order
-M0 (CLOSED) → M1 (COMPLETE) → M2 (identity architecture) → M3 (domain/persistence design) → M4 (approved authentication implementation) → M5–M8 (application capabilities) → M9 (production qualification). Security and privacy are continuous gates, not final-phase-only.
+M0 (CLOSED) → M1 (COMPLETE) → M2 (BASELINE MERGED) → M3 (DESIGN SUBMISSION) → M4 (approved authentication implementation) → M5–M8 (application capabilities) → M9 (production qualification). Security and privacy are continuous gates, not final-phase-only.
