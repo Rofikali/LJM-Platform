@@ -4,12 +4,13 @@ import { validateEmergencyOverride } from '../../domain/ledger/emergency-overrid
 const base = {
   id: 'EMERGENCY-SYNTH-001',
   requesterId: 'REQUESTER-001',
+  resourceScope: 'org:ljm',
   amountPaise: 2_500_000,
   occurredAt: '2026-12-27T10:00:00.000Z',
   auditLoggedAt: '2026-12-28T10:00:00.000Z',
   approvals: [
-    { actorId: 'PRESIDENT-001', officeRole: 'President' as const },
-    { actorId: 'SECRETARY-001', officeRole: 'Secretary' as const }
+    { actorId: 'PRESIDENT-001', officeRole: 'President' as const, resourceScope: 'org:ljm' },
+    { actorId: 'SECRETARY-001', officeRole: 'Secretary' as const, resourceScope: 'org:ljm' }
   ],
   recordedBy: 'TREASURER-001'
 }
