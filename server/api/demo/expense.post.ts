@@ -4,13 +4,17 @@ import { isValidPaise } from '../../../domain/ledger/money'
 
 export default defineEventHandler(async (event) => {
   assertNonProductionDemo()
-  const body = await readBody<{
+  const rawBody: unknown = await readBody(event)
+  if (typeof rawBody !== 'object' || rawBody === null || Array.isArray(rawBody)) {
+    throw createError({ statusCode: 400, statusMessage: 'Invalid synthetic expense preview input' })
+  }
+  const body = rawBody as {
     amountPaise?: unknown
     relatedCommitmentPaise?: unknown
     monthlyAggregatePaise?: unknown
     annualBudgetRemainingPaise?: unknown
     category?: unknown
-  }>(event)
+  }
 
   const amountPaise = body.amountPaise
   const relatedCommitmentPaise = body.relatedCommitmentPaise
