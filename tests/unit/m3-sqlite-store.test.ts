@@ -373,6 +373,7 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
           month: 2,
           resourceScope: 'org:other'
         })
+        await repositories.payments.createOrReplay(syntheticPayment)
         await repositories.payments.createOrReplay({
           ...syntheticPayment,
           id: 'PAYMENT_SYNTH_002',
