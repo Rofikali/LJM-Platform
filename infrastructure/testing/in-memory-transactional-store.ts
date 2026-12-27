@@ -94,9 +94,10 @@ function idempotencyIndex(resourceScope: string, actorId: string, requestKey: st
   return JSON.stringify([resourceScope, actorId, 'PAYMENT_RECORD', requestKey])
 }
 
-function createRepositories(state: StoreState): TransactionRepositories {
+function createRepositories(state: StoreState, assertActive: () => void): TransactionRepositories {
   const families: FamilyRepository = {
     async create(record) {
+      assertActive()
       const result = validateFamilyRecord(record)
       if (!result.success) throw new TypeError('INVALID_FAMILY_RECORD')
       const id = result.data.hof.family_id
@@ -104,10 +105,12 @@ function createRepositories(state: StoreState): TransactionRepositories {
       state.families.set(id, cloneFamily(result.data))
     },
     async getById(id, resourceScope) {
+      assertActive()
       const record = state.families.get(id)
       return record && record.resourceScope === resourceScope ? cloneFamily(record) : null
     },
     async listByScope(resourceScope, pageSize, afterId) {
+      assertActive()
       const records = [...state.families.values()]
         .filter(record => record.resourceScope === resourceScope)
         .sort((left, right) => left.hof.family_id.localeCompare(right.hof.family_id))
@@ -119,6 +122,7 @@ function createRepositories(state: StoreState): TransactionRepositories {
 
   const contributionPolicies: ContributionPolicyRepository = {
     async create(record) {
+      assertActive()
       const result = validateContributionPolicy(record)
       if (!result.success) throw new TypeError('INVALID_CONTRIBUTION_POLICY')
       if (state.policies.has(result.data.id)) throw new RepositoryConflictError('POLICY_ID_ALREADY_EXISTS')
@@ -128,6 +132,7 @@ function createRepositories(state: StoreState): TransactionRepositories {
       state.policies.set(result.data.id, { ...result.data })
     },
     async listAll() {
+      assertActive()
       return [...state.policies.values()]
         .sort((left, right) => left.effectiveFrom.localeCompare(right.effectiveFrom))
         .map(item => ({ ...item }))
@@ -136,6 +141,7 @@ function createRepositories(state: StoreState): TransactionRepositories {
 
   const obligations: ObligationRepository = {
     async create(record) {
+      assertActive()
       const result = validateMonthlyObligation(record)
       if (!result.success) throw new TypeError('INVALID_MONTHLY_OBLIGATION')
       const family = state.families.get(result.data.familyId)
@@ -152,10 +158,12 @@ function createRepositories(state: StoreState): TransactionRepositories {
       state.obligationKeys.add(key)
     },
     async getById(id, resourceScope) {
+      assertActive()
       const record = state.obligations.get(id)
       return record && record.resourceScope === resourceScope ? { ...record } : null
     },
     async getByFamilyPeriod(familyId, year, month, resourceScope) {
+      assertActive()
       const record = [...state.obligations.values()].find(item =>
         item.familyId === familyId && item.year === year && item.month === month && item.resourceScope === resourceScope
       )
@@ -165,6 +173,7 @@ function createRepositories(state: StoreState): TransactionRepositories {
 
   const payments: PaymentRepository = {
     async createOrReplay(record) {
+      assertActive()
       const result = validatePaymentRecord(record)
       if (!result.success) throw new TypeError('INVALID_PAYMENT_RECORD')
       const key = idempotencyIndex(result.data.resourceScope, result.data.recordedBy, result.data.idempotencyKey)
@@ -204,6 +213,7 @@ function createRepositories(state: StoreState): TransactionRepositories {
       return { outcome: 'CREATED', payment: clonePayment(stored) }
     },
     async getById(id, resourceScope) {
+      assertActive()
       const record = state.payments.get(id)
       return record && record.resourceScope === resourceScope ? clonePayment(record) : null
     }
@@ -211,6 +221,7 @@ function createRepositories(state: StoreState): TransactionRepositories {
 
   const receipts: ReceiptRepository = {
     async create(record) {
+      assertActive()
       const result = validateReceiptRecord(record)
       if (!result.success) throw new TypeError('INVALID_RECEIPT_RECORD')
       const payment = state.payments.get(result.data.paymentId)
@@ -225,6 +236,7 @@ function createRepositories(state: StoreState): TransactionRepositories {
       state.receiptNumbers.add(result.data.receiptNumber)
     },
     async getByNumber(receiptNumber, resourceScope) {
+      assertActive()
       const record = [...state.receipts.values()].find(item =>
         item.receiptNumber === receiptNumber && item.resourceScope === resourceScope
       )
@@ -234,12 +246,14 @@ function createRepositories(state: StoreState): TransactionRepositories {
 
   const auditEvents: AuditEventRepository = {
     async append(event) {
+      assertActive()
       const result = validateAuditEvent(event)
       if (!result.success) throw new TypeError('INVALID_AUDIT_EVENT')
       if (state.auditEvents.has(result.data.id)) throw new RepositoryConflictError('AUDIT_EVENT_ID_ALREADY_EXISTS')
       state.auditEvents.set(result.data.id, cloneAuditEvent(result.data))
     },
     async listForTarget(targetType, targetId, resourceScope) {
+      assertActive()
       return [...state.auditEvents.values()]
         .filter(event => event.targetType === targetType && event.targetId === targetId && event.resourceScope === resourceScope)
         .sort((left, right) => left.occurredAt.localeCompare(right.occurredAt) || left.id.localeCompare(right.id))
@@ -268,10 +282,15 @@ export class InMemoryTransactionalStore implements TransactionManager {
 
     try {
       const draft = cloneState(this.state)
-      const result = await work(createRepositories(draft))
+      let active = true
+      const assertActive = () => {
+        if (!active) throw new Error('TRANSACTION_CLOSED')
+      }
+      const result = await work(createRepositories(draft, assertActive))
       this.state = draft
       return result
     } finally {
+      active = false
       release()
     }
   }

@@ -43,6 +43,7 @@ describe('M3 runtime domain contracts', () => {
   it('accepts integer-paise contribution policies and rejects fractional paise', () => {
     expect(validateContributionPolicy(syntheticPolicy).success).toBe(true)
     expect(validateContributionPolicy({ ...syntheticPolicy, amountPaise: 10_000.5 }).success).toBe(false)
+    expect(validateContributionPolicy({ ...syntheticPolicy, approvedAt: '2026-01-01T00:00:00.000Z' }).success).toBe(false)
   })
 
   it('selects the latest policy effective on or before the obligation month', () => {
@@ -119,6 +120,7 @@ describe('M3 runtime domain contracts', () => {
   it('rejects cheque, decimal amounts, duplicate allocations and unreconciled totals', () => {
     expect(validatePaymentRecord({ ...syntheticPayment, method: 'CHEQUE' }).success).toBe(false)
     expect(validatePaymentRecord({ ...syntheticPayment, amountPaise: 10_000.25 }).success).toBe(false)
+    expect(validatePaymentRecord({ ...syntheticPayment, recordedAt: '2026-01-02T09:59:00.000Z' }).success).toBe(false)
     expect(validatePaymentRecord({
       ...syntheticPayment,
       allocations: [

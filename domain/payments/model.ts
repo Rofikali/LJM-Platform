@@ -66,6 +66,10 @@ export function validatePaymentRecord(input: unknown): PaymentValidationResult {
   if (input.method !== 'CASH' && input.method !== 'UPI') errors.push('method must be CASH or UPI')
   if (!isUtcInstant(input.receivedAt)) errors.push('receivedAt must be a canonical UTC ISO-8601 instant')
   if (!isUtcInstant(input.recordedAt)) errors.push('recordedAt must be a canonical UTC ISO-8601 instant')
+  if (isUtcInstant(input.receivedAt) && isUtcInstant(input.recordedAt)
+    && Date.parse(input.recordedAt) < Date.parse(input.receivedAt)) {
+    errors.push('recordedAt cannot precede receivedAt')
+  }
   if (!boundedText(input.recordedBy)) errors.push('recordedBy is required')
   if (!boundedText(input.idempotencyKey, 8, 128)) errors.push('idempotencyKey must be 8–128 characters')
   if (!boundedText(input.requestHash, 8, 128)) errors.push('requestHash must be 8–128 characters')

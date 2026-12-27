@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import type { TransactionRepositories } from '../../application/ports/repositories'
 import { InMemoryTransactionalStore, RepositoryConflictError } from '../../infrastructure/testing/in-memory-transactional-store'
 import {
   syntheticAuditEvent,
@@ -11,6 +12,16 @@ import {
 } from '../fixtures/m3-synthetic'
 
 describe('M3 transactional repository reference contracts', () => {
+  it('invalidates repository handles after a transaction closes', async () => {
+    const store = new InMemoryTransactionalStore()
+    let escaped: TransactionRepositories | null = null
+    await store.runInTransaction(async repositories => {
+      escaped = repositories
+    })
+    if (!escaped) throw new Error('TRANSACTION_CONTEXT_NOT_CAPTURED')
+    await expect(escaped.families.listByScope('org:ljm', 1)).rejects.toThrow('TRANSACTION_CLOSED')
+  })
+
   it('enforces stable family IDs, exact resource scope and deterministic pagination', async () => {
     const store = new InMemoryTransactionalStore()
     await store.runInTransaction(async repositories => {

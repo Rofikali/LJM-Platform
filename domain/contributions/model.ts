@@ -85,6 +85,10 @@ export function validateContributionPolicy(input: unknown): ValidationResult<Con
   if (!boundedText(input.decisionReference)) errors.push('decisionReference is required')
   if (!boundedText(input.approvedBy)) errors.push('approvedBy is required')
   if (!isUtcInstant(input.approvedAt)) errors.push('approvedAt must be a canonical UTC ISO-8601 instant')
+  if (isUtcInstant(input.approvedAt) && isYearMonth(input.effectiveFrom)) {
+    const effectiveAt = Date.parse(input.effectiveFrom + '-01T00:00:00.000Z')
+    if (Date.parse(input.approvedAt) >= effectiveAt) errors.push('Policy must be approved before its effective month begins')
+  }
   if (!boundedText(input.reasonCode, 80)) errors.push('reasonCode is required')
   if (input.supersedesPolicyId !== undefined && !boundedText(input.supersedesPolicyId)) {
     errors.push('supersedesPolicyId must be a non-empty identifier when supplied')
