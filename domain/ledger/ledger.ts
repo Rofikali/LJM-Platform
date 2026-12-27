@@ -23,19 +23,19 @@ export function appendLedgerEntry(
   }
   assertPositivePaise(entry.amountPaise)
   if (entries.some(existing => existing.id === entry.id)) {
-    throw new Error('Ledger entry ID must be unique')
+    throw new TypeError('Ledger entry ID must be unique')
   }
   if (!Number.isFinite(Date.parse(entry.occurredAt))) {
-    throw new Error('Ledger entry requires a valid ISO timestamp')
+    throw new TypeError('Ledger entry requires a valid ISO timestamp')
   }
   if (entry.type === 'REVERSAL' && !entry.relatedEntryId) {
-    throw new Error('Reversal must reference its original ledger entry')
+    throw new TypeError('Reversal must reference its original ledger entry')
   }
   if (entry.type === 'EMERGENCY_OVERRIDE') {
     const occurredAt = Date.parse(entry.occurredAt)
     const auditLoggedAt = entry.auditLoggedAt ? Date.parse(entry.auditLoggedAt) : Number.NaN
     if (entry.auditFlag !== 'EMERGENCY_OVERRIDE' || !Number.isFinite(auditLoggedAt) || auditLoggedAt < occurredAt || auditLoggedAt - occurredAt > 24 * 60 * 60 * 1000) {
-      throw new Error('Emergency override requires an EMERGENCY_OVERRIDE audit flag within 24 hours')
+      throw new TypeError('Emergency override requires an EMERGENCY_OVERRIDE audit flag within 24 hours')
     }
   }
   const immutableEntry = Object.freeze({ ...entry })
