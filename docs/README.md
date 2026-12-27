@@ -7,34 +7,41 @@ Read in order:
 4. M0_GOVERNANCE_OPERATIONS_POLICY_DRAFT.md
 5. COMMITTEE_RATIFICATION_SHEET.md
 6. M0_COMMITTEE_RATIFICATION_DECISION_WORKSHEET.md
-7. M0_PERMISSION_MATRIX.md
-8. APPOINTMENT_REGISTER_TEMPLATE.md
-9. EXPENSE_WORKFLOW.md
-10. COMMITTEE_DECISION_PROTOCOL.md
-11. RETENTION_SCHEDULE.md
-12. PUBLIC_MEDIA_STANDARD.md
-13. PUBLIC_WEBSITE_SPEC.md
-14. M0_DATA_FIELDS_SPEC.md
-15. REVERSAL_WORKFLOW.md
-16. REPOSITORY_STRUCTURE.md
-17. ARCHITECTURE.md
-18. DATA_MODEL.md
-19. PAYMENT_RULES.md
-20. RBAC.md
-21. SECURITY.md
-22. PRIVACY.md
-23. API_SPEC.md
-24. JSON_STORAGE.md
-25. BACKUP_RECOVERY.md
-26. TEST_STRATEGY.md
-27. M1_FOUNDATION_PLAN.md
-28. ROADMAP.md
-29. RELEASE_GATES.md
-30. adr/
+7. M0_CLOSURE_EVIDENCE_REGISTER.md
+8. M0_CA_LEGAL_REVIEW_TEMPLATES.md
+9. M0_HOF_PRIVACY_ASSESSMENT.md
+10. M0_GRIEVANCE_OPERATIONS_SOP.md
+11. M0_SECURITY_ASSURANCE_PLAN.md
+12. M0_PERMISSION_MATRIX.md
+13. APPOINTMENT_REGISTER_TEMPLATE.md
+14. EXPENSE_WORKFLOW.md
+15. COMMITTEE_DECISION_PROTOCOL.md
+16. RETENTION_SCHEDULE.md
+17. PUBLIC_MEDIA_STANDARD.md
+18. PUBLIC_WEBSITE_SPEC.md
+19. M0_DATA_FIELDS_SPEC.md
+20. REVERSAL_WORKFLOW.md
+21. REPOSITORY_STRUCTURE.md
+22. ARCHITECTURE.md
+23. DATA_MODEL.md
+24. PAYMENT_RULES.md
+25. RBAC.md
+26. SECURITY.md
+27. PRIVACY.md
+28. API_SPEC.md
+29. JSON_STORAGE.md
+30. BACKUP_RECOVERY.md
+31. TEST_STRATEGY.md
+32. M1_FOUNDATION_PLAN.md
+33. ROADMAP.md
+34. RELEASE_GATES.md
+35. adr/
 
 Status terms: Proposed, Accepted, Implemented, Blocked, Not started. Documentation never implies implementation; implemented claims require code, tests, CI or operational evidence.
 
 The Committee ratification record and decision register document GOV-01–GOV-09 adopted under LJM-RES-2026-12-26 and the explicit owner confirmations. M0 remains open pending the GOV-09 CA/legal gate and other closure evidence; ratification does not activate permissions or production workflows.
+
+The M0 closure package provides evidence requirements and templates. It does not represent completed professional reviews, verified grievance channels, accepted HOF privacy assessment, technical security testing, M0 closure or M1 authorization.
 
 ## Documentation validation
 
