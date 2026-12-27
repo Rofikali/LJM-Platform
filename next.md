@@ -15,7 +15,7 @@ PR #15 contains the Phase B Committee ratification reconciliation and the docume
 
 Committee resolution: `LJM-RES-2026-12-26`, effective 2026-12-26. Owner reports signed original resolution, attendance and private minutes are held in the restricted offline register. Public repository uses only redacted decision summaries and role IDs. GOV-01 through GOV-09 and owner-confirmed expense/reversal rules are documented in `docs/M0_DECISION_REGISTER.md` and the ratification record.
 
-## M0 closure package added
+## M0 closure package
 
 - `docs/M0_CLOSURE_EVIDENCE_REGISTER.md` — master evidence IDs, owners, acceptance authority, status vocabulary, required package contents and formal closure checklist.
 - `docs/M0_CA_LEGAL_REVIEW_TEMPLATES.md` — separate CA and legal memorandum templates, record-category questions, consolidated retention matrix and automation hold.
@@ -50,7 +50,7 @@ The following remain unverified/unaccepted and block formal closure:
 
 ## PR and validation
 
-The prior Phase B validation run #69 applied to its then-current head only. The new documentation commits require fresh CI on the current PR head. Do not reuse the earlier green result as evidence for this new head. Confirm every required workflow completes successfully and review the final diff before merge.
+Documentation validation run #73 (GitHub Actions run ID `52050291305`) completed successfully on PR #15 head `edc0c7211fc2d7be4251a5d214f8ca61739e79a4`. This validates documentation checks only; it is not application security assurance, professional review, independent acceptance or M0 closure. Any subsequent commit requires fresh CI on its new head before merge.
 
 ## Next authorized work
 
