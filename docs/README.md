@@ -46,7 +46,7 @@ Read in order:
 
 Status terms: Proposed, Accepted, Implemented, Blocked, Not started. Documentation never implies implementation; implemented claims require code, tests, CI or operational evidence.
 
-The Committee ratification record and decision register document GOV-01–GOV-09 adopted under `LJM-RES-2026-12-26`. The owner reports M0-E01–E08 complete offline and M0 formal closure effective 2026-12-27. The public repository contains redacted status only; source evidence remains offline. M1 non-production engineering foundation is authorized; production permissions/data/payments/deployment remain gated.
+The Committee ratification record and decision register document GOV-01–GOV-09 adopted under `LJM-RES-2026-12-26`. The owner reports all M0 exit evidence complete offline: E01 CA review, E02 legal review, E03 private appointments/scopes, E04 grievance mailbox, E05 physical grievance desk, E06 HOF privacy, E07 technical security assurance and E08 formal Committee closure. M0 formal closure is effective 2026-12-27. The public repository contains redacted status only; source evidence remains offline. M1 non-production engineering foundation is authorized; production permissions/data/payments/deployment remain gated.
 
 The M0 closure package includes templates and a redacted owner-reported completion attestation for E01–E08. The repository does not independently authenticate offline professional opinions, appointment instruments, channel inspections or security reports. M0 closure is recorded as owner-reported COMPLETE; M1 is authorized for non-production foundation only.
 
