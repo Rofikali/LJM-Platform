@@ -1,10 +1,6 @@
-## Committee ratification cross-reference — GOV-07
-
-The proposed no-registry-photo default, explicit event/directory consent and 48-hour removal target are pending formal decision. The existing privacy-first drafting baseline remains: document purpose/channel permission, avoid identifiable children by default, restrict disputed content promptly, and make no promise about third-party copies or caches.
-
 # Public content and photograph approval standard
 
-Status: Proposed publication baseline. On 2026-12-25 the owner directed us to proceed with these safeguards as the M0 drafting baseline. Secretary/President final approval authority is owner-approved; final consent text, official contact channel and operational designation still require formal confirmation.
+**Policy status:** GOV-07 ratified under `LJM-RES-2026-12-26`, effective 2026-12-26. This standard records policy; it does not authorize publication of any real person's image or activate a request channel. Production publication remains gated by verified channel, appointment, consent and technical controls.
 
 ## 1. Public content allowlist
 
@@ -21,73 +17,58 @@ Do not publish by default:
 - private Committee minutes, appointment evidence or internal permissions;
 - sensitive location, security, identity or grievance information.
 
-## 2. Photograph decision process
+## 2. Ratified photo rules
+
+- No photos are collected for HOF registry or contribution tracking.
+- Identifiable event/directory photos require explicit written or recorded consent for a specific purpose and channel.
+- Secretary or President has final approval authority, subject to active appointment and explicit system permission.
+- Avoid identifiable children's images by default. If a specific organizational need justifies an exception, obtain documented parent/guardian authorization for the exact purpose and channels, verify authority and apply heightened review.
+- Uploading a photo, being photographed at an event or possessing an image does not itself grant permission to publish.
+
+## 3. Photograph decision process
 
 1. Submit asset with purpose and intended channels.
 2. Identify whether a person is identifiable directly or indirectly.
-3. Establish and record the permission/consent basis before publication.
+3. Establish and record permission/consent before publication.
 4. Verify that the person providing permission has authority.
 5. Secretary or President performs final approval, subject to active authority and explicit system permission.
 6. Publish only approved versions to approved channels.
-7. Record publication URL/channel and date.
-8. Provide a withdrawal/removal route and process requests promptly.
+7. Record publication channel and date.
+8. Provide a withdrawal/removal route and process verified requests.
 9. Keep consent and subject details restricted; do not commit them to the public repository.
 
-Uploading a photo, being photographed at an event or possessing an image does not itself grant permission to publish.
-
-## 3. Adults
-
-Where consent is relied upon, use a clear statement specifying:
-- organization and purpose;
-- intended channels (website, social channels, printed material, etc.);
-- whether name/caption will be used;
-- voluntary nature and how to withdraw;
-- contact route for questions/removal.
-
-Do not bundle photo consent with unrelated participation or financial obligations.
+Where consent is relied upon, use a clear statement specifying organization, purpose, intended channels, whether a name/caption will be used, voluntary nature and withdrawal route. Do not bundle photo consent with unrelated participation or financial obligations.
 
 ## 4. Children
 
-Avoid identifiable children's images by default. If a specific organizational need justifies publication:
+Avoid identifiable children's images by default. If publication is genuinely necessary:
 - obtain specific documented parent/guardian authorization;
 - verify the authority of the consenting adult;
-- identify the exact image/purpose/channels;
+- identify the exact image, purpose and channels;
 - apply heightened Secretary/President review;
 - avoid full names, school details, home location, routine/location metadata and other unnecessary identifiers;
 - do not publish if authority or consent is unclear.
 
 ## 5. Asset and consent register
 
-Store privately: asset ID; secure storage location; hash/version; event/date; purpose; identifiable-subject category; consent/permission evidence reference; guardian authority evidence where relevant; permitted channels; approver; approval date; withdrawal status; removal request date; removal completion date; and audit reference. Avoid storing unnecessary identity documents.
+Store privately: asset ID; secure storage location; hash/version; event/date; purpose; identifiable-subject category; consent/permission evidence reference; guardian authority evidence where relevant; permitted channels; approver; approval date; withdrawal status; removal request date; removal completion date; and audit reference. Avoid unnecessary identity documents.
 
-## 6. Withdrawal and removal
+## 6. Withdrawal and 48-hour removal
 
-- Provide a verified organization-controlled contact route.
+- Provide a verified organization-controlled request route before publication.
 - Restrict or unpublish disputed material promptly while authority is checked.
 - Verify requester's identity/authority proportionately; do not demand excessive data.
-- Remove from controlled public surfaces when permission is withdrawn or invalidated, subject to applicable legal requirements.
-- Remove derivatives/thumbnails and update caches/CDN where under organizational control.
-- Record completion and explain any copies outside the organization's control.
-- Keep only minimal evidence needed to demonstrate handling, subject to the approved retention schedule.
+- After a verified request, remove the image from LJM-controlled active platform and social channels within 48 hours.
+- Remove controlled originals/derivatives and update caches/CDN where under organizational control.
+- Record completion and explain that third-party copies, downloads, caches and systems outside LJM control cannot be guaranteed removed.
+- Keep only minimal evidence needed to demonstrate handling, subject to the qualified CA/legal-reviewed retention schedule.
 
-## 7. Privacy contact routing
+The 48-hour target applies to channels under LJM's control; it is not a promise about external platforms or third-party copies.
 
-Recommended interim routing: Secretary first-line, President escalation, unless a different person is formally designated. Do not publish personal mobile numbers or personal email addresses by default. Establish and test an organization-controlled channel before launch.
+## 7. Privacy and grievance request routing
 
-## 8. Adoption boundary
+Secretary is the Committee-designated Grievance Officer under GOV-06; President or an independent Committee-designated person is the conflict route. The official email and proposed Masjid Office Friday post-Jumu'ah physical route must not be published or represented as active until ownership/access/MFA/recovery/monitoring and physical custody/privacy are verified. Do not publish personal mobile numbers or personal email addresses by default.
 
-The owner has approved proceeding with this consent, publication, child-safety and withdrawal/removal framework for documentation. This does not authorize publication of any real person's image. Before publishing identifiable media, the organization must approve the final consent wording, channels, verification method, official request channel and operational removal responsibility. Keep the default of not publishing identifiable children's images unless the specific documented exception requirements are met.
+## 8. Adoption and release boundary
 
-## 9. Public repository rule
-
-Do not commit identifiable member photographs, consent forms, personal contact details, appointment records or confidential committee minutes. Use synthetic fixtures and generic templates only.
-
-
-## Ratified 48-hour removal rule — GOV-07
-
-The Committee ratified a 48-hour removal target for verified requests on LJM-controlled active platform and social channels. Restrict disputed material promptly while verifying the request; remove controlled originals/derivatives and record completion. Do not promise removal from third-party copies, downloads, caches or systems outside LJM control. The request route must be an organization-controlled, verified channel.
-
-
-- GOV-07 was ratified under `LJM-RES-2026-12-26`: no photos are collected for HOF registry or contribution tracking. Identifiable event/directory photos require explicit written or recorded consent for a specific purpose and channel.
-- A verified removal request must be actioned within 48 hours on LJM-controlled platform and social channels. Do not promise removal from third-party copies, downloads or caches.
-- Keep consent and request evidence restricted. No real photographs, consent records or identifying details belong in this repository. Child-safety and guardian safeguards remain applicable.
+GOV-07 is ratified. However, no real person's image may be published until the specific consent evidence, authorized approver, active appointment, explicit technical permission, verified request channel and operational removal responsibility are in place. No identifiable member photographs, consent forms, personal contact details, appointment records or confidential Committee minutes belong in this repository. Use synthetic fixtures and generic templates only.
