@@ -11,7 +11,7 @@ The project is delivered through explicit milestones and review gates. M1 is a n
 ## Current status
 
 - M0 governance ratification: GOV-01–GOV-09 adopted under `LJM-RES-2026-12-26`.
-- M0 formal closure: COMPLETE — E01–E08 owner-reported verified offline; closure effective 2026-12-27.
+- M0 formal closure: COMPLETE — E01 CA, E02 legal, E03 appointments/scopes, E04 mailbox, E05 physical desk, E06 HOF privacy, E07 security assurance and E08 Committee closure are owner-reported verified offline; closure effective 2026-12-27.
 - PR #15: pending final CI/repository merge gates.
 - M1 implementation: AUTHORIZED — non-production engineering foundation only.
 - Production data, live payments, real-user permissions, deletion/masking/backup expiry and deployment: NOT authorized.
