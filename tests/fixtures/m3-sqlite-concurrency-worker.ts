@@ -15,9 +15,12 @@ const input = workerData as WorkerInput
 const signal = new Int32Array(input.signalBuffer)
 
 function waitForSignal(index: number): void {
-  Atomics.wait(signal, index, 0, 15_000)
-  if (Atomics.load(signal, index) !== 1) {
-    throw new Error(`SQLITE_WORKER_SIGNAL_TIMEOUT:${index}`)
+  const deadline = Date.now() + 15_000
+  while (Atomics.load(signal, index) !== 1) {
+    const remainingMs = deadline - Date.now()
+    if (remainingMs <= 0) throw new Error(`SQLITE_WORKER_SIGNAL_TIMEOUT:${index}`)
+    // Short waits let the worker respond promptly to an external termination request.
+    Atomics.wait(signal, index, 0, Math.min(remainingMs, 100))
   }
 }
 
