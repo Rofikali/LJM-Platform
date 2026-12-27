@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { validateEmergencyOverride } from '../../domain/ledger/emergency-override'
+import { createEmergencyOverrideEntry, validateEmergencyOverride } from '../../domain/ledger/emergency-override'
+import { appendLedgerEntry } from '../../domain/ledger/ledger'
 
 const base = {
   id: 'EMERGENCY-SYNTH-001',
@@ -47,6 +48,26 @@ describe('emergency override', () => {
       ...base,
       approvals: base.approvals.map(item => ({ ...item, resourceScope: 'org:other' }))
     }).reason).toBe('JOINT_PRESIDENT_SECRETARY_AUTHORIZATION_REQUIRED')
+  })
+
+
+  it('creates an EMERGENCY_OVERRIDE ledger entry with a mandatory 24-hour audit flag', () => {
+    const result = createEmergencyOverrideEntry(base)
+    expect(result.success).toBe(true)
+    expect(result.entry?.type).toBe('EMERGENCY_OVERRIDE')
+    expect(result.entry?.auditFlag).toBe('EMERGENCY_OVERRIDE')
+    expect(() => appendLedgerEntry([], result.entry!)).not.toThrow()
+  })
+
+  it('does not append an emergency entry without its audit flag', () => {
+    expect(() => appendLedgerEntry([], {
+      id: 'EMERGENCY-NO-FLAG',
+      type: 'EMERGENCY_OVERRIDE',
+      amountPaise: 100_000,
+      occurredAt: base.occurredAt,
+      recordedBy: base.recordedBy,
+      memoCode: 'EMERGENCY_OVERRIDE'
+    })).toThrow('Emergency override requires an EMERGENCY_OVERRIDE audit flag within 24 hours')
   })
 
 })
