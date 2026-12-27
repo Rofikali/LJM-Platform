@@ -7,7 +7,7 @@ Updated: 2026-12-27
 - **M0 formal closure:** COMPLETE — owner-reported E01–E08 accepted offline; Committee decision LJM-RES-2026-12-26, effective 2026-12-27.
 - **M1:** COMPLETE — PR #17 merged; exact-head CI and documentation validation passed.
 - **M2 identity architecture:** BASELINE MERGED — PR #18, merge commit 82f35b19a3ec1a74e0b6abb4db0a763f168a1978. Exact-head CI Run #101 and documentation validation Run #145 passed; post-merge main CI Run #102 and docs validation Run #146 passed.
-- **M3:** DESIGN DOCUMENTATION MERGED — PR #19, merge commit 1c7e92277fc608658df31e4ce8aef7ea74356ea3. Exact-head CI Run #104 and documentation validation Run #148 passed. Documentation only; no schemas, storage adapters or production database. It does not implement schemas, storage adapters or a production database.
+- **M3:** DESIGN baseline merged through PR #19. Runtime schema, repository-port and test-only in-memory transaction contract implementation is now in the M3 runtime implementation branch/PR. SQLite adapter qualification, independent review and production approval remain outstanding.
 - **Production:** NOT AUTHORIZED. No real HOF/family data, staff login, live payments, production deployment, deletion, contact masking or backup expiry.
 
 ## M0 evidence — redacted owner-reported status
@@ -41,18 +41,19 @@ The public repository contains redacted owner-reported statuses only. Signed opi
 - Provider-neutral identity architecture, session/MFA/recovery requirements, threat register and provider-selection deferral.
 - No identity provider, credentials, MFA secrets, recovery codes, live sessions, staff account provisioning or active individual grants.
 
-## M3 domain and persistence design — documentation merged (PR #19)
+## M3 domain and persistence — runtime contract implementation slice
 
-- Domain boundaries and aggregate ownership; family-centric six-field HOF privacy.
-- Integer-paise, UTC/calendar-period, obligation snapshots, payment allocation, reversal, receipt and derived-balance invariants.
-- Repository/transaction/clock/ID port requirements and idempotency model.
-- JSON prototype limits; SQLite evaluation criteria; migration, backup, restore, concurrency and fault-injection requirements.
-- Runtime schemas, adapter implementation, repository contract tests and independent review remain outstanding. PR #19 did not implement runtime storage.
+- Design baseline PR #19 remains the architecture authority.
+- Runtime schemas now cover family/HOF, contribution policy, monthly obligation, payment/allocation, receipt issuance and minimized audit event contracts.
+- Repository ports define scoped family, policy, obligation, payment, receipt and audit access.
+- A test-only in-memory reference adapter exercises uniqueness, idempotency, scope isolation, allocation limits, rollback and serialized concurrent writes.
+- The adapter is process-local, non-durable and not production-safe. No SQLite adapter, production database, server write API or real financial transaction is enabled.
+- Independent review and SQLite transactional qualification remain outstanding.
 
 ## Next steps
 
-1. Continue M3 with typed runtime schemas and repository contract tests using synthetic fixtures only.
-2. Evaluate and test a transactional adapter; do not provision production storage or import real data.
+1. Complete exact-head CI and merge the M3 runtime contract implementation only after all required checks pass.
+2. Qualify a SQLite adapter in a separate, explicitly non-production engineering slice; do not provision production storage or import real data.
 3. Obtain independent application-security review of M1/M2/M3 boundaries and remediate findings.
 4. Obtain owner/Committee approval before provider selection, production identity, persistence or live financial operations.
 5. Keep every production/payment/deletion/masking/backup-expiry flag false.

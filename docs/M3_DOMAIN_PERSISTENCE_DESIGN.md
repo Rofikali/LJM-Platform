@@ -1,6 +1,6 @@
 # M3 — Domain contracts and persistence boundary
 
-**Status:** Architecture/design deliverable. No persistence adapter, production database, production records or live write path is implemented by this document set. All fixtures remain synthetic.
+**Status:** Design baseline merged through PR #19. Initial runtime schemas, repository ports and a test-only in-memory transaction reference adapter are implemented separately. No durable persistence adapter, production database, production records or live write path is implemented. All fixtures remain synthetic.
 
 ## Scope and non-goals
 
@@ -66,8 +66,8 @@ No process-local mutex is considered a multi-instance concurrency control.
 - [x] Money, time, obligation, allocation and append-only correction invariants documented.
 - [x] Repository/transaction/clock/ID ports and idempotency rules documented.
 - [x] Storage decision criteria and migration/restore controls documented.
-- [ ] Typed runtime schemas and repository contract tests implemented.
-- [ ] SQLite adapter and transactional integration tests implemented.
+- [x] Typed runtime schemas and repository contract tests implemented against the test-only in-memory reference adapter.
+- [ ] SQLite adapter and durable transactional integration tests implemented.
 - [ ] Independent review of schema, access boundary and financial invariants.
 - [ ] Explicit owner/Committee approval before production data or live operations.
 

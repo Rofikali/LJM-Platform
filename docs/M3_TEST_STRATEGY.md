@@ -1,6 +1,6 @@
 # M3 — Domain and persistence test strategy
 
-**Status:** Test plan. This document does not claim that these tests exist or pass.
+**Status:** Initial runtime schema and in-memory repository contract tests are implemented in tests/unit/m3-domain-models.test.ts and tests/unit/m3-repository-contracts.test.ts. SQLite-specific adapter contracts, durable integration, backup/restore and independent review tests remain planned.
 
 ## Domain invariant tests
 
@@ -35,6 +35,10 @@ Run the same suite against every adapter: create/get/update/archive behavior and
 
 Inject failure before and after each persistence operation and prove transaction rollback. Run concurrent duplicate idempotency requests and competing allocations; exactly one valid payment outcome must be recorded. Simulate process termination during commit and verify database recovery plus audit continuity.
 
+## Implemented initial contract suite
+
+The initial suite validates strict family/HOF, contribution policy, monthly obligation, payment/allocation, receipt issuance and minimized audit schemas. The test-only in-memory reference adapter exercises scoped reads, stable IDs, family-period uniqueness, receipt-number uniqueness, idempotency replay/hash mismatch, allocation race rejection, defensive audit copies and all-or-nothing rollback for payment + receipt + audit writes. This adapter is not durable and does not qualify SQLite or production storage.
+
 ## Acceptance evidence
 
-A future implementation PR must attach exact-head CI, test matrix, migration dry-run, reconciliation report, restore rehearsal and independent review findings. Passing unit tests alone is insufficient for production qualification.
+A future SQLite implementation PR must attach exact-head CI, adapter contract results, migration dry-run, reconciliation report, restore rehearsal and independent review findings. Passing unit tests alone is insufficient for production qualification.

@@ -1,6 +1,6 @@
 # Engineering roadmap — M0 to M9
 
-Status: M0 formally closed by owner-reported E01–E08 evidence and E08 Committee decision effective 2026-12-27. M1 foundation and M2 identity architecture are merged. M3 domain/persistence design documentation merged through PR #19; runtime implementation remains outstanding. No production identity, real family/financial data or deployment before separate approval and independent review.
+Status: M0 formally closed by owner-reported E01–E08 evidence and E08 Committee decision effective 2026-12-27. M1 foundation and M2 identity architecture are merged. M3 design is merged and its initial runtime schema/repository contract slice is implemented; SQLite qualification, independent review and production approval remain outstanding. No production identity, real family/financial data or deployment.
 
 ## M0 — Product specification and governance
 Goal: Resolve organizational and financial policy before code.
@@ -17,8 +17,7 @@ No provider, credentials, sessions or real accounts are activated.
 
 ## M3 — Domain schemas and transactional persistence design
 Goal: Define safe domain contracts and persistence boundary before implementing storage.
-Merged documentation (PR #19): bounded contexts, aggregate boundaries, six-field HOF privacy boundary, paise/time/obligation/allocation invariants, repository/transaction ports, idempotency, persistence decision criteria, threat/recovery requirements and test strategy.
-Acceptance still requires typed runtime schemas, repository contract tests, a qualified transactional adapter, fault/concurrency tests and independent review. JSON is local synthetic single-process prototype only. SQLite is a candidate for evaluation, not an approved production selection. No production data or live write path.
+Merged design (PR #19): bounded contexts, aggregate boundaries, six-field HOF privacy boundary, paise/time/obligation/allocation invariants, repository/transaction ports, idempotency, persistence decision criteria, threat/recovery requirements and test strategy. Initial implementation: strict runtime schemas for core aggregates, repository ports and a test-only in-memory reference adapter with rollback, uniqueness, idempotency, scope and concurrency contract tests. Still required: SQLite adapter qualification, durable integration tests, independent review and owner/Committee approval. The in-memory adapter is not production storage; SQLite is a candidate, not an approved production selection. No production data or live write path.
 
 ## M4 — Authentication and staff access implementation
 Goal: Integrate the approved identity provider and enforce privileged staff access.

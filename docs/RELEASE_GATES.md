@@ -5,7 +5,7 @@
 - M0 formal closure: COMPLETE by owner-reported E01–E08 offline evidence and Committee decision LJM-RES-2026-12-26, effective 2026-12-27.
 - M1: COMPLETE — PR #17 merged; exact-head CI and documentation validation passed.
 - M2: BASELINE MERGED — PR #18; identity design and pure-policy scaffold only.
-- M3: DESIGN DOCUMENTATION MERGED through PR #19; exact-head CI Run #104 and documentation validation Run #148 passed. No runtime schema, adapter or production database implemented.
+- M3: design baseline merged through PR #19; runtime domain contracts, repository ports and test-only in-memory transaction reference adapter are implemented in the current M3 runtime slice. No SQLite or production database is connected.
 - Production release: NOT AUTHORIZED.
 - No real family/HOF data, staff accounts, authentication provider, live payment execution, production deployment, deletion, contact masking or backup expiry.
 
@@ -37,7 +37,8 @@
 - [x] Append-only payment correction, receipt uniqueness and transaction-boundary requirements documented.
 - [x] Repository/transaction/clock/ID ports and idempotency requirements documented.
 - [x] Persistence candidate criteria, migration, threat, backup and restore requirements documented.
-- [ ] Typed runtime schemas and repository contract tests implemented.
+- [x] Typed runtime schemas implemented for family/HOF, contribution policy, monthly obligation, payment/allocation, receipt issuance and minimized audit event.
+- [x] Repository ports and contract tests implemented against a test-only in-memory reference adapter, including rollback, idempotency, scope, uniqueness and concurrent allocation checks.
 - [ ] SQLite/transactional adapter qualified with concurrency and fault-injection tests.
 - [ ] Independent review of data model, authorization boundary and financial invariants.
 - [ ] Owner/Committee approval before any production data or financial write path.
