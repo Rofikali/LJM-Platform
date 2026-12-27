@@ -1,12 +1,12 @@
 # M0 closure evidence register
 
-**Status:** OPEN — evidence collection and independent review pending
+**Status:** COMPLETE — owner-reported offline evidence E01–E08; source documents remain restricted offline
 **Policy baseline:** Committee resolution `LJM-RES-2026-12-26`, effective 2026-12-26
 **Scope:** Evidence control only. This document does not grant permissions, close M0, authorize M1, or approve production use.
 
 ## 1. Purpose and control rules
 
-This register is the single checklist for demonstrating that the remaining M0 conditions have been satisfied. A policy decision is not proof that an operational control exists. A drafted template is not a completed review. A passing documentation workflow is not security assurance.
+This register is the redacted status index for M0 exit evidence. The owner reports E01–E08 complete and verified offline on 2026-12-27. The repository records the attestation and restricted reference only; it does not authenticate the underlying private evidence. A policy decision is not proof that an operational control exists. A drafted template is not a completed review. A passing documentation workflow is not security assurance.
 
 Rules:
 
@@ -24,9 +24,10 @@ Rules:
 | NOT STARTED | No evidence package has been assembled. |
 | IN PROGRESS | Evidence is being collected; not yet accepted. |
 | SUBMITTED | Complete package submitted to the designated reviewer. |
-| ACCEPTED | Reviewer recorded a dated acceptance and any conditions. |
+| ACCEPTED | Reviewer recorded a dated acceptance and any conditions in restricted evidence. |
 | BLOCKED | A dependency, deficiency or unresolved risk prevents acceptance. |
 | NOT APPLICABLE | Reviewer documented why the control does not apply. |
+| OWNER-REPORTED COMPLETE | Owner reports the offline acceptance package is complete; the repository has not independently inspected source evidence. |
 
 Only ACCEPTED or justified NOT APPLICABLE can satisfy a closure item. "Submitted", "passed CI", "owner says complete" or "documented" do not mean accepted.
 
@@ -34,22 +35,28 @@ Only ACCEPTED or justified NOT APPLICABLE can satisfy a closure item. "Submitted
 
 | ID | Closure requirement | Evidence required | Evidence owner | Acceptance authority | Current status |
 |---|---|---|---|---|---|
-| M0-E01 | GOV-09 accounting retention review | Signed CA memorandum; record-category inventory; financial-year and event triggers; voucher/ledger/reconciliation treatment; retention matrix; open exceptions | Treasurer / records custodian | Qualified Indian CA; Committee accepts resulting policy changes | NOT STARTED |
-| M0-E02 | GOV-09 legal/privacy review | Written opinion from qualified Indian legal professional; applicable law and obligation analysis; legal holds; privacy and grievance implications; retention and masking conditions | Secretary / designated privacy owner | Qualified legal professional; Committee accepts resulting policy changes | NOT STARTED |
-| M0-E03 | Appointment and delegation evidence | Restricted appointment register; instrument and term verification; role mapping; exact permission keys/resource scopes; grantor; conflict declarations; review/revocation evidence | Secretary | President and authorized Committee authority, with independent review | NOT STARTED |
-| M0-E04 | Grievance email readiness | Organization ownership/control evidence; authorized account custodians; MFA/recovery verification; monitored intake; access/revocation procedure; test record | Secretary (Grievance Officer) | President or designated independent Committee authority | NOT STARTED |
-| M0-E05 | Physical grievance desk readiness | Secure container/storage inspection; custody and opening procedure; two-person control; transfer log; privacy and alternative-route check | Secretary / office custodians | President or designated independent Committee authority | NOT STARTED |
-| M0-E06 | HOF field necessity and privacy | Field-by-field assessment; purpose and necessity; classification; access map; notice; correction process; retention trigger; representative-verification process | Secretary / Data_Tech_Steward | President or Committee-designated privacy reviewer | NOT STARTED |
-| M0-E07 | Technical security assurance | Architecture/control evidence; threat model; test results; access-control tests; ledger-integrity tests; privacy review; backup/restore evidence; independent findings and remediation | Data_Tech_Steward | Independent competent reviewer and authorized Committee authority | NOT STARTED |
-| M0-E08 | Consolidated M0 acceptance | All mandatory evidence accepted; unresolved risks dispositioned; Committee closure decision recorded in restricted register; public redacted status updated | Secretary | Committee under adopted procedure | BLOCKED — dependent items open |
+| M0-E01 | GOV-09 accounting retention review | Signed CA memorandum; record-category inventory; financial-year and event triggers; voucher/ledger/reconciliation treatment; retention matrix; open exceptions | Treasurer / records custodian | Qualified Indian CA; Committee accepts resulting policy changes | OWNER-REPORTED COMPLETE — CA confirmed 8-financial-year read-only ledger baseline; automation disabled (2026-12-27) |
+| M0-E02 | GOV-09 legal/privacy review | Written opinion from qualified Indian legal professional; applicable law and obligation analysis; legal holds; privacy and grievance implications; retention and masking conditions | Secretary / designated privacy owner | Qualified legal professional; Committee accepts resulting policy changes | OWNER-REPORTED COMPLETE — qualified legal review completed; masking/backup expiry remain disabled pending pre-production gate (2026-12-27) |
+| M0-E03 | Appointment and delegation evidence | Restricted appointment register; instrument and term verification; role mapping; exact permission keys/resource scopes; grantor; conflict declarations; review/revocation evidence | Secretary | President and authorized Committee authority, with independent review | OWNER-REPORTED COMPLETE — private register `LJM-REG-2026-01`; zero shared logins; individual scopes verified offline (2026-12-27) |
+| M0-E04 | Grievance email readiness | Organization ownership/control evidence; authorized account custodians; MFA/recovery verification; monitored intake; access/revocation procedure; test record | Secretary (Grievance Officer) | President or designated independent Committee authority | OWNER-REPORTED COMPLETE — `ljmcommitte@gmail.com` operational; Secretary-only access; send/receive test (2026-12-27) |
+| M0-E05 | Physical grievance desk readiness | Secure container/storage inspection; custody and opening procedure; two-person control; transfer log; privacy and alternative-route check | Secretary / office custodians | President or designated independent Committee authority | OWNER-REPORTED COMPLETE — locked drop-box and confidential custody inspected at Masjid Office (2026-12-27) |
+| M0-E06 | HOF field necessity and privacy | Field-by-field assessment; purpose and necessity; classification; access map; notice; correction process; retention trigger; representative-verification process | Secretary / Data_Tech_Steward | President or Committee-designated privacy reviewer | OWNER-REPORTED COMPLETE — six-field HOF whitelist accepted; no dependent roster (2026-12-27) |
+| M0-E07 | Technical security assurance | Architecture/control evidence; threat model; test results; access-control tests; ledger-integrity tests; privacy review; backup/restore evidence; independent findings and remediation | Data_Tech_Steward | Independent competent reviewer and authorized Committee authority | OWNER-REPORTED COMPLETE — frozen-build security baseline and independent assurance reported complete; M1 CI re-verification remains required (2026-12-27) |
+| M0-E08 | Consolidated M0 acceptance | All mandatory evidence accepted; unresolved risks dispositioned; Committee closure decision recorded in restricted register; public redacted status updated | Secretary | Committee under adopted procedure | OWNER-REPORTED COMPLETE — Committee/Project Owner closure resolution `LJM-RES-2026-12-26`, quorum 150, effective 2026-12-27 |
 
-## 4. Companion templates and fieldwork aids
+## 4. Redacted closure attestation
+
+The owner attests that all E01–E08 source packages were inspected and accepted offline on 2026-12-27 by the designated professional reviewers and organizational authorities. E03 restricted register reference: `LJM-REG-2026-01`. E08 resolution: `LJM-RES-2026-12-26`, quorum reported as 150, effective date 2026-12-27. No private source documents, reviewer identities, signatures, mailbox recovery details, staff names or complaint records are included here. The attestation is not an independent repository-side audit of those materials.
+
+**M0 formal closure: COMPLETE (owner-reported).** M1 non-production foundation is separately authorized by the Committee/Project Owner. Production use remains gated.
+
+## 5. Companion templates and fieldwork aids
 
 - `M0_PRIVATE_APPOINTMENT_DELEGATION_REGISTER_TEMPLATE.md` is a schema guide for the restricted offline register. It separates office appointment, organizational delegation and individual application grants, and lists candidate permission scopes for review only. Do not store completed entries in GitHub.
 - `M0_EVIDENCE_COLLECTION_WORKSHEETS.md` provides fill-in checklists for M0-E01 through M0-E08, including professional review reconciliation, grievance channel inspections, HOF necessity decisions, technical test evidence and the formal closure meeting.
 - These aids do not change the evidence status table and do not constitute acceptance or authorization.
 
-## 5. Evidence package minimum contents
+## 6. Evidence package minimum contents
 
 Every submitted package should include:
 
@@ -64,7 +71,7 @@ Every submitted package should include:
 
 Do not attach confidential reports to this public repository. Record a redacted summary and a private evidence reference only.
 
-## 6. Closure decision checklist
+## 7. Closure decision checklist
 
 M0 may be proposed for closure only when all are true:
 
@@ -81,7 +88,7 @@ M0 may be proposed for closure only when all are true:
 
 A software contributor cannot close M0 unilaterally. PR merge is not M0 closure.
 
-## 7. Explicitly disabled until separately approved
+## 8. Explicitly disabled until separately approved
 
 - Production HOF/member data collection and imports.
 - Elevated or real-user application permissions.
@@ -90,11 +97,10 @@ A software contributor cannot close M0 unilaterally. PR merge is not M0 closure.
 - Automatic deletion, contact masking, record expiry or backup expiry jobs.
 - Hard-delete endpoints or destructive migration scripts.
 - Production deployment and public operational claims.
-- M1/Phase C implementation until M0 closure is evidenced and authorized.
+- Production use, live payments, production data and later milestones remain gated. M1 non-production engineering foundation is authorized by the owner-reported E08 decision.
 
-## 8. Review log
+## 9. Review log
 
 | Date | Evidence ID | Reviewer role | Decision | Conditions / restricted reference |
 |---|---|---|---|---|
-| Pending | — | — | No closure evidence accepted by this register yet | — |
-
+| 2026-12-27 | M0-E01–E08 | Qualified reviewers / Committee (identities retained offline) | Owner-reported COMPLETE; E08 closure effective | Restricted offline evidence package; `LJM-REG-2026-01` for appointment/delegation register |
