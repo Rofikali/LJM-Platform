@@ -1,50 +1,52 @@
 # Data retention and backup schedule
 
-**Policy status:** GOV-09 ratified on 2026-12-26, strictly subject to qualified Indian Chartered Accountant and legal review. Eight financial years is an adopted baseline proposal, not a universal statutory assertion. All automated deletion, HOF contact masking and backup expiry remain DISABLED.
+**Policy status:** GOV-09 was ratified on 2026-12-26 subject to qualified Indian Chartered Accountant and legal review. The durations below are conditional Committee baselines, not statements of universal statutory requirements. **No retention-driven deletion, contact masking, backup expiry or rotation capability is authorized or enabled.**
 
-## 1. Adopted conditional schedule
+## 1. Conditional Committee baseline — not an executable schedule
 
-| Record/copy | Committee-adopted treatment | Activation status |
+| Record/copy | Committee baseline for professional review | Unresolved matters |
 |---|---|---|
-| Financial and contribution ledgers | minimum 8 financial years | Subject to CA/legal review; no automated expiry |
-| Inactive/archived HOF | Archive; contact PII masking after 2 years from archival | Disabled pending CA/legal review, trigger/authority definition and privacy validation |
-| Encrypted daily backups | 30-day schedule | Expiry/rotation disabled |
-| Encrypted monthly backups | 12-month schedule | Expiry/rotation disabled |
-| Annual audited encrypted snapshot | 8-year schedule | Destructive lifecycle disabled pending review |
+| Financial and contribution ledgers | Minimum 8 financial years | Applicable record classes, commencement event, longer holds and source evidence |
+| Inactive/archived HOF | Proposed contact-field masking 2 years after archival/inactivity | Exact trigger, fields, reversibility, financial traceability and legal basis |
+| Encrypted daily backups | Proposed 30-day lifecycle | Backup inventory, restore requirements, legal holds and secure destruction design |
+| Encrypted monthly backups | Proposed 12-month lifecycle | Same review required |
+| Annual audited encrypted snapshot | Proposed 8-year lifecycle | Audit scope, integrity, legal holds and secure destruction design |
+| Receipts, vouchers, invoices, bank/UPI reconciliation, grievance, media consent, governance, access/security logs | No final duration adopted here | Category-specific period and trigger must be specified by qualified reviewers |
 
-The schedule is not a maximum retention rule and does not displace longer legal, audit, dispute, investigation or organizational preservation duties. Qualified reviewers must map each record category to applicable Indian requirements, commencement event, minimum/maximum period, limitation/dispute holds and masking constraints.
+These are review inputs only. They must not be translated into automatic expiry, masking, deletion, purge, overwrite or rotation jobs. The schedule is not a maximum retention rule and does not displace longer legal, audit, dispute, investigation, claim or organizational preservation duties.
 
-## 2. Governing principles
+## 2. M0 technical boundary — mandatory
 
-- Retain records by default. No automatic record deletion or expiry.
-- Annual review is a review, not an automatic deletion event.
-- Financial corrections use append-only linked adjustments/reversals; never delete original transactions.
-- Legal holds, disputes, investigations, claims, audit requirements and mandatory retention duties block destructive treatment.
-- Prefer archive, access restriction or minimization where deletion/masking is not yet approved.
-- Backups are a separate recovery control; rotation destroys copies and is therefore disabled until the release gate is met.
-- No automated contact masking or live-record deletion is enabled.
+During M0 and until a separately approved later release:
+- No delete-request or delete-execution permission key.
+- No hard-delete endpoint, destructive migration, record-deletion UI or bulk-disposition tool.
+- No automated record deletion, expiry, contact masking, export purge or backup expiry/rotation.
+- No background job or administrator override that bypasses these prohibitions.
+- `data.retention.review` is a read-only review permission only; it may inventory records, document categories, identify holds and prepare recommendations. It cannot change records, access grants or backup lifecycle.
+- Financial corrections remain append-only linked reversals/adjustments. Preserve original transactions and evidence.
+- Annual retention review is inventory and recommendation only; it is not an instruction to delete or mask.
 
-## 3. Mandatory CA/legal release gate
+## 3. Professional review required before a future disposition proposal
 
-Before any retention duration, masking operation or backup expiry is implemented, record qualified Indian CA and legal review covering:
+A qualified Indian CA and qualified Indian legal professional must separately review:
 1. responsible legal/organizational entity and applicable record classes;
-2. applicable statutory/contractual/limitation rules and commencement triggers;
-3. ledger, receipt, expense, contribution, governance, HOF, grievance, media, security and backup categories;
-4. minimum/maximum periods, tax/audit/dispute/claim/legal-hold exclusions;
-5. whether and when HOF contact data may be masked while preserving accounting integrity;
-6. backup inventory, encryption, key custody, rotation, restore tests and deletion evidence;
-7. approval authority, execution scope, exception handling and audit trail.
+2. applicable statutory, contractual, tax, audit, limitation, dispute and claim obligations and commencement triggers;
+3. ledger, receipt, expense, contribution, governance, HOF, grievance, media, security, access and backup categories;
+4. minimum/maximum periods, longer retention, legal holds, investigation and dispute exceptions;
+5. whether HOF contact fields may be masked while preserving accounting and governance integrity;
+6. backup inventory, encryption, key custody, recovery, rotation and destruction evidence;
+7. approval authority, execution scope, exception handling, notice and audit requirements.
 
-The review reference and approved schedule must be stored in restricted governance records; public Git records only a redacted status/reference.
+Reconcile disagreements in a written issue log. A professional memorandum is not itself a Committee amendment; the Committee must formally adopt any revised schedule. Store full opinions and private evidence in restricted offline records. Public Git records only redacted status and evidence references.
 
-## 4. Explicit deletion authority and technical boundary
+## 4. No inferred deletion authority
 
-Any future deletion or destructive masking requires an explicit instruction by the Committee, Secretary or President within formally approved delegation, exact record scope, reason, dependency analysis, legal-hold check, separate technical permission and immutable audit evidence. No automatic bulk deletion, backup expiry or unattended masking. This schedule does not enable such capabilities.
+No person or role has a current M0 permission to delete, mask or expire records or backups. Secretary/President authority over other organizational matters must not be interpreted as technical disposition authority. A future proposal requires, at minimum, accepted CA/legal advice, category-specific schedule, legal-hold and dependency controls, independent security review, recovery testing, separate Committee decision, explicit later-phase authorization and separately reviewed implementation. Until all gates are met, do not build or enable the capability.
 
-## 5. Annual review
+## 5. Annual non-destructive review
 
-Inventory record categories, systems, copies, exports and processors; identify purpose and legal duty; check disputes/holds; recommend retain, restrict, archive, minimize or deletion; obtain the required authority; document outcome. Do not equate annual review with deletion.
+The review may inventory record categories, systems, copies, exports and processors; identify purpose and evidence needs; check disputes/holds; assess access minimization; and recommend retain, restrict or archive. It must not perform destructive action. Record reviewer, date, scope, findings, recommendations and restricted evidence reference.
 
-## 6. M0 and release status
+## 6. Current release status
 
-GOV-09 ratification is complete but its CA/legal gate is OPEN. No auto-delete, contact masking, backup expiry/rotation or hard-delete endpoint may be enabled. M0 formal closure remains open until qualified review and all other closure evidence are complete. Production data and M1 implementation remain gated.
+GOV-09's CA/legal gate remains OPEN. No professional opinion is certified by this document. No automated deletion, contact masking, backup expiry/rotation, hard-delete endpoint or disposition permission may be enabled. M0 formal closure remains OPEN; M1 and production use remain gated.
