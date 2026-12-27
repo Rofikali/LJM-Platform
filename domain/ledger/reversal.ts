@@ -1,4 +1,4 @@
-import { assertNotSelfApproval, hasOfficeRole, type Principal } from '../identity/access'
+import { assertNotSelfApproval, authorize, hasOfficeRole, type Principal } from '../identity/access'
 import { assertPositivePaise } from './money'
 import type { LedgerEntry } from './ledger'
 
@@ -42,13 +42,11 @@ export function createApprovedReversal(input: ReversalInput): ReversalResult {
     return { success: false, reason: 'MAKER_CANNOT_APPROVE' }
   }
 
-  const recordGrant = input.recorder.grants.some(grant =>
-    grant.permission === 'ledger.reversal.record' && grant.resourceScope === input.resourceScope
-  )
-  const approveGrant = input.approver.grants.some(grant =>
-    grant.permission === 'ledger.reversal.approve' && grant.resourceScope === input.resourceScope
-  )
-  if (!recordGrant || !approveGrant) return { success: false, reason: 'EXPLICIT_PERMISSION_REQUIRED' }
+  const recordAuthorization = authorize(input.recorder, 'ledger.reversal.record', input.resourceScope, 'write')
+  const approvalAuthorization = authorize(input.approver, 'ledger.reversal.approve', input.resourceScope, 'write')
+  if (!recordAuthorization.allowed || !approvalAuthorization.allowed) {
+    return { success: false, reason: 'EXPLICIT_PERMISSION_REQUIRED' }
+  }
 
   return {
     success: true,
