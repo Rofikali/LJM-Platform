@@ -67,6 +67,8 @@ privacy = (ROOT / "docs" / "PRIVACY.md").read_text(encoding="utf-8")
 rbac = (ROOT / "docs" / "RBAC.md").read_text(encoding="utf-8")
 fields = (ROOT / "docs" / "M0_DATA_FIELDS_SPEC.md").read_text(encoding="utf-8")
 media = (ROOT / "docs" / "PUBLIC_MEDIA_STANDARD.md").read_text(encoding="utf-8")
+product = (ROOT / "docs" / "PRODUCT_SPEC.md").read_text(encoding="utf-8")
+m1_plan = (ROOT / "docs" / "M1_FOUNDATION_PLAN.md").read_text(encoding="utf-8")
 owner_history = (ROOT / "docs" / "M0_OWNER_DECISIONS_FOLLOWUP.md").read_text(encoding="utf-8")
 old_policy = (ROOT / "docs" / "M0_GOVERNANCE_OPERATIONS_POLICY_DRAFT.md").read_text(encoding="utf-8")
 retention_permission_row = next(
@@ -101,6 +103,9 @@ checks = {
     "master M0-11 decision denies disposition capability": "no delete permission" in register.lower() and "no office-holder title" in register.lower() and "no deletion" in register.lower(),
     "master M0-12 records ratified grievance designation": "secretary is designated grievance officer" in register.lower() and "gov-06 ratified" in register.lower(),
     "public media standard reflects ratified GOV-07": "gov-07 ratified" in media.lower() and "pending formal decision" not in media.lower(),
+    "product specification reflects ratified tiered expense authority": "treasurer may independently approve" in product.lower() and "only secretary and president may authorize organizational expenses" not in product.lower(),
+    "product specification prohibits M0 disposition capability": "no delete permission" in product.lower() and "no backup-expiry/rotation job" in product.lower(),
+    "M1 plan remains gated until formal M0 closure": "status: gated" in m1_plan.lower() and "m1 cannot proceed while m0 remains open" in m1_plan.lower() and "m1 may proceed as non-production" not in m1_plan.lower(),
 }
 for description, passed in checks.items():
     if not passed:
