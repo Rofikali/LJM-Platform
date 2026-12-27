@@ -1,6 +1,6 @@
 # Durable checkpoint — LJM Platform
 
-Updated: 2026-12-27 — M0 closure evidence package added to PR #15; M0 remains OPEN.
+Updated: 2026-12-27 — M0 evidence worksheets and private appointment/delegation template added to PR #15; M0 remains OPEN.
 
 ## Repository and PR
 
@@ -22,6 +22,8 @@ Committee resolution: `LJM-RES-2026-12-26`, effective 2026-12-26. Owner reports 
 - `docs/M0_HOF_PRIVACY_ASSESSMENT.md` — field-by-field necessity/classification/access review, verification workflow, public boundary and production-readiness checklist.
 - `docs/M0_GRIEVANCE_OPERATIONS_SOP.md` — email/physical-channel verification gates, intake, conflict routing, confidentiality, service targets and activation checklist.
 - `docs/M0_SECURITY_ASSURANCE_PLAN.md` — threat model, security control design, 24-test verification matrix, independent review criteria and release gates.
+- `docs/M0_PRIVATE_APPOINTMENT_DELEGATION_REGISTER_TEMPLATE.md` — offline-only schema separating office appointment, organizational delegation and exact individual technical grants; candidate permission scopes are explicitly unapproved.
+- `docs/M0_EVIDENCE_COLLECTION_WORKSHEETS.md` — practical checklists and evidence forms for M0-E01 through M0-E08.
 - `docs/README.md` — updated ordered index.
 
 These are templates, process definitions and acceptance criteria only. They do not claim that professional advice, channel verification, privacy assessment, security testing or independent acceptance has occurred.
