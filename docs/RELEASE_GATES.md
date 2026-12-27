@@ -10,17 +10,17 @@
 ## M1 foundation acceptance
 
 All must pass on the exact proposed M1 PR head:
-- [ ] Node 24.23.0 and pnpm 9.12.0 pinned and reported.
-- [ ] pnpm install --frozen-lockfile succeeds from clean checkout.
-- [ ] Strict TypeScript typecheck succeeds.
-- [ ] ESLint succeeds.
-- [ ] Vitest policy/unit tests succeed.
-- [ ] Playwright Chromium smoke tests succeed.
-- [ ] Nuxt/Nitro production build succeeds.
-- [ ] No-delete route/source invariant passes.
-- [ ] All five safety flags are false and startup fails closed if overridden.
-- [ ] Independent code review and CI checks complete.
-- [ ] No secrets or real personal/financial data present.
+- [x] Node 24.23.0 and pnpm 9.12.0 pinned and reported (Run #74).
+- [x] pnpm install --frozen-lockfile succeeds from clean checkout (Run #74).
+- [x] Strict TypeScript typecheck succeeds (Run #74).
+- [x] ESLint succeeds (Run #74).
+- [x] Vitest policy/unit tests succeed (Run #74).
+- [x] Playwright Chromium smoke tests succeed (Run #74).
+- [x] Nuxt/Nitro production build succeeds (Run #74; build artifact is not deployed).
+- [x] No-delete route/source invariant passes (Vitest, Run #74).
+- [x] All five safety flags are false and startup fails closed if overridden (Vitest + Playwright exact-value check, Run #74).
+- [ ] Independent code review complete (CI passed; review remains outstanding).
+- [ ] Independent secret/privacy review complete; repository changes use synthetic fixtures only.
 
 ## Production release — separate future authorization
 
@@ -42,3 +42,10 @@ No deployment workflow or production credentials are configured in M1.
 - Frozen install, lint, strict typecheck, Vitest unit/policy tests, Nuxt/Nitro production build, Playwright Chromium installation and non-production browser smoke tests all completed successfully.
 - This run verifies the application source at that commit. PR #16 currently points to a later documentation-only head; rerun CI on the exact current PR head before removing Draft status or treating M1 acceptance as complete.
 - PR #16: https://github.com/Rofikali/LJM-Platform/pull/16 — remains DRAFT and unmerged pending exact-head CI and independent review.
+
+### Exact-head CI result
+
+- **PASS:** Run #74 — https://github.com/Rofikali/LJM-Platform/actions/runs/52079184071
+- **Verified commit:** `686ab2f14d5f5850890abe14558daa026e5e28db` (current PR #16 head at verification).
+- All CI steps passed: frozen dependency install, lint, strict typecheck, Vitest, build, Chromium installation and Playwright smoke tests.
+- PR #16 remains DRAFT and unmerged pending independent review and resolution of branch divergence from `main`.
