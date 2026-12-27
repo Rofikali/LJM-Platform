@@ -91,7 +91,7 @@ function page<T>(items: readonly T[], pageSize: number, idOf: (item: T) => strin
 }
 
 function idempotencyIndex(resourceScope: string, actorId: string, requestKey: string): string {
-  return [resourceScope, actorId, 'PAYMENT_RECORD', requestKey].join('|')
+  return JSON.stringify([resourceScope, actorId, 'PAYMENT_RECORD', requestKey])
 }
 
 function createRepositories(state: StoreState): TransactionRepositories {
@@ -145,7 +145,7 @@ function createRepositories(state: StoreState): TransactionRepositories {
       if (!state.policies.has(result.data.policyId)) {
         throw new RepositoryConflictError('CONTRIBUTION_POLICY_NOT_FOUND')
       }
-      const key = [result.data.resourceScope, result.data.familyId, result.data.year, result.data.month].join('|')
+      const key = JSON.stringify([result.data.resourceScope, result.data.familyId, result.data.year, result.data.month])
       if (state.obligations.has(result.data.id)) throw new RepositoryConflictError('OBLIGATION_ID_ALREADY_EXISTS')
       if (state.obligationKeys.has(key)) throw new RepositoryConflictError('FAMILY_PERIOD_OBLIGATION_ALREADY_EXISTS')
       state.obligations.set(result.data.id, { ...result.data })
