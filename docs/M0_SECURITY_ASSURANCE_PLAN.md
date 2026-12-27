@@ -1,7 +1,7 @@
 # M0 technical security assurance plan
 
-**Status:** Plan and acceptance criteria only — no security audit or implementation is claimed.  
-**Target:** Demonstrate that the non-production M1 foundation can enforce the ratified governance rules before any production use.  
+**Status:** Plan and acceptance criteria only — no security audit or implementation is claimed.
+**Target:** Demonstrate that the non-production M1 foundation can enforce the ratified governance rules before any production use.
 **Current gate:** M0 remains OPEN; M1 remains GATED.
 
 ## 1. Security objectives
