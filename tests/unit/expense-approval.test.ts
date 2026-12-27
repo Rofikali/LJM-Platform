@@ -43,7 +43,7 @@ describe('expense approval tiers (integer paise)', () => {
     expect(evaluateExpenseApproval({
       ...input,
       approvals: [
-        { actorId: 'PRESIDENT-001', officeRole: 'President', action: 'APPROVE' },
+        { actorId: 'PRESIDENT-001', officeRole: 'President', action: 'APPROVE', resourceScope: 'org:ljm' },
         { actorId: 'SECRETARY-001', officeRole: 'Secretary', action: 'APPROVE', resourceScope: 'org:ljm' },
         { actorId: 'TREASURER-001', officeRole: 'Treasurer', action: 'VERIFY', resourceScope: 'org:ljm' }
       ]
@@ -86,8 +86,8 @@ describe('expense approval tiers (integer paise)', () => {
       relatedCommitmentPaise: 600_000,
       monthlyAggregatePaise: 600_000,
       approvals: [
-        { actorId: 'REQUESTER-001', officeRole: 'President', action: 'APPROVE' },
-        { actorId: 'TREASURER-001', officeRole: 'Treasurer', action: 'COUNTERSIGN' }
+        { actorId: 'REQUESTER-001', officeRole: 'President', action: 'APPROVE', resourceScope: 'org:ljm' },
+        { actorId: 'TREASURER-001', officeRole: 'Treasurer', action: 'COUNTERSIGN', resourceScope: 'org:ljm' }
       ]
     })
     expect(result.state).not.toBe('APPROVED')
