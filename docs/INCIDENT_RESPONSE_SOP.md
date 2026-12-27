@@ -1,6 +1,6 @@
 # Security, privacy and operational incident response SOP
 
-**Status:** Proposed response design; not activated or tested.  
+**Status:** Proposed response design; not activated or tested.
 **Gate:** M0-E07 remains pending; no production system or incident channel is certified by this document.
 
 ## 1. Purpose
