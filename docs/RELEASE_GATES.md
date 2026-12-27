@@ -4,7 +4,8 @@
 
 - M0 formal closure: COMPLETE by owner-reported E01–E08 offline evidence and Committee decision LJM-RES-2026-12-26, effective 2026-12-27.
 - M1: COMPLETE — PR #17 merged; exact-head CI and documentation validation passed.
-- M2 identity architecture: IN PROGRESS — design and pure-policy scaffold only.
+- M2: BASELINE MERGED — PR #18; identity design and pure-policy scaffold only.
+- M3: DESIGN SUBMISSION — domain/persistence architecture documents; no runtime schema, adapter or production database implemented.
 - Production release: NOT AUTHORIZED.
 - No real family/HOF data, staff accounts, authentication provider, live payment execution, production deployment, deletion, contact masking or backup expiry.
 
@@ -20,7 +21,7 @@
 
 ## M2 identity architecture gates
 
-- [x] Account categories, office roles and explicit grants remain separate.
+- [x] Account categories, office roles and exact grants remain separate.
 - [x] Individual identity, appointment, delegation, MFA, recovery and independent grant review are required provisioning evidence.
 - [x] Account lifecycle states and terminal revocation policy documented.
 - [x] Pure readiness evaluator and lifecycle transition policy have unit tests.
@@ -28,6 +29,18 @@
 - [ ] Provider comparison and privacy/operational assessment accepted.
 - [ ] Owner/Committee approval of provider, recovery ownership and account operations.
 - [ ] No provider integration or real account activation in M2.
+
+## M3 domain and persistence gates
+
+- [x] Bounded contexts, aggregate boundaries and family/HOF privacy boundary documented.
+- [x] Integer-paise, UTC/calendar-period, obligation snapshot and derived-balance invariants documented.
+- [x] Append-only payment correction, receipt uniqueness and transaction-boundary requirements documented.
+- [x] Repository/transaction/clock/ID ports and idempotency requirements documented.
+- [x] Persistence candidate criteria, migration, threat, backup and restore requirements documented.
+- [ ] Typed runtime schemas and repository contract tests implemented.
+- [ ] SQLite/transactional adapter qualified with concurrency and fault-injection tests.
+- [ ] Independent review of data model, authorization boundary and financial invariants.
+- [ ] Owner/Committee approval before any production data or financial write path.
 
 ## Production release — separate future authorization
 
@@ -41,4 +54,4 @@ A later release milestone must separately establish:
 - Separate Committee authorization for any retention disposition, masking, backup expiry or deletion; none is implied by GOV-09 review.
 - Explicit deployment approval and rollback plan.
 
-No deployment workflow or production credentials are configured. M1/M2 merges do not authorize deployment.
+No deployment workflow or production credentials are configured. M1/M2/M3 documentation merges do not authorize deployment.

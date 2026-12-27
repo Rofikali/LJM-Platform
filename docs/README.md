@@ -43,13 +43,17 @@ Read in order:
 40. M1_SECURITY_MODEL.md
 41. M2_IDENTITY_ARCHITECTURE.md
 42. M2_THREAT_MODEL.md
-43. ROADMAP.md
-44. RELEASE_GATES.md
-45. adr/
+43. M3_DOMAIN_PERSISTENCE_DESIGN.md
+44. M3_PERSISTENCE_DECISION.md
+45. M3_THREAT_AND_RECOVERY.md
+46. M3_TEST_STRATEGY.md
+47. ROADMAP.md
+48. RELEASE_GATES.md
+49. adr/
 
 Status terms: Proposed, Accepted, Implemented, Blocked, Not started. Documentation never implies implementation; implemented claims require code, tests, CI or operational evidence.
 
-The Committee ratification record and decision register document GOV-01–GOV-09 adopted under LJM-RES-2026-12-26. The owner reports M0-E01–E08 complete offline and M0 formal closure effective 2026-12-27. The public repository contains redacted status only; source evidence remains offline. M1 is a non-production engineering foundation. M2 is limited to identity architecture and pure policy evaluation; it does not activate staff accounts or authentication.
+The Committee ratification record and decision register document GOV-01–GOV-09 adopted under LJM-RES-2026-12-26. The owner reports M0-E01–E08 complete offline and M0 formal closure effective 2026-12-27. The public repository contains redacted status only; source evidence remains offline. M1 is a non-production engineering foundation. M2 is identity architecture and pure policy evaluation; it does not activate staff accounts or authentication. M3 currently contains domain and persistence design documentation only; no production database or write adapter is implemented.
 
 ## Documentation validation
 
