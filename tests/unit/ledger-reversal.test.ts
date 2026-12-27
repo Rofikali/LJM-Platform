@@ -89,7 +89,7 @@ describe('append-only ledger and reversal controls', () => {
       memoCode: 'SYNTHETIC-REVERSAL'
     })
     expect(result.success).toBe(false)
-    expect(result.reason).toBe('REVERSAL_EXCEEDS_ORIGINAL')
+    expect(result.reason).toBe('REVERSAL_EXCEEDS_REMAINING_BALANCE')
   })
   it('rejects cumulative reversals that exceed the remaining original balance', () => {
     const result = createApprovedReversal({
