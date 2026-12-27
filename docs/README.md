@@ -57,10 +57,11 @@ Read in order:
 54. adr/0014-node-sqlite-test-backup.md
 55. adr/0015-sqlite-worker-termination-recovery-test.md
 56. adr/0016-sqlite-process-termination-recovery-test.md
+57. adr/0017-sqlite-schema-v2-scope-guards.md
 
 Status terms: Proposed, Accepted, Implemented, Blocked, Not started. Documentation never implies implementation; implemented claims require code, tests, CI or operational evidence.
 
-The Committee ratification record and decision register document GOV-01–GOV-09 adopted under LJM-RES-2026-12-26. The owner reports M0-E01–E08 complete offline and M0 formal closure effective 2026-12-27. The public repository contains redacted status only; source evidence remains offline. M1 is a non-production engineering foundation. M2 is identity architecture and pure policy evaluation; it does not activate staff accounts or authentication. M3 design/runtime contracts and test-only Node SQLite adapters are merged through PRs #21–#26. PR #26 OS-process SIGKILL rollback/reopen passed exact-head CI #138/docs #182 and post-merge main CI #140/docs #184. No production database, server write API or live financial operation is implemented.
+The Committee ratification record and decision register document GOV-01–GOV-09 adopted under LJM-RES-2026-12-26. The owner reports M0-E01–E08 complete offline and M0 formal closure effective 2026-12-27. The public repository contains redacted status only; source evidence remains offline. M1 is a non-production engineering foundation. M2 is identity architecture and pure policy evaluation; it does not activate staff accounts or authentication. M3 design/runtime contracts and test-only Node SQLite adapters are merged through PRs #21–#26. PR #26 OS-process SIGKILL rollback/reopen passed exact-head CI #138/docs #182 and post-merge main CI #140/docs #184. PR #29 adds a test-only schema v1-to-v2 migration and database-level scope guards. No production database, server write API or live financial operation is implemented.
 
 ## Documentation validation
 

@@ -13,6 +13,7 @@ import { SqliteTransactionalStore } from '../../infrastructure/testing/sqlite-tr
 import {
   syntheticAuditEvent,
   syntheticFamily,
+  syntheticFamilyTwo,
   syntheticObligation,
   syntheticPayment,
   syntheticPolicy,
@@ -43,6 +44,33 @@ async function seedBase(repositories: TransactionRepositories): Promise<void> {
   await repositories.obligations.create(syntheticObligation)
 }
 
+function resetDatabaseToSchemaV1(path: string, insertInvalidScopeRow = false): void {
+  const database = new DatabaseSync(path, { enableForeignKeyConstraints: true, defensive: true })
+  try {
+    database.exec([
+      'DROP TRIGGER IF EXISTS obligations_scope_guard;',
+      'DROP TRIGGER IF EXISTS payments_scope_guard;',
+      'DROP TRIGGER IF EXISTS allocations_scope_guard;',
+      'DROP TRIGGER IF EXISTS receipts_scope_guard;',
+      'DROP TRIGGER IF EXISTS schema_migrations_no_update;',
+      'DROP TRIGGER IF EXISTS schema_migrations_no_delete;',
+      'DROP TABLE IF EXISTS schema_migrations;',
+      'PRAGMA user_version = 1;'
+    ].join('\n'))
+    if (insertInvalidScopeRow) {
+      const insert = database.prepare(
+        'INSERT INTO obligations (obligation_id, resource_scope, family_id, year, month, policy_id, expected_amount_paise, payload) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+      )
+      try {
+        insert.run('OBLIGATION_SYNTH_BAD_SCOPE', 'org:other', 'FAM_SYNTH_001', 2026, 2, 'POLICY_SYNTH_001', 10_000, '{}')
+      } finally {
+        insert.close()
+      }
+    }
+  } finally {
+    database.close()
+  }
+}
 interface SqliteWorkerMessage {
   readonly type: string
   readonly outcome?: string
@@ -310,7 +338,7 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
     const initial = new DatabaseSync(path)
     try {
       initial.exec('PRAGMA journal_mode = DELETE')
-      initial.exec('PRAGMA user_version = 2')
+      initial.exec('PRAGMA user_version = 3')
     } finally {
       initial.close()
     }
@@ -322,7 +350,7 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
         const version = verification.prepare('PRAGMA user_version').get() as { user_version: number }
         const journal = verification.prepare('PRAGMA journal_mode').get() as { journal_mode: string }
         const tables = verification.prepare('SELECT name FROM sqlite_master WHERE type = \'table\'').all()
-        expect(version.user_version).toBe(2)
+        expect(version.user_version).toBe(3)
         expect(journal.journal_mode).toBe('delete')
         expect(tables).toHaveLength(0)
       } finally {
@@ -333,6 +361,116 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
     }
   })
 
+  it('migrates schema v1 atomically and enforces database-level resource-scope guards', async () => {
+    await withTemporaryStore(async (store, path) => {
+      await store.runInTransaction(async (repositories) => {
+        await seedBase(repositories)
+        await repositories.families.create({ ...syntheticFamilyTwo, resourceScope: 'org:other' })
+        await repositories.obligations.create({
+          ...syntheticObligation,
+          id: 'OBLIGATION_SYNTH_002',
+          familyId: 'FAM_SYNTH_002',
+          month: 2,
+          resourceScope: 'org:other'
+        })
+        await repositories.payments.createOrReplay(syntheticPayment)
+        await repositories.payments.createOrReplay({
+          ...syntheticPayment,
+          id: 'PAYMENT_SYNTH_002',
+          familyId: 'FAM_SYNTH_002',
+          resourceScope: 'org:other',
+          idempotencyKey: 'IDEMPOTENCY-SYNTH-002',
+          requestHash: 'sha256:synth-payment-002',
+          allocations: [{ obligationId: 'OBLIGATION_SYNTH_002', amountPaise: 10_000 }]
+        })
+        await repositories.receipts.create(syntheticReceipt)
+        await repositories.auditEvents.append(syntheticAuditEvent)
+      })
+      store.close()
+      resetDatabaseToSchemaV1(path)
+
+      const migrated = new SqliteTransactionalStore(path)
+      try {
+        const verification = new DatabaseSync(path, { enableForeignKeyConstraints: true, defensive: true })
+        try {
+          const version = verification.prepare('PRAGMA user_version').get() as { user_version: number }
+          const migration = verification.prepare('SELECT name FROM schema_migrations WHERE version = ?').get(2) as { name: string }
+          expect(version.user_version).toBe(2)
+          expect(migration.name).toBe('resource_scope_guards')
+
+          const invalidObligation = verification.prepare(
+            'INSERT INTO obligations (obligation_id, resource_scope, family_id, year, month, policy_id, expected_amount_paise, payload) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+          )
+          expect(() => invalidObligation.run('OBLIGATION_SCOPE_ATTACK', 'org:other', 'FAM_SYNTH_001', 2026, 3, 'POLICY_SYNTH_001', 10_000, '{}')).toThrow('OBLIGATION_FAMILY_SCOPE_MISMATCH')
+          invalidObligation.close()
+
+          const invalidPayment = verification.prepare(
+            'INSERT INTO payments (payment_id, resource_scope, family_id, recorded_by, idempotency_key, request_hash, amount_paise, payload) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+          )
+          expect(() => invalidPayment.run('PAYMENT_SCOPE_ATTACK', 'org:other', 'FAM_SYNTH_001', 'TREASURER-SYNTH-001', 'IDEMPOTENCY-SCOPE-ATTACK', 'sha256:scope-attack', 10_000, '{}')).toThrow('PAYMENT_FAMILY_SCOPE_MISMATCH')
+          invalidPayment.close()
+
+          const invalidAllocation = verification.prepare(
+            'INSERT INTO payment_allocations (payment_id, obligation_id, amount_paise) VALUES (?, ?, ?)'
+          )
+          expect(() => invalidAllocation.run('PAYMENT_SYNTH_001', 'OBLIGATION_SYNTH_002', 10_000)).toThrow('PAYMENT_ALLOCATION_SCOPE_MISMATCH')
+          invalidAllocation.close()
+
+          const invalidReceipt = verification.prepare(
+            'INSERT INTO receipts (receipt_id, receipt_number, payment_id, resource_scope, payload) VALUES (?, ?, ?, ?, ?)'
+          )
+          expect(() => invalidReceipt.run('RECEIPT_SCOPE_ATTACK', 'LJM-SYNTH-2026-9999', 'PAYMENT_SYNTH_001', 'org:other', '{}')).toThrow('RECEIPT_PAYMENT_SCOPE_MISMATCH')
+          invalidReceipt.close()
+
+          const updateMigration = verification.prepare('UPDATE schema_migrations SET name = ? WHERE version = ?')
+          expect(() => updateMigration.run('tampered', 2)).toThrow()
+          updateMigration.close()
+          const deleteMigration = verification.prepare('DELETE FROM schema_migrations WHERE version = ?')
+          expect(() => deleteMigration.run(2)).toThrow()
+          deleteMigration.close()
+        } finally {
+          verification.close()
+        }
+
+        const records = await migrated.runInTransaction(async repositories => ({
+          familyOne: await repositories.families.getById('FAM_SYNTH_001', 'org:ljm'),
+          familyTwo: await repositories.families.getById('FAM_SYNTH_002', 'org:other'),
+          paymentOne: await repositories.payments.getById('PAYMENT_SYNTH_001', 'org:ljm'),
+          paymentTwo: await repositories.payments.getById('PAYMENT_SYNTH_002', 'org:other')
+        }))
+        expect(records.familyOne?.hof.family_id).toBe('FAM_SYNTH_001')
+        expect(records.familyTwo?.hof.family_id).toBe('FAM_SYNTH_002')
+        expect(records.paymentOne?.amountPaise).toBe(10_000)
+        expect(records.paymentTwo?.amountPaise).toBe(10_000)
+      } finally {
+        migrated.close()
+      }
+    })
+  })
+
+  it('rolls back a v1-to-v2 migration when legacy rows violate resource scope', async () => {
+    await withTemporaryStore(async (store, path) => {
+      await store.runInTransaction(repositories => seedBase(repositories))
+      store.close()
+      resetDatabaseToSchemaV1(path, true)
+
+      expect(() => new SqliteTransactionalStore(path)).toThrow('DATABASE_SCOPE_INTEGRITY_MIGRATION_FAILED')
+
+      const verification = new DatabaseSync(path, { enableForeignKeyConstraints: true, defensive: true })
+      try {
+        const version = verification.prepare('PRAGMA user_version').get() as { user_version: number }
+        const migrationTable = verification.prepare('SELECT name FROM sqlite_master WHERE type = \'table\' AND name = \'schema_migrations\'').get()
+        const scopeTrigger = verification.prepare('SELECT name FROM sqlite_master WHERE type = \'trigger\' AND name = \'obligations_scope_guard\'').get()
+        const invalidRows = verification.prepare('SELECT COUNT(*) AS total FROM obligations WHERE obligation_id = ?').get('OBLIGATION_SYNTH_BAD_SCOPE') as { total: number }
+        expect(version.user_version).toBe(1)
+        expect(migrationTable).toBeUndefined()
+        expect(scopeTrigger).toBeUndefined()
+        expect(invalidRows.total).toBe(1)
+      } finally {
+        verification.close()
+      }
+    })
+  })
   it('rejects invalid busy-timeout configuration before opening a database', () => {
     expect(() => new SqliteTransactionalStore(':memory:', -1)).toThrow('BUSY_TIMEOUT_OUT_OF_RANGE')
     expect(() => new SqliteTransactionalStore(':memory:', 30_001)).toThrow('BUSY_TIMEOUT_OUT_OF_RANGE')
@@ -473,7 +611,7 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
         expect(pageCount).toBeGreaterThan(0)
         const backupBytes = readFileSync(backupPath)
         const manifest = {
-          schemaVersion: 1,
+          schemaVersion: 2,
           byteLength: backupBytes.byteLength,
           sha256: createHash('sha256').update(backupBytes).digest('hex')
         }
