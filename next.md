@@ -32,8 +32,8 @@ The repository contains redacted owner-reported statuses only. Signed opinions, 
 
 ## M1 engineering foundation
 
-**Branch:** feat/m1-foundation-clean (clean branch based directly on current main)  
-**M1 source verification:** Run #83 passed on the previous source branch head `b84c50aa7e2656b20afd50645a4cf247beb7071e`. Clean review branch commit `7577611ca3cbaf12a7658af7e21338d4ae4aa3c6` is based directly on main and is awaiting its own exact-head CI.  
+**Branch:** feat/m1-foundation-clean (clean branch based directly on current main)
+**M1 source verification:** Run #83 passed on the previous source branch head `b84c50aa7e2656b20afd50645a4cf247beb7071e`. Clean review branch commit `7577611ca3cbaf12a7658af7e21338d4ae4aa3c6` is based directly on main and is awaiting its own exact-head CI.
 **Technology pins:** Nuxt 4.3.0, Vue 3.5.27, TypeScript 5.9.3 strict, Tailwind CSS 4.1.18, Nitro node-server, Node 24.23.0, pnpm 9.12.0, Vitest 1.6.1, Playwright 1.58.1. Frozen pnpm lockfile committed.
 
 ### Implemented scaffold
