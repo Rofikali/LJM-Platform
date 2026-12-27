@@ -52,7 +52,7 @@ The following remain unverified/unaccepted and block formal closure:
 
 ## PR and validation
 
-Documentation validation run #73 (GitHub Actions run ID `52050291305`) completed successfully on PR #15 head `edc0c7211fc2d7be4251a5d214f8ca61739e79a4`. This validates documentation checks only; it is not application security assurance, professional review, independent acceptance or M0 closure. Any subsequent commit requires fresh CI on its new head before merge.
+Documentation validation run #77 (GitHub Actions run ID `52051038860`) passed on PR #15 head `4729632cb6efebb7536a6593cedda026c8c74aa5`. This validates documentation checks only; it is not application security assurance, professional review, independent acceptance or M0 closure. Any subsequent commit requires fresh CI on its new head before merge.
 
 ## Next authorized work
 
