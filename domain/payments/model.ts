@@ -25,8 +25,8 @@ export interface PaymentRecord {
 }
 
 export type PaymentValidationResult =
-  | { readonly success: true; readonly data: PaymentRecord; readonly errors: readonly [] }
-  | { readonly success: false; readonly errors: readonly string[] }
+  | { readonly success: true, readonly data: PaymentRecord, readonly errors: readonly [] }
+  | { readonly success: false, readonly errors: readonly string[] }
 
 export type ObligationStatus = 'UNPAID' | 'PARTIAL' | 'PAID' | 'OVERPAID'
 
@@ -59,7 +59,7 @@ export function validatePaymentRecord(input: unknown): PaymentValidationResult {
   if (!isPlainRecord(input)) return { success: false, errors: ['Payment must be a plain object'] }
   const errors: string[] = []
   const extra = Object.keys(input).filter(key => !PAYMENT_FIELDS.includes(key as typeof PAYMENT_FIELDS[number]))
-  if (extra.length > 0) errors.push('Unexpected payment fields: ' + extra.join(', '))
+  if (extra.length > 0) errors.push(`Unexpected payment fields: ${extra.join(', ')}`)
   if (!boundedText(input.id)) errors.push('Payment id is required')
   if (!boundedText(input.familyId)) errors.push('familyId is required')
   if (!isValidPaise(input.amountPaise) || input.amountPaise <= 0) errors.push('amountPaise must be a positive safe integer')
@@ -80,14 +80,14 @@ export function validatePaymentRecord(input: unknown): PaymentValidationResult {
     let allocatedPaise = 0
     input.allocations.forEach((candidate, index) => {
       if (!isPlainRecord(candidate)) {
-        errors.push('allocation ' + index + ' must be a plain object')
+        errors.push(`allocation ${index} must be a plain object`)
         return
       }
       const extraAllocationFields = Object.keys(candidate).filter(key => key !== 'obligationId' && key !== 'amountPaise')
-      if (extraAllocationFields.length > 0) errors.push('allocation ' + index + ' contains unexpected fields')
-      if (!boundedText(candidate.obligationId)) errors.push('allocation ' + index + ' requires obligationId')
+      if (extraAllocationFields.length > 0) errors.push(`allocation ${index} contains unexpected fields`)
+      if (!boundedText(candidate.obligationId)) errors.push(`allocation ${index} requires obligationId`)
       if (!isValidPaise(candidate.amountPaise) || candidate.amountPaise <= 0) {
-        errors.push('allocation ' + index + ' amountPaise must be a positive safe integer')
+        errors.push(`allocation ${index} amountPaise must be a positive safe integer`)
       }
       if (typeof candidate.obligationId === 'string') {
         if (seenObligations.has(candidate.obligationId)) errors.push('duplicate obligation allocation')

@@ -25,16 +25,16 @@ export interface MonthlyObligation {
 }
 
 export type ValidationResult<T> =
-  | { readonly success: true; readonly data: T; readonly errors: readonly [] }
-  | { readonly success: false; readonly errors: readonly string[] }
+  | { readonly success: true, readonly data: T, readonly errors: readonly [] }
+  | { readonly success: false, readonly errors: readonly string[] }
 
 export type PolicySelectionResult =
-  | { readonly success: true; readonly policy: ContributionPolicy }
-  | { readonly success: false; readonly reason: 'INVALID_POLICY' | 'DUPLICATE_POLICY_ID' | 'DUPLICATE_EFFECTIVE_MONTH' | 'NO_POLICY_FOR_PERIOD' }
+  | { readonly success: true, readonly policy: ContributionPolicy }
+  | { readonly success: false, readonly reason: 'INVALID_POLICY' | 'DUPLICATE_POLICY_ID' | 'DUPLICATE_EFFECTIVE_MONTH' | 'NO_POLICY_FOR_PERIOD' }
 
 export type ObligationCreationResult =
-  | { readonly success: true; readonly obligation: MonthlyObligation }
-  | { readonly success: false; readonly reason: 'INVALID_JOIN_DATE' | 'BEFORE_FAMILY_JOIN_MONTH' | 'INVALID_PERIOD' | 'NO_POLICY_FOR_PERIOD' | 'INVALID_POLICY_SET' }
+  | { readonly success: true, readonly obligation: MonthlyObligation }
+  | { readonly success: false, readonly reason: 'INVALID_JOIN_DATE' | 'BEFORE_FAMILY_JOIN_MONTH' | 'INVALID_PERIOD' | 'NO_POLICY_FOR_PERIOD' | 'INVALID_POLICY_SET' }
 
 const POLICY_FIELDS = [
   'id',
@@ -70,7 +70,7 @@ function boundedText(value: unknown, max = 128): value is string {
 }
 
 export function isYearMonth(value: unknown): value is string {
-  if (typeof value !== 'string' || !/^\d{4}-(0[1-9]|1[0-2])$/.test(value)) return false
+  if (typeof value !== 'string' || !/^\d{4}-(?:0[1-9]|1[0-2])$/.test(value)) return false
   return true
 }
 
@@ -78,7 +78,7 @@ export function validateContributionPolicy(input: unknown): ValidationResult<Con
   if (!isPlainRecord(input)) return { success: false, errors: ['Contribution policy must be a plain object'] }
   const errors: string[] = []
   const extra = Object.keys(input).filter(key => !POLICY_FIELDS.includes(key as typeof POLICY_FIELDS[number]))
-  if (extra.length > 0) errors.push('Unexpected policy fields: ' + extra.join(', '))
+  if (extra.length > 0) errors.push(`Unexpected policy fields: ${extra.join(', ')}`)
   if (!boundedText(input.id)) errors.push('Policy id is required')
   if (!isValidPaise(input.amountPaise) || input.amountPaise <= 0) errors.push('amountPaise must be a positive safe integer')
   if (!isYearMonth(input.effectiveFrom)) errors.push('effectiveFrom must be YYYY-MM')
@@ -86,7 +86,7 @@ export function validateContributionPolicy(input: unknown): ValidationResult<Con
   if (!boundedText(input.approvedBy)) errors.push('approvedBy is required')
   if (!isUtcInstant(input.approvedAt)) errors.push('approvedAt must be a canonical UTC ISO-8601 instant')
   if (isUtcInstant(input.approvedAt) && isYearMonth(input.effectiveFrom)) {
-    const effectiveAt = Date.parse(input.effectiveFrom + '-01T00:00:00.000Z')
+    const effectiveAt = Date.parse(`${input.effectiveFrom}-01T00:00:00.000Z`)
     if (Date.parse(input.approvedAt) >= effectiveAt) errors.push('Policy must be approved before its effective month begins')
   }
   if (!boundedText(input.reasonCode, 80)) errors.push('reasonCode is required')
@@ -112,7 +112,7 @@ export function validateMonthlyObligation(input: unknown): ValidationResult<Mont
   if (!isPlainRecord(input)) return { success: false, errors: ['Obligation must be a plain object'] }
   const errors: string[] = []
   const extra = Object.keys(input).filter(key => !OBLIGATION_FIELDS.includes(key as typeof OBLIGATION_FIELDS[number]))
-  if (extra.length > 0) errors.push('Unexpected obligation fields: ' + extra.join(', '))
+  if (extra.length > 0) errors.push(`Unexpected obligation fields: ${extra.join(', ')}`)
   if (!boundedText(input.id)) errors.push('Obligation id is required')
   if (!boundedText(input.familyId)) errors.push('familyId is required')
   if (!Number.isInteger(input.year) || (input.year as number) < 2000 || (input.year as number) > 9999) {
@@ -187,7 +187,7 @@ export function createMonthlyObligation(input: {
     return { success: false, reason: 'INVALID_PERIOD' }
   }
 
-  const period = String(input.year).padStart(4, '0') + '-' + String(input.month).padStart(2, '0')
+  const period = `${String(input.year).padStart(4, '0')}-${String(input.month).padStart(2, '0')}`
   if (period < input.joinedOn.slice(0, 7)) {
     return { success: false, reason: 'BEFORE_FAMILY_JOIN_MONTH' }
   }

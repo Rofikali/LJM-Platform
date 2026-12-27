@@ -18,8 +18,8 @@ export interface FamilyRecord {
 }
 
 export type FamilyValidationResult =
-  | { readonly success: true; readonly data: FamilyRecord; readonly errors: readonly [] }
-  | { readonly success: false; readonly errors: readonly string[] }
+  | { readonly success: true, readonly data: FamilyRecord, readonly errors: readonly [] }
+  | { readonly success: false, readonly errors: readonly string[] }
 
 const FAMILY_FIELDS = [
   'hof',
@@ -47,7 +47,7 @@ function boundedText(value: unknown, min = 1, max = 128): value is string {
 
 export function isCalendarDate(value: unknown): value is string {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
-  const timestamp = Date.parse(value + 'T00:00:00.000Z')
+  const timestamp = Date.parse(`${value}T00:00:00.000Z`)
   return Number.isFinite(timestamp) && new Date(timestamp).toISOString().slice(0, 10) === value
 }
 
@@ -67,7 +67,7 @@ export function validateFamilyRecord(input: unknown): FamilyValidationResult {
 
   const errors: string[] = []
   const extra = Object.keys(input).filter(key => !FAMILY_FIELDS.includes(key as typeof FAMILY_FIELDS[number]))
-  if (extra.length > 0) errors.push('Unexpected family fields: ' + extra.join(', '))
+  if (extra.length > 0) errors.push(`Unexpected family fields: ${extra.join(', ')}`)
 
   const hof = validateHofRecord(input.hof)
   if (!hof.success || !hof.data) errors.push('Family HOF payload failed the six-field whitelist')

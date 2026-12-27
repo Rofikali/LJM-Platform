@@ -15,7 +15,7 @@ describe('M3 transactional repository reference contracts', () => {
   it('invalidates repository handles after a transaction closes', async () => {
     const store = new InMemoryTransactionalStore()
     const captured: { repositories?: TransactionRepositories } = {}
-    await store.runInTransaction(async repositories => {
+    await store.runInTransaction(async (repositories) => {
       captured.repositories = repositories
     })
     const transaction = captured.repositories
@@ -25,7 +25,7 @@ describe('M3 transactional repository reference contracts', () => {
 
   it('enforces stable family IDs, exact resource scope and deterministic pagination', async () => {
     const store = new InMemoryTransactionalStore()
-    await store.runInTransaction(async repositories => {
+    await store.runInTransaction(async (repositories) => {
       await repositories.families.create(syntheticFamily)
       await repositories.families.create(syntheticFamilyTwo)
     })
@@ -50,7 +50,7 @@ describe('M3 transactional repository reference contracts', () => {
 
   it('enforces unique family-period obligations', async () => {
     const store = new InMemoryTransactionalStore()
-    await store.runInTransaction(async repositories => {
+    await store.runInTransaction(async (repositories) => {
       await repositories.families.create(syntheticFamily)
       await repositories.contributionPolicies.create(syntheticPolicy)
       await repositories.obligations.create(syntheticObligation)
@@ -63,7 +63,7 @@ describe('M3 transactional repository reference contracts', () => {
 
   it('replays identical idempotent payments and rejects request-hash mismatch', async () => {
     const store = new InMemoryTransactionalStore()
-    await store.runInTransaction(async repositories => {
+    await store.runInTransaction(async (repositories) => {
       await repositories.families.create(syntheticFamily)
       await repositories.contributionPolicies.create(syntheticPolicy)
       await repositories.obligations.create(syntheticObligation)
@@ -86,7 +86,7 @@ describe('M3 transactional repository reference contracts', () => {
 
   it('does not permit two concurrent payments to over-allocate one obligation', async () => {
     const store = new InMemoryTransactionalStore()
-    await store.runInTransaction(async repositories => {
+    await store.runInTransaction(async (repositories) => {
       await repositories.families.create(syntheticFamily)
       await repositories.contributionPolicies.create(syntheticPolicy)
       await repositories.obligations.create(syntheticObligation)
@@ -109,7 +109,7 @@ describe('M3 transactional repository reference contracts', () => {
 
   it('enforces globally unique non-reusable receipt numbers', async () => {
     const store = new InMemoryTransactionalStore()
-    await store.runInTransaction(async repositories => {
+    await store.runInTransaction(async (repositories) => {
       await repositories.families.create(syntheticFamily)
       await repositories.contributionPolicies.create(syntheticPolicy)
       await repositories.obligations.create(syntheticObligation)
@@ -141,13 +141,13 @@ describe('M3 transactional repository reference contracts', () => {
 
   it('rolls back payment, receipt and audit writes together after an injected failure', async () => {
     const store = new InMemoryTransactionalStore()
-    await store.runInTransaction(async repositories => {
+    await store.runInTransaction(async (repositories) => {
       await repositories.families.create(syntheticFamily)
       await repositories.contributionPolicies.create(syntheticPolicy)
       await repositories.obligations.create(syntheticObligation)
     })
 
-    await expect(store.runInTransaction(async repositories => {
+    await expect(store.runInTransaction(async (repositories) => {
       await repositories.payments.createOrReplay(syntheticPayment)
       await repositories.receipts.create(syntheticReceipt)
       await repositories.auditEvents.append(syntheticAuditEvent)

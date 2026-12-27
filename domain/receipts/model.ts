@@ -10,8 +10,8 @@ export interface ReceiptRecord {
 }
 
 export type ReceiptValidationResult =
-  | { readonly success: true; readonly data: ReceiptRecord; readonly errors: readonly [] }
-  | { readonly success: false; readonly errors: readonly string[] }
+  | { readonly success: true, readonly data: ReceiptRecord, readonly errors: readonly [] }
+  | { readonly success: false, readonly errors: readonly string[] }
 
 const RECEIPT_FIELDS = ['id', 'receiptNumber', 'paymentId', 'issuedAt', 'issuedBy', 'resourceScope'] as const
 
@@ -30,7 +30,7 @@ export function validateReceiptRecord(input: unknown): ReceiptValidationResult {
   if (!isPlainRecord(input)) return { success: false, errors: ['Receipt must be a plain object'] }
   const errors: string[] = []
   const extra = Object.keys(input).filter(key => !RECEIPT_FIELDS.includes(key as typeof RECEIPT_FIELDS[number]))
-  if (extra.length > 0) errors.push('Unexpected receipt fields: ' + extra.join(', '))
+  if (extra.length > 0) errors.push(`Unexpected receipt fields: ${extra.join(', ')}`)
   if (!boundedText(input.id)) errors.push('Receipt id is required')
   if (!boundedText(input.receiptNumber, 1, 40)) errors.push('receiptNumber must be 1–40 characters')
   if (!boundedText(input.paymentId)) errors.push('paymentId is required')
