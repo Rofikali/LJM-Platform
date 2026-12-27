@@ -1,6 +1,6 @@
 # Durable checkpoint — LJM Platform
 
-Updated: 2026-12-27 — M0 cross-document governance consistency audit and execution runbook completed. M0 remains OPEN; M1 remains GATED.
+Updated: 2026-12-27 — Added operational control SOPs and reconciled stale data-model/API proposals. M0 remains OPEN; M1 remains GATED.
 
 ## Repository and PR
 
@@ -29,8 +29,13 @@ Committee resolution: `LJM-RES-2026-12-26`, effective 2026-12-26. Owner reports 
 - `docs/M0_OWNER_DECISIONS_FOLLOWUP.md` is a historical superseded note; private office-holder identity mapping was removed.
 - `docs/M0_GOVERNANCE_OPERATIONS_POLICY_DRAFT.md` is now an archive notice rather than a stale pre-ratification proposal with conflicting rules and an unverified contact placeholder.
 - `docs/M0_REMAINING_WORK_EXECUTION_RUNBOOK.md` sequences E01–E08, owners, deliverables, stop conditions and evidence recording.
-- `docs/README.md` index numbering and ordering were corrected.
-- `scripts/validate_docs.py` checks index continuity/uniqueness, Markdown hygiene and cross-document M0 policy consistency, including stale-policy, public identity and milestone-gate safeguards.
+- `docs/ACCESS_LIFECYCLE_SOP.md` defines request, verification, approval, provisioning, review, suspension, revocation and offboarding controls without activating accounts.
+- `docs/FINANCIAL_PERIOD_CLOSE_SOP.md` defines cash/UPI reconciliation, control totals, exception handling and independent close review; CA review remains required.
+- `docs/INCIDENT_RESPONSE_SOP.md` defines severity, containment, evidence preservation, investigation, recovery and notification decision controls; no operational readiness is claimed.
+- `docs/DATA_HANDLING_STANDARD.md` defines classification, minimization, transfer, logging, synthetic-data and retention boundaries.
+- `docs/DATA_MODEL.md` and `docs/API_SPEC.md` were reconciled: tiered expense authority replaces the stale Secretary/President-only statement; M0 deletion-instruction API and deletion authority are removed.
+- `docs/README.md` index numbering and ordering were corrected to include the new SOPs.
+- `scripts/validate_docs.py` now checks data-model/API alignment with the ratified expense matrix and M0 no-disposition boundary.
 
 ## M0 closure evidence package
 
@@ -43,7 +48,7 @@ Committee resolution: `LJM-RES-2026-12-26`, effective 2026-12-26. Owner reports 
 - `docs/M0_EVIDENCE_COLLECTION_WORKSHEETS.md` — practical worksheets for E01–E08.
 - `docs/M0_REMAINING_WORK_EXECUTION_RUNBOOK.md` — ordered execution steps, roles, outputs and stop conditions.
 
-Templates and runbooks are not completed evidence. No professional opinion, channel verification, physical inspection, HOF privacy acceptance, application security test, restore test or independent review is claimed.
+Templates, SOPs and runbooks are not completed evidence or activated operational controls. No professional opinion, channel verification, physical inspection, HOF privacy acceptance, application security test, restore test, access review or independent review is claimed.
 
 ## M0 status — OPEN
 
