@@ -26,7 +26,7 @@ type Validation<T> =
   | { readonly success: true, readonly data: T }
   | { readonly success: false, readonly errors: readonly string[] }
 
-const SCHEMA = \`
+const SCHEMA = `
 CREATE TABLE IF NOT EXISTS families (
   family_id TEXT PRIMARY KEY,
   resource_scope TEXT NOT NULL,
@@ -126,7 +126,7 @@ CREATE TRIGGER IF NOT EXISTS audit_events_no_delete
   BEFORE DELETE ON audit_events BEGIN SELECT RAISE(ABORT, 'AUDIT_EVENTS_APPEND_ONLY'); END;
 
 PRAGMA user_version = 1;
-\`
+`
 
 function queryOne<T>(database: DatabaseSync, sql: string, params: SqlParameter[] = []): T | undefined {
   const statement = database.prepare(sql)
@@ -283,9 +283,9 @@ function createRepositories(database: DatabaseSync, assertActive: () => void): T
       )
       if (!policy) throw new RepositoryConflictError('CONTRIBUTION_POLICY_NOT_FOUND')
       try {
-        execute(database, \`INSERT INTO obligations (
+        execute(database, `INSERT INTO obligations (
           obligation_id, resource_scope, family_id, year, month, policy_id, expected_amount_paise, payload
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)\`, [
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`, [
           result.data.id,
           result.data.resourceScope,
           result.data.familyId,
@@ -369,10 +369,10 @@ function createRepositories(database: DatabaseSync, assertActive: () => void): T
         }
         const aggregate = queryOne<{ allocated_paise: number }>(
           database,
-          \`SELECT COALESCE(SUM(pa.amount_paise), 0) AS allocated_paise
+          `SELECT COALESCE(SUM(pa.amount_paise), 0) AS allocated_paise
            FROM payment_allocations pa
            INNER JOIN payments p ON p.payment_id = pa.payment_id
-           WHERE pa.obligation_id = ? AND p.resource_scope = ?\`,
+           WHERE pa.obligation_id = ? AND p.resource_scope = ?`,
           [allocation.obligationId, result.data.resourceScope]
         )
         const alreadyAllocated = aggregate?.allocated_paise ?? 0
@@ -384,9 +384,9 @@ function createRepositories(database: DatabaseSync, assertActive: () => void): T
 
       database.exec('SAVEPOINT ljm_payment_record')
       try {
-        execute(database, \`INSERT INTO payments (
+        execute(database, `INSERT INTO payments (
           payment_id, resource_scope, family_id, recorded_by, idempotency_key, request_hash, amount_paise, payload
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)\`, [
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`, [
           result.data.id,
           result.data.resourceScope,
           result.data.familyId,
@@ -468,9 +468,9 @@ function createRepositories(database: DatabaseSync, assertActive: () => void): T
       const result = validateAuditEvent(event)
       if (!result.success) throw new TypeError('INVALID_AUDIT_EVENT')
       try {
-        execute(database, \`INSERT INTO audit_events (
+        execute(database, `INSERT INTO audit_events (
           event_id, resource_scope, target_type, target_id, occurred_at, payload
-        ) VALUES (?, ?, ?, ?, ?, ?)\`, [
+        ) VALUES (?, ?, ?, ?, ?, ?)`, [
           result.data.id,
           result.data.resourceScope,
           result.data.targetType,
@@ -486,9 +486,9 @@ function createRepositories(database: DatabaseSync, assertActive: () => void): T
       assertActive()
       return queryAll<{ payload: string }>(
         database,
-        \`SELECT payload FROM audit_events
+        `SELECT payload FROM audit_events
          WHERE target_type = ? AND target_id = ? AND resource_scope = ?
-         ORDER BY occurred_at, event_id\`,
+         ORDER BY occurred_at, event_id`,
         [targetType, targetId, resourceScope]
       ).map(row => decodePayload(row.payload, validateAuditEvent, 'CORRUPT_AUDIT_EVENT'))
     }
