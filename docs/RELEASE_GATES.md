@@ -5,7 +5,7 @@
 - M0 formal closure: COMPLETE by owner-reported E01–E08 offline evidence and Committee decision LJM-RES-2026-12-26, effective 2026-12-27.
 - M1: COMPLETE — PR #17 merged; exact-head CI and documentation validation passed.
 - M2: BASELINE MERGED — PR #18; identity design and pure-policy scaffold only.
-- M3: test-only runtime contracts and SQLite harnesses are merged through PR #25; PR #26 adds OS-process termination recovery testing. PR #25 exact-head CI #136/docs #180 and post-merge main CI #137/docs #181 passed. No production database is connected.
+- M3: test-only runtime contracts and SQLite harnesses are merged through PR #26. PR #25 worker-thread termination exact-head CI #136/docs #180 and post-merge main CI #137/docs #181 passed. PR #26 OS-process termination exact-head CI #138/docs #182 and post-merge main CI #140/docs #184 passed. No production database is connected.
 - Production release: NOT AUTHORIZED.
 - No real family/HOF data, staff accounts, authentication provider, live payment execution, production deployment, deletion, contact masking or backup expiry.
 
@@ -43,7 +43,7 @@
 - [x] PR #23 test-only qualification: independent-connection worker-thread contention, resource-scope isolation, complete append-only triggers and future-schema rejection. Exact-head CI #130/docs #174 and post-merge main CI #131/docs #175 passed.
 - [x] PR #24 test-only snapshot/restore rehearsal with checksum, integrity and foreign-key validation. Exact-head CI #133/docs #177 and post-merge main CI #134/docs #178 passed.
 - [x] PR #25 test-only abrupt worker-thread termination rollback and database reopen/integrity check. Exact-head CI #136/docs #180 and post-merge main CI #137/docs #181 passed.
-- [ ] PR #26 test-only OS-process SIGKILL during an uncommitted write, followed by database reopen and integrity/foreign-key checks (CI pending).
+- [x] PR #26 test-only OS-process SIGKILL during an uncommitted write, followed by database reopen and integrity/foreign-key checks. Exact-head CI #138/docs #182 and post-merge main CI #140/docs #184 passed.
 - [ ] Production persistence qualification: worker isolation, cross-process concurrency, backup/restore, crash recovery, migration and independent review.
 - [ ] Independent review of data model, authorization boundary and financial invariants.
 - [ ] Owner/Committee approval before any production data or financial write path.
