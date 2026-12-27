@@ -1,6 +1,6 @@
 # ADR-0017: Test-only SQLite schema v2 and resource-scope guards
 
-- Status: Proposed for test-only evaluation in PR #29; not a production schema decision
+- Status: Accepted and implemented for test-only evaluation through PR #30; exact-head CI #146/docs #190 and post-merge main CI #148/docs #192 passed. Not a production schema decision
 - Date: 2026-12-27
 
 ## Context
