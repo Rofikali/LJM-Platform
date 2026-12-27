@@ -28,7 +28,7 @@ type Validation<T> =
   | { readonly success: true, readonly data: T }
   | { readonly success: false, readonly errors: readonly string[] }
 
-const SCHEMA = `
+const SCHEMA_V1 = `
 CREATE TABLE IF NOT EXISTS families (
   family_id TEXT PRIMARY KEY,
   resource_scope TEXT NOT NULL,
@@ -130,6 +130,56 @@ CREATE TRIGGER IF NOT EXISTS audit_events_no_delete
 PRAGMA user_version = 1;
 `
 
+const SCHEMA_VERSION = 2
+
+const MIGRATION_1_TO_2 = `
+CREATE TABLE IF NOT EXISTS schema_migrations (
+  version INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  applied_at TEXT NOT NULL
+) STRICT;
+
+CREATE TRIGGER IF NOT EXISTS schema_migrations_no_update
+  BEFORE UPDATE ON schema_migrations BEGIN SELECT RAISE(ABORT, 'SCHEMA_MIGRATIONS_APPEND_ONLY'); END;
+CREATE TRIGGER IF NOT EXISTS schema_migrations_no_delete
+  BEFORE DELETE ON schema_migrations BEGIN SELECT RAISE(ABORT, 'SCHEMA_MIGRATIONS_APPEND_ONLY'); END;
+
+CREATE TRIGGER IF NOT EXISTS obligations_scope_guard
+  BEFORE INSERT ON obligations
+  WHEN NOT EXISTS (
+    SELECT 1 FROM families f
+    WHERE f.family_id = NEW.family_id AND f.resource_scope = NEW.resource_scope
+  )
+  BEGIN SELECT RAISE(ABORT, 'OBLIGATION_FAMILY_SCOPE_MISMATCH'); END;
+
+CREATE TRIGGER IF NOT EXISTS payments_scope_guard
+  BEFORE INSERT ON payments
+  WHEN NOT EXISTS (
+    SELECT 1 FROM families f
+    WHERE f.family_id = NEW.family_id AND f.resource_scope = NEW.resource_scope
+  )
+  BEGIN SELECT RAISE(ABORT, 'PAYMENT_FAMILY_SCOPE_MISMATCH'); END;
+
+CREATE TRIGGER IF NOT EXISTS allocations_scope_guard
+  BEFORE INSERT ON payment_allocations
+  WHEN NOT EXISTS (
+    SELECT 1
+    FROM payments p
+    JOIN obligations o ON o.obligation_id = NEW.obligation_id
+    WHERE p.payment_id = NEW.payment_id AND p.resource_scope = o.resource_scope
+  )
+  BEGIN SELECT RAISE(ABORT, 'PAYMENT_ALLOCATION_SCOPE_MISMATCH'); END;
+
+CREATE TRIGGER IF NOT EXISTS receipts_scope_guard
+  BEFORE INSERT ON receipts
+  WHEN NOT EXISTS (
+    SELECT 1 FROM payments p
+    WHERE p.payment_id = NEW.payment_id AND p.resource_scope = NEW.resource_scope
+  )
+  BEGIN SELECT RAISE(ABORT, 'RECEIPT_PAYMENT_SCOPE_MISMATCH'); END;
+`
+
+
 function queryOne<T>(database: DatabaseSyncInstance, sql: string, params: SqlParameter[] = []): T | undefined {
   const statement = database.prepare(sql)
   try {
@@ -157,6 +207,65 @@ function execute(database: DatabaseSyncInstance, sql: string, params: SqlParamet
   }
 }
 
+function initializeSchemaV1(database: DatabaseSyncInstance): void {
+  database.exec('BEGIN IMMEDIATE')
+  try {
+    database.exec(SCHEMA_V1)
+    database.exec('COMMIT')
+  } catch (error) {
+    if (database.isTransaction) database.exec('ROLLBACK')
+    throw error
+  }
+}
+
+function countScopeViolations(database: DatabaseSyncInstance): number {
+  const queries = [
+    [
+      'SELECT COUNT(*) AS total FROM obligations o ',
+      'LEFT JOIN families f ON f.family_id = o.family_id ',
+      'AND f.resource_scope = o.resource_scope WHERE f.family_id IS NULL'
+    ].join(''),
+    [
+      'SELECT COUNT(*) AS total FROM payments p ',
+      'LEFT JOIN families f ON f.family_id = p.family_id ',
+      'AND f.resource_scope = p.resource_scope WHERE f.family_id IS NULL'
+    ].join(''),
+    [
+      'SELECT COUNT(*) AS total FROM payment_allocations a ',
+      'JOIN payments p ON p.payment_id = a.payment_id ',
+      'JOIN obligations o ON o.obligation_id = a.obligation_id ',
+      'WHERE p.resource_scope <> o.resource_scope'
+    ].join(''),
+    [
+      'SELECT COUNT(*) AS total FROM receipts r ',
+      'JOIN payments p ON p.payment_id = r.payment_id ',
+      'WHERE p.resource_scope <> r.resource_scope'
+    ].join('')
+  ]
+  return queries.reduce((total, sql) => {
+    return total + (queryOne<{ total: number }>(database, sql)?.total ?? 0)
+  }, 0)
+}
+
+function migrateV1ToV2(database: DatabaseSyncInstance): void {
+  database.exec('BEGIN IMMEDIATE')
+  try {
+    if (countScopeViolations(database) > 0) {
+      throw new Error('DATABASE_SCOPE_INTEGRITY_MIGRATION_FAILED')
+    }
+    database.exec(MIGRATION_1_TO_2)
+    execute(database, 'INSERT INTO schema_migrations (version, name, applied_at) VALUES (?, ?, ?)', [
+      SCHEMA_VERSION,
+      'resource_scope_guards',
+      new Date().toISOString()
+    ])
+    database.exec('PRAGMA user_version = 2')
+    database.exec('COMMIT')
+  } catch (error) {
+    if (database.isTransaction) database.exec('ROLLBACK')
+    throw error
+  }
+}
 function decodePayload<T>(
   payload: string,
   validate: (input: unknown) => Validation<T>,
@@ -523,15 +632,28 @@ export class SqliteTransactionalStore implements TransactionManager {
       timeout: busyTimeoutMs
     })
     try {
-      // Reject an unsupported file before changing journal mode or creating schema objects.
+      // Reject a future schema before changing journal mode or creating schema objects.
       const version = queryOne<{ user_version: number }>(database, 'PRAGMA user_version')?.user_version ?? 0
-      if (version > 1) throw new Error('DATABASE_SCHEMA_VERSION_NEWER_THAN_ADAPTER')
+      if (version > SCHEMA_VERSION) throw new Error('DATABASE_SCHEMA_VERSION_NEWER_THAN_ADAPTER')
 
       if (path !== ':memory:') database.exec('PRAGMA journal_mode = WAL')
       database.exec('PRAGMA synchronous = FULL')
       database.exec('PRAGMA foreign_keys = ON')
       database.exec('PRAGMA secure_delete = ON')
-      database.exec(SCHEMA)
+
+      if (version === 0) initializeSchemaV1(database)
+      const currentVersion = queryOne<{ user_version: number }>(database, 'PRAGMA user_version')?.user_version ?? 0
+      if (currentVersion === 1) migrateV1ToV2(database)
+      else if (currentVersion !== SCHEMA_VERSION) throw new Error('DATABASE_SCHEMA_VERSION_UNSUPPORTED')
+
+      const historyTable = queryOne<{ name: string }>(
+        database,
+        "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'schema_migrations'"
+      )
+      const migration = historyTable
+        ? queryOne<{ version: number }>(database, 'SELECT version FROM schema_migrations WHERE version = ?', [SCHEMA_VERSION])
+        : undefined
+      if (!migration) throw new Error('DATABASE_MIGRATION_HISTORY_MISSING')
     } catch (error) {
       database.close()
       throw error
