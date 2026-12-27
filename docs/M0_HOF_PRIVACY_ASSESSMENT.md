@@ -1,8 +1,8 @@
 # M0 HOF field necessity and privacy assessment
 
-**Status:** Assessment template and control specification; not approval to collect production data.
+**Status:** M0-E06 field-necessity/privacy acceptance is owner-reported COMPLETE (2026-12-27). Production collection remains separately gated; this assessment does not authorize data import.
 **Decision reference:** GOV-08, `LJM-RES-2026-12-26`
-**Data rule:** Synthetic fixtures only until this assessment is completed and accepted.
+**Data rule:** M0-E06 acceptance is owner-reported complete; synthetic fixtures only until separate production release gates pass.
 
 ## 1. Purpose and boundaries
 
@@ -27,8 +27,8 @@ Any new field, purpose, use, export or recipient requires a separate documented 
 | `family_id` | Stable internal family reference | Linkable identifier; restricted | Authorized staff; public use only if a separate non-linkable publication purpose is approved | System-generated, non-semantic, immutable; do not encode ward, phone, sequence meaning or personal details | Confirm generation and exposure policy |
 | `ward_or_para` | Support jurisdiction and uniqueness checks | Potentially identifying location data; restricted | Verification roles and staff with explicit need | Use the least granular value that satisfies verification; do not store a street address | Confirm exact granularity and necessity |
 | `primary_phone` | Operational contact with HOF | Personal/contact data; highly restricted | Only roles explicitly granted contact access | One number only; validate format; no public display; avoid logs/exports | Confirm necessity, consent/notice, change and masking process |
-| `family_member_count` | Aggregate family-level count and annual review | Household-level personal information; restricted | Verification roles and staff with explicit need | Non-negative integer; no individual names or dependent rows | Confirm operational need and review frequency |
-| `contribution_category` | Category used by contribution administration | Potentially sensitive inference depending on category design | Minimum authorized financial/administrative roles | Define neutral codes; do not encode religion, health, poverty, disability, caste, political view or other sensitive circumstance | BLOCKED until category meaning and necessity are reviewed |
+| `family_member_count` | Aggregate family-level count and annual review | Household-level personal information; restricted | Verification roles and staff with explicit need | Non-negative integer; no individual names or dependent rows | Accepted under M0-E06 as an aggregate-only integer; production purpose and notice remain required |
+| `contribution_category` | Category used by contribution administration | Potentially sensitive inference depending on category design | Minimum authorized financial/administrative roles | Define neutral codes; do not encode religion, health, poverty, disability, caste, political view or other sensitive circumstance | Accepted under M0-E06 only as a neutral, non-sensitive operational code; define the permitted code set before any production collection |
 
 **Important:** A field being ratified by the Committee does not prove that collection is necessary, proportionate, lawful or safe. `contribution_category` requires particular scrutiny. If the category reveals personal hardship or another sensitive circumstance, remove or redesign it rather than collecting explanatory details.
 
@@ -66,7 +66,7 @@ Before production collection, the organization must approve a clear notice in ap
 - How to raise a grievance and how confidentiality is handled.
 - What information is not collected: no dependent roster, no HOF/contribution photos, and no public individual payment status.
 
-Do not publish a contact address until it is verified as organization-controlled and monitored. Do not promise deletion where accounting, governance, legal-hold or audit duties may require preservation.
+Verified grievance route (owner-reported E04/E05, 2026-12-27): ljmcommitte@gmail.com and the locked grievance drop-box at Lokampur Jame Masjid Office, Lakhimpur, Assam 787031, Fridays post-Jumu'ah. Access is restricted to the Secretary/Grievance Officer; keep recovery details and complaint records private. Do not promise deletion where accounting, governance, legal-hold or audit duties may require preservation.
 
 ## 6. Retention and lifecycle dependencies
 
@@ -90,4 +90,4 @@ Do not publish a contact address until it is verified as organization-controlled
 - [ ] Audit logging excludes unnecessary PII and protects access to sensitive fields.
 - [ ] Security review and independent acceptance are complete.
 
-Until every applicable item is accepted, keep production collection disabled and use synthetic fixtures only.
+Owner reports the E06 field necessity/privacy acceptance complete. The remaining production-readiness checklist still governs notice, implemented access controls, validation, security and release; keep production collection disabled and use synthetic fixtures only.
