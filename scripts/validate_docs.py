@@ -107,7 +107,7 @@ checks = {
     "public media standard reflects ratified GOV-07": "gov-07 ratified" in media.lower() and "pending formal decision" not in media.lower(),
     "product specification reflects ratified tiered expense authority": "treasurer may independently approve" in product.lower() and "only secretary and president may authorize organizational expenses" not in product.lower(),
     "product specification prohibits M0 disposition capability": "no delete permission" in product.lower() and "backup-expiry/rotation job may be implemented or enabled" in product.lower(),
-    "M1 plan remains gated until formal M0 closure": "status: gated" in m1_plan.lower() and "m1 cannot proceed while m0 remains open" in m1_plan.lower() and "m1 may proceed as non-production" not in m1_plan.lower(),
+    "M1 plan authorizes non-production foundation only after M0 closure": "status: authorized / in progress" in m1_plan.lower() and "non-production engineering foundation only" in m1_plan.lower() and "production release" in m1_plan.lower() and "does not authorize" in m1_plan.lower(),
     "data model matches ratified tiered expense authority": "treasurer may independently approve category a" in data_model.lower() and "president and secretary jointly approve the upper tier" in data_model.lower(),
     "data model contains no M0 deletion instruction": "no delete permission" in data_model.lower() and "instruction is required for deletion" not in data_model.lower(),
     "API spec exposes no M0 deletion endpoint or instruction": "no record-disposition or deletion-instruction endpoint is permitted under m0" in api_spec.lower() and "deletion instruction" not in api_spec.lower().replace("no record-disposition or deletion-instruction endpoint is permitted under m0", ""),
