@@ -103,3 +103,18 @@ Two Mahalla/Ward representatives verify jurisdiction and uniqueness at onboardin
 ## M0 closure status
 
 Committee ratification and owner-confirmation work is complete. **M0 formal closure: COMPLETE (owner-reported Committee/Project Owner decision, resolution `LJM-RES-2026-12-26`, quorum 150, effective 2026-12-27). E01–E08 source evidence is held offline; no private source documents are committed. M1 non-production engineering foundation is authorized. This does not authorize production data, live payments, real-user permission activation, deletion, contact masking, backup expiry or deployment.
+
+## M0 exit evidence status — redacted
+
+| Evidence | Status | Completion record |
+|---|---|---|
+| E01 — Qualified CA review | COMPLETE | Owner-reported accepted offline, 2026-12-27; 8-financial-year read-only ledger baseline confirmed |
+| E02 — Qualified legal review | COMPLETE | Owner-reported accepted offline, 2026-12-27; privacy, media and custody controls reviewed |
+| E03 — Private appointments and scopes | COMPLETE | Owner-reported inspected offline, 2026-12-27; restricted register LJM-REG-2026-01 |
+| E04 — Grievance mailbox | COMPLETE | Owner-reported operational and verified, 2026-12-27 |
+| E05 — Physical grievance desk | COMPLETE | Owner-reported inspected and custody verified, 2026-12-27 |
+| E06 — HOF privacy | COMPLETE | Owner-reported accepted, 2026-12-27; six-field whitelist |
+| E07 — Security assurance | COMPLETE | Owner-reported independent assurance accepted offline, 2026-12-27; M1 CI must re-verify scaffold |
+| E08 — Formal Committee closure | COMPLETE | Resolution LJM-RES-2026-12-26; quorum 150 reported; effective 2026-12-27 |
+
+The table is an owner attestation, not a public copy of the underlying private evidence.
