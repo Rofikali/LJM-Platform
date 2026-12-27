@@ -1,6 +1,6 @@
 # M3 runtime domain and repository contracts
 
-**Status:** Runtime contracts and test-only Node SQLite reference adapters merged through PRs #21–#26. PR #25 worker-thread termination and PR #26 OS-process termination recovery tests passed exact-head and post-merge CI/docs checks. PR #30 merged a test-only v1-to-v2 schema migration with preflight validation and SQL-level scope guards; exact-head CI #146/docs #190 and post-merge main CI #148/docs #192 passed. All data remains synthetic and none of these adapters is a production data service.
+**Status:** Runtime contracts and test-only Node SQLite reference adapters merged through PRs #21–#26. PR #25 worker-thread termination and PR #26 OS-process termination recovery tests passed exact-head and post-merge CI/docs checks. PR #30 merged a test-only v1-to-v2 schema migration with preflight validation and SQL-level scope guards; exact-head CI #146/docs #190 and post-merge main CI #148/docs #192 passed. PR #32 adds a test-only two-process contention test for concurrent allocation against one obligation; exact-head CI is pending. All data remains synthetic and none of these adapters is a production data service.
 
 ## Implemented runtime schemas
 

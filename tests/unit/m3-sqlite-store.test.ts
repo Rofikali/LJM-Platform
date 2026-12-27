@@ -74,6 +74,7 @@ function resetDatabaseToSchemaV1(path: string, insertInvalidScopeRow = false): v
 interface SqliteWorkerMessage {
   readonly type: string
   readonly outcome?: string
+  readonly code?: string
   readonly error?: string
 }
 
@@ -776,6 +777,76 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
     })
   }, 20_000)
 
+  it.skipIf(process.platform === 'win32')('serializes competing allocations from independent OS processes', async () => {
+    await withTemporaryStore(async (seedStore, path) => {
+      await seedStore.runInTransaction(repositories => seedBase(repositories))
+      seedStore.close()
+
+      const workerPath = fileURLToPath(new URL('../fixtures/m3-sqlite-process-race.ts', import.meta.url))
+      const startChild = (suffix: string) => fork(
+        workerPath,
+        [
+          path,
+          `PAYMENT_SYNTH_PROCESS_${suffix}`,
+          `IDEMPOTENCY-SYNTH-PROCESS-${suffix}`,
+          `sha256:process-${suffix.toLowerCase()}`,
+          'TREASURER-SYNTH-001'
+        ],
+        { execArgv: ['--import', 'tsx'], stdio: ['ignore', 'ignore', 'ignore', 'ipc'] }
+      )
+      const children = [startChild('A'), startChild('B')]
+      const childExits = children.map(waitForChildExit)
+
+      try {
+        await Promise.all(children.map(child => waitForChildMessage(child, 'ready')))
+        for (const child of children) child.send('GO')
+        const results = await Promise.all(children.map(child => waitForChildMessage(child, 'result')))
+        const exits = await Promise.all(childExits)
+
+        expect(exits).toEqual([
+          { code: 0, signal: null },
+          { code: 0, signal: null }
+        ])
+        expect(results.filter(result => result.outcome === 'CREATED')).toHaveLength(1)
+        expect(results.filter(result => result.code === 'OBLIGATION_ALLOCATION_EXCEEDS_REMAINING_DUE')).toHaveLength(1)
+
+        const reopened = new SqliteTransactionalStore(path, 1_000)
+        try {
+          expect(reopened.countsForTests()).toMatchObject({
+            families: 1,
+            policies: 1,
+            obligations: 1,
+            payments: 1,
+            receipts: 0,
+            auditEvents: 0
+          })
+          const paymentPresence = await reopened.runInTransaction(async repositories => ({
+            paymentA: await repositories.payments.getById('PAYMENT_SYNTH_PROCESS_A', 'org:ljm'),
+            paymentB: await repositories.payments.getById('PAYMENT_SYNTH_PROCESS_B', 'org:ljm')
+          }))
+          expect(Boolean(paymentPresence.paymentA) !== Boolean(paymentPresence.paymentB)).toBe(true)
+
+          const verification = new DatabaseSync(path, {
+            enableForeignKeyConstraints: true,
+            defensive: true
+          })
+          try {
+            expect(verification.prepare('PRAGMA integrity_check').get()).toMatchObject({ integrity_check: 'ok' })
+            expect(verification.prepare('PRAGMA foreign_key_check').all()).toHaveLength(0)
+          } finally {
+            verification.close()
+          }
+        } finally {
+          reopened.close()
+        }
+      } finally {
+        for (const child of children) {
+          if (child.exitCode === null && child.signalCode === null) child.kill('SIGKILL')
+        }
+        await Promise.all(childExits)
+      }
+    })
+  }, 30_000)
   it('invalidates repository handles after the SQLite transaction closes', async () => {
     await withTemporaryStore(async (store) => {
       const captured: { repositories?: TransactionRepositories } = {}

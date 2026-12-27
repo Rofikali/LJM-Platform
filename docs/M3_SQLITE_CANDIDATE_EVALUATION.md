@@ -1,6 +1,6 @@
 # M3 SQLite candidate evaluation
 
-**Status:** Test-only Node SQLite adapter, snapshot/restore harness, worker-thread termination and OS-process SIGKILL recovery tests merged through PRs #22–#26. Exact-head and post-merge CI/docs checks passed. PR #30 merged a test-only v1-to-v2 migration with resource-scope preflight, append-only migration history, SQL guard triggers and atomic rollback tests. Exact-head CI #146/docs #190 and post-merge main CI #148/docs #192 passed. Non-production evaluation only; no production database or persistence technology is selected.
+**Status:** Test-only Node SQLite adapter, snapshot/restore harness, worker-thread termination and OS-process SIGKILL recovery tests merged through PRs #22–#26. Exact-head and post-merge CI/docs checks passed. PR #30 merged a test-only v1-to-v2 migration with resource-scope preflight, append-only migration history, SQL guard triggers and atomic rollback tests. Exact-head CI #146/docs #190 and post-merge main CI #148/docs #192 passed. PR #32 adds a test-only two-process contention harness to verify allocation serialization across independent OS processes. Non-production evaluation only; no production database or persistence technology is selected.
 
 ## Evaluation summary
 

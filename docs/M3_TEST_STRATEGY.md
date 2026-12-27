@@ -1,6 +1,6 @@
 # M3 — Domain and persistence test strategy
 
-**Status:** Runtime schema and in-memory repository contracts are merged through PR #21; the test-only file-backed Node SQLite adapter is merged through PR #22. Exact-head CI #121 and post-merge main CI #122 passed. PR #23 worker-thread contention, scope, append-only and future-schema tests passed exact-head CI #130/docs #174 and post-merge main CI #131/docs #175. PR #24 snapshot/restore tests passed exact-head CI #133/docs #177 and post-merge main CI #134/docs #178. PR #25 worker-thread termination rollback/reopen passed exact-head CI #136/docs #180 and post-merge main CI #137/docs #181. PR #26 OS-process SIGKILL rollback/reopen tests passed exact-head CI #138/docs #182 and post-merge main CI #140/docs #184. PR #30 test-only schema v1-to-v2 migration, migration-history immutability, preflight rejection of invalid legacy scope relationships, and SQL-level insert guards passed exact-head CI #146/docs #190 and post-merge main CI #148/docs #192. Production worker isolation, host/power-loss recovery, scheduled/encrypted backup, production migration and independent review remain outstanding.
+**Status:** Runtime schema and in-memory repository contracts are merged through PR #21; the test-only file-backed Node SQLite adapter is merged through PR #22. Exact-head CI #121 and post-merge main CI #122 passed. PR #23 worker-thread contention, scope, append-only and future-schema tests passed exact-head CI #130/docs #174 and post-merge main CI #131/docs #175. PR #24 snapshot/restore tests passed exact-head CI #133/docs #177 and post-merge main CI #134/docs #178. PR #25 worker-thread termination rollback/reopen passed exact-head CI #136/docs #180 and post-merge main CI #137/docs #181. PR #26 OS-process SIGKILL rollback/reopen tests passed exact-head CI #138/docs #182 and post-merge main CI #140/docs #184. PR #30 test-only schema v1-to-v2 migration, migration-history immutability, preflight rejection of invalid legacy scope relationships, and SQL-level insert guards passed exact-head CI #146/docs #190 and post-merge main CI #148/docs #192. PR #32 adds two independent OS processes racing to allocate the same obligation; one should commit and the other should receive OBLIGATION_ALLOCATION_EXCEEDS_REMAINING_DUE. Production multi-instance qualification, host/power-loss recovery, scheduled/encrypted backup, production migration and independent review remain outstanding.
 
 ## Domain invariant tests
 
@@ -77,6 +77,15 @@ The initial suite validates strict family/HOF, contribution policy, monthly obli
 - SQL triggers reject cross-scope obligation, payment, allocation and receipt inserts even when callers bypass repository validation.
 - A deliberately invalid legacy row causes the migration to roll back: user_version remains 1, migration metadata/triggers are absent, and the invalid row remains available for explicit remediation.
 - This remains a test adapter migration only. It does not authorize production data migration or imply that the production schema/provider has been selected.
+
+## Cross-process contention qualification in PR #32
+
+- Seed one synthetic family and one monthly obligation in a temporary SQLite file.
+- Start two independent Node child processes, each with a separate DatabaseSync connection and a distinct payment/idempotency key.
+- Release both processes to attempt the same full-value allocation concurrently.
+- Require exactly one CREATED result and one OBLIGATION_ALLOCATION_EXCEEDS_REMAINING_DUE result.
+- Reopen the database and verify exactly one payment exists, integrity_check passes and foreign_key_check returns no rows.
+- This tests process-level SQLite locking on the CI runner only. It does not qualify multi-host coordination, network filesystems, Cloudflare Workers or production deployment topology.
 
 ## Acceptance evidence
 
