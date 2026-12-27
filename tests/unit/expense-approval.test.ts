@@ -21,7 +21,7 @@ describe('expense approval tiers (integer paise)', () => {
       amountPaise: 500_000,
       relatedCommitmentPaise: 500_000,
       monthlyAggregatePaise: 500_000,
-      approvals: [{ actorId: 'TREASURER-001', officeRole: 'Treasurer', action: 'APPROVE' }]
+      approvals: [{ actorId: 'TREASURER-001', officeRole: 'Treasurer', action: 'APPROVE', resourceScope: 'org:ljm' }]
     }).state).toBe('APPROVED')
   })
 
@@ -31,8 +31,8 @@ describe('expense approval tiers (integer paise)', () => {
     expect(evaluateExpenseApproval({
       ...input,
       approvals: [
-        { actorId: 'PRESIDENT-001', officeRole: 'President', action: 'APPROVE' },
-        { actorId: 'TREASURER-001', officeRole: 'Treasurer', action: 'COUNTERSIGN' }
+        { actorId: 'PRESIDENT-001', officeRole: 'President', action: 'APPROVE', resourceScope: 'org:ljm' },
+        { actorId: 'TREASURER-001', officeRole: 'Treasurer', action: 'COUNTERSIGN', resourceScope: 'org:ljm' }
       ]
     }).state).toBe('APPROVED')
   })
@@ -44,8 +44,8 @@ describe('expense approval tiers (integer paise)', () => {
       ...input,
       approvals: [
         { actorId: 'PRESIDENT-001', officeRole: 'President', action: 'APPROVE' },
-        { actorId: 'SECRETARY-001', officeRole: 'Secretary', action: 'APPROVE' },
-        { actorId: 'TREASURER-001', officeRole: 'Treasurer', action: 'VERIFY' }
+        { actorId: 'SECRETARY-001', officeRole: 'Secretary', action: 'APPROVE', resourceScope: 'org:ljm' },
+        { actorId: 'TREASURER-001', officeRole: 'Treasurer', action: 'VERIFY', resourceScope: 'org:ljm' }
       ]
     }).state).toBe('APPROVED')
   })
@@ -57,7 +57,7 @@ describe('expense approval tiers (integer paise)', () => {
     expect(evaluateExpenseApproval({
       ...input,
       committeeResolutionRef: 'RES-SYNTH-001',
-      approvals: [{ actorId: 'COMMITTEE:RES-SYNTH-001', officeRole: 'Committee', action: 'RESOLVE' }]
+      approvals: [{ actorId: 'COMMITTEE:RES-SYNTH-001', officeRole: 'Committee', action: 'RESOLVE', resourceScope: 'org:ljm' }]
     }).state).toBe('APPROVED')
   })
 
