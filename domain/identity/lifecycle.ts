@@ -22,6 +22,11 @@ export interface ProvisioningReadiness {
   readonly blockers: readonly string[]
 }
 
+export interface TransitionEvidence {
+  readonly provisioningReady?: boolean
+  readonly reactivationReviewed?: boolean
+}
+
 const REQUIRED_EVIDENCE: readonly [keyof ProvisioningEvidence, string][] = [
   ['identityVerified', 'INDIVIDUAL_IDENTITY_NOT_VERIFIED'],
   ['appointmentVerified', 'APPOINTMENT_NOT_VERIFIED'],
@@ -66,7 +71,14 @@ const ALLOWED_TRANSITIONS: Readonly<Record<AccountState, readonly AccountState[]
   REVOKED: []
 }
 
-/** Revocation is terminal; expiry cannot be reversed by reactivating the same account. */
-export function canTransitionAccountState(from: AccountState, to: AccountState): boolean {
-  return ALLOWED_TRANSITIONS[from].includes(to)
+/** Activation and reactivation require explicit evidence; revocation is terminal. */
+export function canTransitionAccountState(
+  from: AccountState,
+  to: AccountState,
+  evidence: TransitionEvidence = {}
+): boolean {
+  if (!ALLOWED_TRANSITIONS[from].includes(to)) return false
+  if (from === 'INVITED' && to === 'ACTIVE') return evidence.provisioningReady === true
+  if (from === 'SUSPENDED' && to === 'ACTIVE') return evidence.reactivationReviewed === true
+  return true
 }

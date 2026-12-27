@@ -26,9 +26,16 @@ See docs/README.md for the documentation index and next.md for the current check
 - Expense approval, reversal and emergency override policy simulations.
 - Append-only in-memory ledger primitive; no persistence or payment execution.
 - M2 pure provisioning-readiness and account lifecycle policy; no credential or session handling.
-- Five production/disposition safety flags remain hard-locked false.
 
-No member/family login, public self-registration, shared credentials, DELETE routes, hard-delete handlers, production secrets or deployment workflow are authorized. Passing tests and merging a pull request do not constitute independent security review or production approval.
+## Safety invariants
+
+- Synthetic fixtures only; never commit production HOF, staff or financial data.
+- No dependent-person roster, member portal, member login or public self-registration.
+- No DELETE routes, hard-delete handlers, destructive SQL or record-disposition functions.
+- ENABLE_PRODUCTION_DATA, ENABLE_LIVE_PAYMENTS, ENABLE_AUTO_DELETION, ENABLE_BACKUP_EXPIRY and ENABLE_CONTACT_MASKING remain hard-locked false; startup fails closed if an override attempts to enable them.
+- No payment gateway, bank integration, UPI execution, receipt issuance, production database or persistent ledger.
+- Office roles are not login categories. Account category does not imply financial authority; every protected operation requires verified identity, current delegation, exact grants and resource scope.
+- No deployment workflow or production credentials are configured. A merge does not authorize production use.
 
 ## Commands
 

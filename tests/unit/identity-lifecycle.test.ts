@@ -68,10 +68,15 @@ describe('identity provisioning readiness policy', () => {
 })
 
 describe('account lifecycle transitions', () => {
-  it('allows suspension and reactivation before expiry or revocation', () => {
+  it('requires complete provisioning evidence before invitation activation', () => {
+    expect(canTransitionAccountState('INVITED', 'ACTIVE')).toBe(false)
+    expect(canTransitionAccountState('INVITED', 'ACTIVE', { provisioningReady: true })).toBe(true)
+  })
+
+  it('requires a fresh review before suspended account reactivation', () => {
+    expect(canTransitionAccountState('SUSPENDED', 'ACTIVE')).toBe(false)
+    expect(canTransitionAccountState('SUSPENDED', 'ACTIVE', { reactivationReviewed: true })).toBe(true)
     expect(canTransitionAccountState('ACTIVE', 'SUSPENDED')).toBe(true)
-    expect(canTransitionAccountState('SUSPENDED', 'ACTIVE')).toBe(true)
-    expect(canTransitionAccountState('INVITED', 'ACTIVE')).toBe(true)
   })
 
   it('makes revocation terminal and expiry non-reactivatable', () => {
