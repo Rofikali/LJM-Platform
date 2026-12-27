@@ -20,6 +20,6 @@ The project pins Node.js 24.23.0. Its built-in node:sqlite API supports file-bac
 
 ## Consequences
 
-The adapter can test actual SQLite constraints, file reopen, idempotency, allocation limits, rollback and append-only triggers. PR #23 adds independent worker-thread connections to exercise write-lock contention, but this does not establish process-level concurrency or production worker isolation. Backup/restore, crash recovery, production filesystem durability and API stability remain unqualified.
+The adapter can test actual SQLite constraints, file reopen, idempotency, allocation limits, rollback and append-only triggers. PR #23 adds independent worker-thread connections to exercise write-lock contention, but this does not establish process-level concurrency or production worker isolation. PR #24 adds a test-only sqlite.backup() snapshot/restore rehearsal with checksum and integrity validation. This does not qualify production backup/restore, encryption, key custody, crash recovery, offsite storage, production filesystem durability or API stability.
 
 Any production proposal requires a new ADR, stable runtime assessment, worker/process isolation design, cross-process tests, migration and backup/restore rehearsal, independent application-security review and explicit owner/Committee authorization.

@@ -1,6 +1,6 @@
 # M3 — Domain and persistence test strategy
 
-**Status:** Runtime schema and in-memory repository contracts are merged through PR #21; the test-only file-backed Node SQLite adapter is merged through PR #22. Exact-head CI #121 and post-merge main CI #122 passed. PR #23 adds worker-thread contention, scope, append-only and future-schema tests; exact-head CI is pending. Production worker/process isolation, process-level deployment, backup/restore, crash recovery and independent review remain outstanding.
+**Status:** Runtime schema and in-memory repository contracts are merged through PR #21; the test-only file-backed Node SQLite adapter is merged through PR #22. Exact-head CI #121 and post-merge main CI #122 passed. PR #23 worker-thread contention, scope, append-only and future-schema tests passed exact-head CI #130/docs #174 and post-merge main CI #131/docs #175. PR #24 adds a test-only snapshot/restore rehearsal. Production worker/process isolation, process-level deployment, scheduled/encrypted backup, crash recovery and independent review remain outstanding.
 
 ## Domain invariant tests
 
@@ -46,6 +46,14 @@ The initial suite validates strict family/HOF, contribution policy, monthly obli
 - Append-only triggers are exercised for family, policy, obligation, payment, allocation, receipt and audit tables.
 - A future schema version is rejected before journal-mode changes or schema creation; invalid busy-timeout values are rejected before opening the database.
 - These remain non-production tests. They do not prove process-level deployment, crash recovery, backup/restore, or production worker isolation.
+
+## SQLite snapshot/restore qualification in PR #24
+
+- Snapshot operations share the adapter's serialized queue: a backup requested during an open write transaction starts only after that transaction commits, and later writes remain queued.
+- The test adapter refuses same-file and existing-target destinations rather than overwriting source or existing files.
+- A synthetic backup is hashed with SHA-256, checked with SQLite integrity_check and foreign_key_check, copied to a restore target, and reopened through the repository adapter.
+- Restored synthetic family, policy, obligation, payment, receipt and audit records are compared with expected values.
+- This is an isolated test rehearsal only. It does not establish encryption, key custody, offsite storage, backup scheduling, retention, restore-point objectives, recovery-time objectives, disaster recovery or production filesystem guarantees.
 
 ## Acceptance evidence
 

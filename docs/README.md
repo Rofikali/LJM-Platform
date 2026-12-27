@@ -54,6 +54,7 @@ Read in order:
 51. adr/
 52. adr/0012-in-memory-transaction-contract-test-adapter.md
 53. adr/0013-node-sqlite-test-adapter.md
+54. adr/0014-node-sqlite-test-backup.md
 
 Status terms: Proposed, Accepted, Implemented, Blocked, Not started. Documentation never implies implementation; implemented claims require code, tests, CI or operational evidence.
 

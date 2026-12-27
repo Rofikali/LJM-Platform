@@ -1,6 +1,7 @@
-import { mkdtempSync, rmSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import process from 'node:process'
 import { Worker } from 'node:worker_threads'
 import { describe, expect, it } from 'vitest'
@@ -372,6 +373,105 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
         Atomics.store(signal, 2, 1)
         Atomics.notify(signal, 2)
         await Promise.all(workers.map(worker => worker.terminate().catch(() => 0)))
+      }
+    })
+  }, 20_000)
+
+  it('serializes snapshot backup behind active writes and restores a checksum-verified database', async () => {
+    await withTemporaryStore(async (store, path) => {
+      let releaseTransaction: () => void = () => undefined
+      const transactionGate = new Promise<void>((resolveGate) => {
+        releaseTransaction = resolveGate
+      })
+      let notifyTransactionReady: () => void = () => undefined
+      const transactionReady = new Promise<void>((resolveReady) => {
+        notifyTransactionReady = resolveReady
+      })
+
+      const transaction = store.runInTransaction(async (repositories) => {
+        await seedBase(repositories)
+        await repositories.payments.createOrReplay(syntheticPayment)
+        await repositories.receipts.create(syntheticReceipt)
+        await repositories.auditEvents.append(syntheticAuditEvent)
+        notifyTransactionReady()
+        await transactionGate
+      })
+
+      const backupPath = join(dirname(path), 'ljm-backup.sqlite')
+      const existingPath = join(dirname(path), 'existing-backup.sqlite')
+      const restorePath = join(dirname(path), 'ljm-restored.sqlite')
+      let backupPromise: Promise<number> | undefined
+
+      try {
+        await transactionReady
+        await expect(store.backupTo(path)).rejects.toThrow('BACKUP_DESTINATION_MUST_DIFFER')
+        writeFileSync(existingPath, 'do-not-overwrite')
+        await expect(store.backupTo(existingPath)).rejects.toThrow('BACKUP_DESTINATION_ALREADY_EXISTS')
+        expect(readFileSync(existingPath, 'utf8')).toBe('do-not-overwrite')
+
+        backupPromise = store.backupTo(backupPath)
+        expect(() => store.close()).toThrow('DATABASE_TRANSACTION_IN_PROGRESS')
+        releaseTransaction()
+        await transaction
+
+        const pageCount = await backupPromise
+        expect(pageCount).toBeGreaterThan(0)
+        const backupBytes = readFileSync(backupPath)
+        const manifest = {
+          schemaVersion: 1,
+          byteLength: backupBytes.byteLength,
+          sha256: createHash('sha256').update(backupBytes).digest('hex')
+        }
+        expect(manifest.byteLength).toBeGreaterThan(0)
+        expect(createHash('sha256').update(readFileSync(backupPath)).digest('hex')).toBe(manifest.sha256)
+
+        const verification = new DatabaseSync(backupPath, {
+          enableForeignKeyConstraints: true,
+          defensive: true
+        })
+        try {
+          expect(verification.prepare('PRAGMA integrity_check').get()).toMatchObject({ integrity_check: 'ok' })
+          expect(verification.prepare('PRAGMA foreign_key_check').all()).toHaveLength(0)
+          const version = verification.prepare('PRAGMA user_version').get() as { user_version: number }
+          expect(version.user_version).toBe(manifest.schemaVersion)
+        } finally {
+          verification.close()
+        }
+
+        copyFileSync(backupPath, restorePath)
+        expect(createHash('sha256').update(readFileSync(restorePath)).digest('hex')).toBe(manifest.sha256)
+
+        const restored = new SqliteTransactionalStore(restorePath)
+        try {
+          const records = await restored.runInTransaction(async repositories => ({
+            family: await repositories.families.getById('FAM_SYNTH_001', 'org:ljm'),
+            policy: await repositories.contributionPolicies.listAll(),
+            obligation: await repositories.obligations.getByFamilyPeriod('FAM_SYNTH_001', 2026, 1, 'org:ljm'),
+            payment: await repositories.payments.getById('PAYMENT_SYNTH_001', 'org:ljm'),
+            receipt: await repositories.receipts.getByNumber('LJM-SYNTH-2026-0001', 'org:ljm'),
+            audit: await repositories.auditEvents.listForTarget('PAYMENT', 'PAYMENT_SYNTH_001', 'org:ljm')
+          }))
+          expect(records.family?.hof.family_id).toBe('FAM_SYNTH_001')
+          expect(records.policy).toHaveLength(1)
+          expect(records.obligation?.expectedAmountPaise).toBe(10_000)
+          expect(records.payment?.amountPaise).toBe(10_000)
+          expect(records.receipt?.receiptNumber).toBe('LJM-SYNTH-2026-0001')
+          expect(records.audit).toHaveLength(1)
+        } finally {
+          restored.close()
+        }
+        expect(store.countsForTests()).toMatchObject({
+          families: 1,
+          policies: 1,
+          obligations: 1,
+          payments: 1,
+          receipts: 1,
+          auditEvents: 1
+        })
+      } finally {
+        releaseTransaction()
+        await transaction.catch(() => undefined)
+        if (backupPromise) await backupPromise.catch(() => undefined)
       }
     })
   }, 20_000)
