@@ -14,12 +14,13 @@ import {
 describe('M3 transactional repository reference contracts', () => {
   it('invalidates repository handles after a transaction closes', async () => {
     const store = new InMemoryTransactionalStore()
-    let escaped: TransactionRepositories | null = null
+    const captured: { repositories?: TransactionRepositories } = {}
     await store.runInTransaction(async repositories => {
-      escaped = repositories
+      captured.repositories = repositories
     })
-    if (!escaped) throw new Error('TRANSACTION_CONTEXT_NOT_CAPTURED')
-    await expect(escaped.families.listByScope('org:ljm', 1)).rejects.toThrow('TRANSACTION_CLOSED')
+    const transaction = captured.repositories
+    if (!transaction) throw new Error('TRANSACTION_CONTEXT_NOT_CAPTURED')
+    await expect(transaction.families.listByScope('org:ljm', 1)).rejects.toThrow('TRANSACTION_CLOSED')
   })
 
   it('enforces stable family IDs, exact resource scope and deterministic pagination', async () => {

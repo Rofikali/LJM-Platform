@@ -280,9 +280,10 @@ export class InMemoryTransactionalStore implements TransactionManager {
     })
     await previous
 
+    let active = false
     try {
       const draft = cloneState(this.state)
-      let active = true
+      active = true
       const assertActive = () => {
         if (!active) throw new Error('TRANSACTION_CLOSED')
       }
