@@ -1,5 +1,6 @@
 import { assertDistinctActors, assertNotSelfApproval, type OfficeRole } from '../identity/access'
 import { INR_PAISE, isValidPaise } from './money'
+import type { LedgerEntry } from './ledger'
 
 export interface EmergencyApproval {
   readonly actorId: string
@@ -24,6 +25,9 @@ export interface EmergencyOverrideResult {
 }
 
 export function validateEmergencyOverride(input: EmergencyOverrideInput): EmergencyOverrideResult {
+  if (!input.id || !input.requesterId || !input.resourceScope || !input.recordedBy) {
+    return { success: false, reason: 'MISSING_EMERGENCY_AUDIT_IDENTITY_OR_SCOPE' }
+  }
   if (!isValidPaise(input.amountPaise) || input.amountPaise <= 0 || input.amountPaise > INR_PAISE.CATEGORY_C_LIMIT) {
     return { success: false, reason: 'EMERGENCY_LIMIT_EXCEEDED_OR_INVALID' }
   }
@@ -48,4 +52,30 @@ export function validateEmergencyOverride(input: EmergencyOverrideInput): Emerge
     || !assertNotSelfApproval(input.recordedBy, secretary.actorId)
   ) return { success: false, reason: 'SELF_APPROVAL_PROHIBITED' }
   return { success: true, reason: 'EMERGENCY_OVERRIDE_AUTHORIZED_AND_AUDITED' }
+}
+
+export interface EmergencyOverrideEntryResult {
+  readonly success: boolean
+  readonly entry?: LedgerEntry
+  readonly reason: string
+}
+
+export function createEmergencyOverrideEntry(input: EmergencyOverrideInput): EmergencyOverrideEntryResult {
+  const validation = validateEmergencyOverride(input)
+  if (!validation.success) return { success: false, reason: validation.reason }
+
+  return {
+    success: true,
+    reason: validation.reason,
+    entry: Object.freeze({
+      id: input.id,
+      type: 'EMERGENCY_OVERRIDE',
+      amountPaise: input.amountPaise,
+      occurredAt: input.occurredAt,
+      recordedBy: input.recordedBy,
+      memoCode: 'EMERGENCY_OVERRIDE',
+      auditFlag: 'EMERGENCY_OVERRIDE',
+      auditLoggedAt: input.auditLoggedAt
+    })
+  }
 }
