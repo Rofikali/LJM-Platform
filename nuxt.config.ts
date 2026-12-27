@@ -3,6 +3,11 @@ import { defineNuxtConfig } from 'nuxt/config'
 export default defineNuxtConfig({
   modules: ['@nuxt/ui'],
   css: ['~/assets/css/main.css'],
+  postcss: {
+    plugins: {
+      '@tailwindcss/postcss': {}
+    }
+  },
   compatibilityDate: '2026-12-01',
   devtools: { enabled: false },
   typescript: {
