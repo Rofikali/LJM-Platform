@@ -47,13 +47,15 @@ Read in order:
 44. M3_PERSISTENCE_DECISION.md
 45. M3_THREAT_AND_RECOVERY.md
 46. M3_TEST_STRATEGY.md
-47. ROADMAP.md
-48. RELEASE_GATES.md
-49. adr/
+47. M3_RUNTIME_CONTRACTS.md
+48. ROADMAP.md
+49. RELEASE_GATES.md
+50. adr/
+51. adr/0012-in-memory-transaction-contract-test-adapter.md
 
 Status terms: Proposed, Accepted, Implemented, Blocked, Not started. Documentation never implies implementation; implemented claims require code, tests, CI or operational evidence.
 
-The Committee ratification record and decision register document GOV-01–GOV-09 adopted under LJM-RES-2026-12-26. The owner reports M0-E01–E08 complete offline and M0 formal closure effective 2026-12-27. The public repository contains redacted status only; source evidence remains offline. M1 is a non-production engineering foundation. M2 is identity architecture and pure policy evaluation; it does not activate staff accounts or authentication. M3 currently contains domain and persistence design documentation only; no production database or write adapter is implemented.
+The Committee ratification record and decision register document GOV-01–GOV-09 adopted under LJM-RES-2026-12-26. The owner reports M0-E01–E08 complete offline and M0 formal closure effective 2026-12-27. The public repository contains redacted status only; source evidence remains offline. M1 is a non-production engineering foundation. M2 is identity architecture and pure policy evaluation; it does not activate staff accounts or authentication. M3 contains a merged domain/persistence design plus strict runtime schemas, repository ports and a test-only in-memory transaction reference adapter. No SQLite or production database, server write API or live financial operation is implemented.
 
 ## Documentation validation
 

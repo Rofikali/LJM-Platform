@@ -1,43 +1,53 @@
-# Target repository structure
+# Repository structure
 
-This is the target layout. Directories will appear as milestones are implemented; documentation does not imply code exists.
+This document describes the implemented repository layout. Future directories appear only when a milestone creates them.
 
     LJM-Platform/
     ├── app/
     │   ├── assets/
-    │   ├── components/{ui,layout,families,hof,payments,dashboard}/
-    │   ├── composables/
-    │   ├── layouts/
+    │   └── pages/
+    ├── application/
+    │   └── ports/
+    ├── domain/
+    │   ├── audit/
+    │   ├── contributions/
+    │   ├── family/
+    │   ├── hof/
+    │   ├── identity/
+    │   ├── ledger/
+    │   ├── payments/
+    │   └── receipts/
+    ├── infrastructure/
+    │   └── testing/             # test-only in-memory transaction reference adapter
+    ├── server/
+    │   ├── api/
+    │   ├── config/
     │   ├── middleware/
-    │   └── pages/{index,about,activities,gallery,contact,staff-login,staff-dashboard}/
-    ├── server/{api,middleware,plugins,utils}/
-    ├── src/
-    │   ├── domain/{identity,families,contributions,payments,receipts,governance,access-control,audit}/
-    │   ├── application/{commands,queries,services}/
-    │   ├── infrastructure/{persistence/json,repositories,authentication,files,backup,reporting}/
-    │   └── shared/{types,schemas,errors,utilities}/
-    ├── tests/{unit,integration,security,e2e}/
-    ├── storage/                 # runtime only; never commit live data
-    ├── docs/{adr}/
+    │   ├── plugins/
+    │   └── utils/
+    ├── tests/
+    │   ├── e2e/
+    │   ├── fixtures/
+    │   └── unit/
+    ├── docs/
+    │   ├── adr/
+    │   └── design/
     ├── .github/workflows/
-    ├── .env.example
-    ├── .gitignore
     ├── AGENTS.md
     ├── README.md
     ├── next.md
-    ├── nuxt.config.ts
     ├── package.json
     ├── pnpm-lock.yaml
     └── tsconfig.json
 
 ## Boundaries
+
 - app/: public and privileged-staff presentation only; no financial rules and no member portal.
-- server/: HTTP adapters, session resolution, CSRF and authorization enforcement.
-- src/domain/: family/HOF aggregate, financial and governance invariants; no framework, HTTP or filesystem imports.
-- src/application/: use cases and orchestration.
-- src/infrastructure/: repository, authentication, media, backup and export adapters.
-- tests/: mirror domain and integration boundaries.
-- storage/: private runtime data, excluded from Git and public root.
+- server/: HTTP adapters, session resolution, CSRF and authorization enforcement. No M3 repository write API is currently connected.
+- domain/: framework-independent family, contribution, payment, receipt, audit and authorization invariants.
+- application/ports/: inward-facing repository and transaction contracts; no infrastructure implementation.
+- infrastructure/testing/: process-local, non-durable reference adapter used only by contract tests. It is not production storage and must not be wired into production runtime.
+- tests/: synthetic fixtures and domain/repository contract tests.
 - docs/adr/: material decisions and supersession.
 
 Dependencies point inward: presentation/server → application → domain. Infrastructure implements ports defined inward.

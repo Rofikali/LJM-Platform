@@ -1,0 +1,51 @@
+# M3 runtime domain and repository contracts
+
+**Status:** Initial implementation slice. All test data is synthetic. The implementation is not a production data service.
+
+## Implemented runtime schemas
+
+- Family: wraps the existing exact six-field HOF whitelist with family join date, active/archive state, verification reference, actor and UTC audit timestamps. Archive metadata must be complete; no person roster is created.
+- Contribution policy: positive integer-paise amount, effective calendar month, Committee decision reference, approving actor, reason code and optional superseded policy ID.
+- Monthly obligation: one family/year/month, positive integer-paise expected amount, policy ID snapshot, resource scope and creation audit metadata.
+- Payment: positive integer-paise amount, CASH or UPI only, received/recorded UTC instants, actor, scoped idempotency key, canonical request hash, unique obligation allocations and explicit unallocated credit. Allocations plus credit must equal the payment amount.
+- Receipt: immutable issuance fact with a unique non-reusable receipt number, payment reference and issuance actor/time. Correction or void must be a separate append-only audited event; this slice adds no receipt transition API.
+- Audit event: actor, action, target, time, reason, authority, correlation and resource scope. The changedFields array contains field names only; raw before/after values and PII snapshots are rejected.
+
+Unknown properties are rejected at every schema boundary. Monetary values are safe integer paise. Obligation periods are explicit calendar year/month values, not inferred from server timezone. A family joining month is chargeable in full; earlier months are rejected.
+
+## Application ports
+
+The application boundary now defines scoped repository contracts for families, contribution policies, obligations, payments, receipts and audit events. TransactionManager exposes one runInTransaction callback whose infrastructure implementation must commit every write or roll all writes back. Payment idempotency is scoped by resource scope, actor, command type and request key; a repeated key with a different request hash is rejected.
+
+## Test-only reference adapter
+
+The infrastructure/testing adapter is intentionally process-local and non-durable. It serializes transactions within one process, clones state before a transaction, commits the clone only after successful completion and discards it on failure. Contract tests cover:
+
+- Stable family IDs, exact resource-scope reads and cursor pagination.
+- Unique family/year/month obligations and unique receipt numbers.
+- Family, policy, obligation and payment reference checks.
+- Idempotent replay and request-hash mismatch rejection.
+- Allocation limits under competing concurrent writes.
+- Append-only audit insertion and defensive copies.
+- Atomic rollback of payment, receipt and audit writes after injected failure.
+
+This adapter exists to test port semantics. It is not safe for multiple instances, has no durability, backup, encryption or recovery, and is not connected to Nuxt server routes. It must never be used as production persistence.
+
+## Explicitly not implemented
+
+- SQLite or any other durable database adapter.
+- Production authentication, staff sessions, account provisioning or production permission grants.
+- Server-side payment, receipt issuance, expense or family write APIs.
+- Live payment execution, bank/UPI integration or production data import.
+- Receipt correction/void workflow, payment reversal persistence or financial reconciliation service.
+- Backup scheduler, restore automation, retention disposition, contact masking or deletion.
+- Production deployment.
+
+## Remaining M3 gates
+
+1. Evaluate and qualify a SQLite adapter in a separate non-production implementation slice, including transaction, uniqueness, idempotency, concurrency and fault-injection contracts.
+2. Prove durable backup/restore and reconciliation behavior before production qualification.
+3. Obtain independent application-security review of M1/M2/M3 and remediate findings.
+4. Obtain explicit owner/Committee authorization before any production identity, storage, real records or live financial write path.
+
+The test-only adapter and passing unit tests do not constitute production qualification or an independent security audit.
