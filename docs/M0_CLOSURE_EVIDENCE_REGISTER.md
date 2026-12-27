@@ -43,7 +43,13 @@ Only ACCEPTED or justified NOT APPLICABLE can satisfy a closure item. "Submitted
 | M0-E07 | Technical security assurance | Architecture/control evidence; threat model; test results; access-control tests; ledger-integrity tests; privacy review; backup/restore evidence; independent findings and remediation | Data_Tech_Steward | Independent competent reviewer and authorized Committee authority | NOT STARTED |
 | M0-E08 | Consolidated M0 acceptance | All mandatory evidence accepted; unresolved risks dispositioned; Committee closure decision recorded in restricted register; public redacted status updated | Secretary | Committee under adopted procedure | BLOCKED — dependent items open |
 
-## 4. Evidence package minimum contents
+## 4. Companion templates and fieldwork aids
+
+- `M0_PRIVATE_APPOINTMENT_DELEGATION_REGISTER_TEMPLATE.md` is a schema guide for the restricted offline register. It separates office appointment, organizational delegation and individual application grants, and lists candidate permission scopes for review only. Do not store completed entries in GitHub.
+- `M0_EVIDENCE_COLLECTION_WORKSHEETS.md` provides fill-in checklists for M0-E01 through M0-E08, including professional review reconciliation, grievance channel inspections, HOF necessity decisions, technical test evidence and the formal closure meeting.
+- These aids do not change the evidence status table and do not constitute acceptance or authorization.
+
+## 5. Evidence package minimum contents
 
 Every submitted package should include:
 
@@ -58,7 +64,7 @@ Every submitted package should include:
 
 Do not attach confidential reports to this public repository. Record a redacted summary and a private evidence reference only.
 
-## 5. Closure decision checklist
+## 6. Closure decision checklist
 
 M0 may be proposed for closure only when all are true:
 
@@ -75,7 +81,7 @@ M0 may be proposed for closure only when all are true:
 
 A software contributor cannot close M0 unilaterally. PR merge is not M0 closure.
 
-## 6. Explicitly disabled until separately approved
+## 7. Explicitly disabled until separately approved
 
 - Production HOF/member data collection and imports.
 - Elevated or real-user application permissions.
@@ -86,7 +92,7 @@ A software contributor cannot close M0 unilaterally. PR merge is not M0 closure.
 - Production deployment and public operational claims.
 - M1/Phase C implementation until M0 closure is evidenced and authorized.
 
-## 7. Review log
+## 8. Review log
 
 | Date | Evidence ID | Reviewer role | Decision | Conditions / restricted reference |
 |---|---|---|---|---|
