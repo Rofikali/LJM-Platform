@@ -15,19 +15,34 @@ test('foundation landing page clearly identifies non-production scope', async ({
   await expect(page.getByText('Non-production', { exact: true })).toBeVisible()
 })
 
-test('synthetic HOF form validates without persisting', async ({ page }) => {
+test('synthetic HOF admin screen and validation API are available without persistence', async ({ page }) => {
   await page.goto('/demo')
-  await page.getByRole('button', { name: 'Validate only — do not save' }).click()
-  await expect(page.getByTestId('hof-result')).toContainText('"persisted": false')
-  await expect(page.getByTestId('hof-result')).toContainText('HOF_SYNTH_001')
+  await expect(page.getByRole('heading', { name: 'Synthetic admin & ledger demo' })).toBeVisible()
+  await expect(page.getByText('HOF whitelist validation')).toBeVisible()
+  const response = await page.request.post('/api/demo/hof', { data: syntheticHof })
+  expect(response.status()).toBe(200)
+  const body = await response.json() as { persisted: boolean, familyId: string }
+  expect(body.persisted).toBe(false)
+  expect(body.familyId).toBe('HOF_SYNTH_001')
 })
 
-test('expense preview returns the required approval tier without posting a transaction', async ({ page }) => {
+test('expense ledger preview screen and approval API are available without posting', async ({ page }) => {
   await page.goto('/demo')
-  await page.getByRole('button', { name: 'Preview approval steps' }).click()
-  await expect(page.getByTestId('expense-result')).toContainText('"tier": "A"')
-  await expect(page.getByTestId('expense-result')).toContainText('"persisted": false')
-  await expect(page.getByTestId('expense-result')).toContainText('Treasurer:APPROVE')
+  await expect(page.getByText('Expense approval preview')).toBeVisible()
+  const response = await page.request.post('/api/demo/expense', {
+    data: {
+      amountPaise: 300_000,
+      relatedCommitmentPaise: 300_000,
+      monthlyAggregatePaise: 300_000,
+      annualBudgetRemainingPaise: 10_000_000,
+      category: 'ROUTINE_UTILITY'
+    }
+  })
+  expect(response.status()).toBe(200)
+  const body = await response.json() as { persisted: boolean, tier: string, requiredApprovals: string[] }
+  expect(body.persisted).toBe(false)
+  expect(body.tier).toBe('A')
+  expect(body.requiredApprovals).toContain('Treasurer:APPROVE')
 })
 
 test('valid synthetic HOF payload is accepted without persistence', async ({ page }) => {
