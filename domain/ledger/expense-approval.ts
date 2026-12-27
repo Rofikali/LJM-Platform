@@ -8,6 +8,7 @@ export interface ExpenseApprovalEvent {
   readonly actorId: string
   readonly officeRole: OfficeRole | 'Committee'
   readonly action: ApprovalAction
+  readonly resourceScope: string
 }
 
 export interface ExpenseApprovalInput {
@@ -77,7 +78,8 @@ export function evaluateExpenseApproval(input: ExpenseApprovalInput): ExpenseApp
   ) return reject('A', 'ANNUAL_BUDGET_EXCEEDED')
   const tier = determineExpenseTier(input)
   if (tier === 'INVALID') return reject('A', 'INVALID_INTEGER_PAISE_AMOUNT')
-  if (input.approvals.some(event => event.actorId === input.requesterId && event.officeRole !== 'Committee')) {
+  const approvals = approvals.filter(event => event.resourceScope === input.resourceScope)
+  if (approvals.some(event => event.actorId === input.requesterId && event.officeRole !== 'Committee')) {
     return reject(tier, 'SELF_APPROVAL_PROHIBITED')
   }
 
@@ -92,7 +94,7 @@ export function evaluateExpenseApproval(input: ExpenseApprovalInput): ExpenseApp
   }
 
   if (tier === 'B') {
-    const senior = input.approvals.find(event =>
+    const senior = approvals.find(event =>
       event.action === 'APPROVE'
       && (event.officeRole === 'President' || event.officeRole === 'Secretary')
       && assertNotSelfApproval(input.requesterId, event.actorId)
