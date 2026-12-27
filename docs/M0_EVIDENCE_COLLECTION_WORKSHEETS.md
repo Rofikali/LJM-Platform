@@ -1,5 +1,7 @@
 # M0 evidence collection worksheets
 
+**Historical template status:** The owner reports E01–E08 complete and verified offline on 2026-12-27; M0 formal closure is recorded complete under `LJM-RES-2026-12-26`, effective 2026-12-27. These blank worksheets remain templates only and do not contain the private evidence. Refer to `M0_CLOSURE_EVIDENCE_REGISTER.md` for the redacted status. M1 non-production foundation is authorized.
+
 **Status:** Fill-in worksheets only. All actual names, signatures, contact details, photographs, complaint contents, private correspondence, account identifiers and supporting documents must remain in the restricted offline evidence store.
 **Purpose:** Help the responsible roles collect evidence consistently before submitting redacted evidence metadata to `M0_CLOSURE_EVIDENCE_REGISTER.md`.
 
