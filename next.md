@@ -6,7 +6,7 @@ Updated: 2026-12-27
 
 - **M0 formal closure:** COMPLETE — owner-reported E01–E08 accepted offline; Committee decision LJM-RES-2026-12-26, effective 2026-12-27.
 - **M1:** COMPLETE — PR #17 merged; exact-head M1 CI and documentation validation passed.
-- **M2 identity architecture:** IN PROGRESS — provider-neutral trust model, lifecycle policy, provisioning readiness evaluator, threat model and ADR.
+- **M2 identity architecture:** BASELINE MERGED — PR #18, merge commit 82f35b19a3ec1a74e0b6abb4db0a763f168a1978. Exact-head CI Run #101 and documentation validation Run #145 passed; post-merge main CI Run #102 and docs validation Run #146 passed.
 - **Production:** NOT AUTHORIZED. No real HOF/family data, staff login, live payments, production deployment, deletion, contact masking or backup expiry.
 
 ## M0 evidence — redacted owner-reported status
@@ -37,7 +37,7 @@ Implemented M1 includes strict HOF allowlist, synthetic fixtures, separate accou
 
 ## M2 identity architecture — current scope
 
-Implemented in this milestone branch:
+Implemented on main through PR #18:
 - pure provisioning-readiness evaluator requiring identity, appointment, delegation, MFA, recovery and independent grant review evidence;
 - fail-closed handling of missing evidence, ineligible categories, self-provisioning and invalid/future/expired appointment terms;
 - account lifecycle transition policy with terminal revocation and no reactivation after expiry;
@@ -51,10 +51,10 @@ Not implemented:
 
 ## Next steps
 
-1. Complete exact-head M2 CI and documentation validation.
-2. Review the M2 architecture and threat model with an independent application-security reviewer; remediate findings.
-3. Compare identity providers and assess privacy, cost, recovery and exit controls before any selection.
-4. Obtain owner/Committee approval for provider and operating procedures.
-5. Only then plan a separately authorized M4 provider integration. Keep all production/disposition flags false.
+1. Obtain independent application-security review of the M2 architecture, threat model and M1 authorization boundary; remediate findings.
+2. Compare identity providers and assess privacy, cost, recovery and exit controls before any selection.
+3. Obtain owner/Committee approval for provider and operating procedures.
+4. Design M3 domain schemas and transactional persistence without importing production data.
+5. Only after all required gates, plan a separately authorized M4 provider integration. Keep all production/disposition flags false.
 
 PR #16 remains closed without merge; its source branch is retained for traceability. No production deployment is authorized.
