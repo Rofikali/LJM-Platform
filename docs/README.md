@@ -41,22 +41,20 @@ Read in order:
 38. TEST_STRATEGY.md
 39. M1_FOUNDATION_PLAN.md
 40. M1_SECURITY_MODEL.md
-41. ROADMAP.md
-42. RELEASE_GATES.md
-43. adr/
+41. M2_IDENTITY_ARCHITECTURE.md
+42. M2_THREAT_MODEL.md
+43. ROADMAP.md
+44. RELEASE_GATES.md
+45. adr/
 
 Status terms: Proposed, Accepted, Implemented, Blocked, Not started. Documentation never implies implementation; implemented claims require code, tests, CI or operational evidence.
 
-The Committee ratification record and decision register document GOV-01–GOV-09 adopted under `LJM-RES-2026-12-26`. The owner reports M0-E01–E08 complete offline and M0 formal closure effective 2026-12-27. The public repository contains redacted status only; source evidence remains offline. M1 non-production engineering foundation is authorized; production permissions/data/payments/deployment remain gated.
-
-The M0 closure package includes a redacted owner-reported completion attestation for all exit items: E01 COMPLETE (CA), E02 COMPLETE (legal), E03 COMPLETE (appointments/scopes), E04 COMPLETE (mailbox), E05 COMPLETE (physical desk), E06 COMPLETE (HOF privacy), E07 COMPLETE (security assurance), E08 COMPLETE (Committee closure). All source evidence remains offline; the repository does not independently authenticate the private opinions, instruments, inspections or reports. M0 is recorded COMPLETE; M1 is authorized for non-production foundation only.
+The Committee ratification record and decision register document GOV-01–GOV-09 adopted under LJM-RES-2026-12-26. The owner reports M0-E01–E08 complete offline and M0 formal closure effective 2026-12-27. The public repository contains redacted status only; source evidence remains offline. M1 is a non-production engineering foundation. M2 is limited to identity architecture and pure policy evaluation; it does not activate staff accounts or authentication.
 
 ## Documentation validation
 
 Run the dependency-free validator locally before submitting documentation changes:
 
-```bash
-python3 scripts/validate_docs.py
-```
+    python3 scripts/validate_docs.py
 
-The `.github/workflows/docs-validation.yml` workflow runs the same validator for relevant pull requests and pushes to main. It checks indexed documentation paths, Markdown hygiene and selected high-impact M0 policy invariants. A passing documentation check does not replace organizational approval, security review, application tests or release gates.
+The docs-validation workflow runs the same validator for relevant pull requests and pushes to main. It checks indexed documentation paths, Markdown hygiene and selected high-impact M0 policy invariants. A passing documentation check does not replace organizational approval, security review, application tests or release gates.

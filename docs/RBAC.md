@@ -1,22 +1,22 @@
 # Roles and access control
 
-**Status:** Governance authority ratified; technical grants remain individually unissued until private appointment/delegation verification and implementation evidence are accepted. This document does not activate accounts or permissions.
+**Status:** Governance authority ratified. Technical grants remain individually unissued until private appointment/delegation evidence and implementation gates are accepted. This document does not activate accounts or permissions.
 
 ## 1. Authentication eligibility
 
-Only four account categories may authenticate: Superuser, Admin, Treasurer and Permissioned Operator. No member, family, viewer, auditor or public-user login; no public self-registration. Public visitors browse approved public pages without an account. Family records and HOF details do not create login accounts or access rights.
+Only four account categories may authenticate: SUPERUSER, ADMIN, TREASURER and PERMISSIONED_OPERATOR. No member, family, viewer, auditor or public-user login; no public self-registration. Public visitors browse approved public pages without an account. Family records and HOF details do not create login accounts or access rights.
 
 Organizational office IDs are President, Secretary, Treasurer, Data_Tech_Steward and Audit_SubCommittee (two read-only members). These are governance designations, not additional login categories and not automatic technical grants. No shared accounts.
 
 ## 2. Authority and application permission are separate
 
-Every protected action requires both:
-1. valid organizational authority/delegation for the action and scope; and
-2. an active individual application permission with matching resource scope.
+Every protected action requires verified individual identity, current organizational authority/delegation, an active individual grant with exact resource scope, a valid MFA-backed session, and any required Committee decision evidence. Server-side records are authoritative; client-supplied actor, role, permission or approval claims are untrusted.
 
-A role title, Committee resolution or technical account category alone is insufficient. Committee-reserved matters additionally require durable Committee decision evidence. A software administrator cannot override a governance decision or grant themselves authority.
+A role title, Committee resolution or technical account category alone is insufficient. A software administrator cannot override a governance decision or grant themselves authority.
 
 ## 3. Ratified organizational authority
+
+Expense approval, reversal, refund, receipt, contribution-rate, grievance, media and HOF verification authority remain as ratified in the M0 decision register and detailed in the sections below. This summary does not create new authority.
 
 ### Expenses — GOV-01/GOV-02
 
@@ -48,26 +48,17 @@ Evaluate related commitments and incidents in aggregate; splitting to evade a th
 - Audit_SubCommittee is read-only, two members; no Auditor login category.
 - Data_Tech_Steward duties do not imply unmasked PII export, finance approval, or unrestricted Admin access.
 
-## 4. Proposed role/account boundary (no automatic grants)
+## 4. Account lifecycle and provisioning
 
-| Account category | Permitted only after individual grant | Never implied |
-|---|---|---|
-| Superuser | System governance and account/role administration; waiver/write-off approval only when separately supported by authority | Unrestricted financial execution, Committee override, deletion/disposition |
-| Admin | Narrow system operations explicitly delegated | Financial approvals, waivers, reversal approval, unrestricted PII export |
-| Treasurer | Contribution/expense recording, reconciliation, Category A approval within cap, execution of separately approved original-source refunds | Role administration, approval above ₹5,000, emergency override, own reversal approval, delete/mask/expiry |
-| Permissioned Operator | Narrow accounting-only work explicitly assigned | Non-accounting work, role assignment, system settings, expense approval, reversal approval, receipt void, deletion/disposition |
+Every account is individual and tied to a verified appointment/delegation record held in the restricted offline register. Before activation, verify identity, appointment instrument and term, organizational authority, exact permission keys/resource scopes, conflicts, MFA enrollment, tested recovery and independent grant review. Grantor and recipient must be different individuals. No shared accounts or self-elevation.
 
-Secretary and President are organizational offices, not separate login categories. An office-holder may receive an eligible account only with a private verified appointment and exact scoped grant. The Data_Tech_Steward may receive an eligible account only after the organization confirms the account category and narrow task scope. Audit_SubCommittee members may receive separate eligible accounts only after individual appointment and read-only field/resource scope are verified.
+Lifecycle states: INVITED, ACTIVE, SUSPENDED, EXPIRED and REVOKED. Revocation is terminal; expired accounts cannot be reactivated. A later appointment requires a new lifecycle record and fresh grants. Suspend promptly on suspected compromise, loss of authority or conflict; invalidate active sessions.
 
-## 5. Permission catalogue
+The M2 evaluator in domain/identity/lifecycle.ts is a pure policy check only. It does not authenticate identities, verify documents or activate accounts.
 
-Use `M0_PERMISSION_MATRIX.md` as the detailed permission-key catalogue. Its entries are candidate implementation identifiers, not active grants. No delete permission key exists in the M0 baseline. The only retention key is `data.retention.review`, which is read-only and non-destructive.
+## 5. Permission assignment invariants
 
-Under M0, do not implement or enable hard-delete endpoints, destructive migrations, deletion UI, automated deletion, contact masking, export purge or backup-expiry/rotation jobs. General organizational authority does not override this technical prohibition.
-
-Cheque-related permissions and cheque workflows are excluded. Supported payment methods are cash and UPI only.
-
-## 6. Permission assignment invariants
+No delete permission key exists in the M0/M1 baseline. Retention review is non-destructive; this identity design creates no deletion, masking or backup-expiry grant.
 
 - Deny by default. Each grant identifies individual account, exact permission key, resource scope, grantor, reason, appointment/delegation evidence, effective dates, review date and revocation path.
 - No self-elevation, self-grant or shared credentials.
@@ -77,10 +68,10 @@ Cheque-related permissions and cheque workflows are excluded. Supported payment 
 - Revoke/suspend access promptly on expiry, resignation, removal, conflict, compromise or loss of need.
 - Keep names, appointment instruments, conflict declarations and exact grants in the private restricted register.
 
-## 7. Mandatory server-side request checks
+## 6. Mandatory server-side request checks
 
 For every protected request:
-1. authenticate an active eligible account and validate session;
+1. authenticate an active eligible account and validate the session;
 2. resolve current server-side individual grants;
 3. check exact permission and resource scope;
 4. validate target ownership/scope and workflow state;
@@ -92,16 +83,12 @@ For every protected request:
 
 Never trust client-supplied role, permission, family ID, actor ID, approver ID or Committee approval flag. Apply identical controls to list, search, detail, exports, media, reports and background jobs. UI hiding is not authorization.
 
-## 8. Audit and field-level visibility
+## 7. Audit and field-level visibility
 
 Record grant creation/change/revocation, authentication/session events, sensitive reads/exports, HOF changes, financial mutations, approvals/rejections, receipt issue/correction/void, Committee decision references, media publication/removal and retention reviews. Never log passwords, OTPs, tokens, UPI PINs or unnecessary PII.
 
 Public visitors see approved organizational content only. HOF identity/contact, family count, obligations, payment status, amounts, receipts, references, grievance details and audit data are not public. Use explicit allowlisted public projections.
 
-## 9. Private appointment and grant evidence
+## 8. M0/M1/M2 status
 
-Before any account is activated, verify identity, appointment instrument, appointment route, term/effective date, succession status, organizational delegation, exact permission keys, resource scope, conflicts, MFA, recovery, grantor, review date and revocation process. The full record is offline-only. Publish only redacted evidence ID and status.
-
-## 10. M0 status
-
-No individual grant is certified as active by this specification. M0-E03 remains open pending inspection of actual private appointment/delegation evidence and exact per-person scopes. M0 remains OPEN; M1 remains GATED.
+M0 is formally closed by owner-reported offline evidence and Committee resolution. M1 is merged as a non-production foundation. M2 defines identity lifecycle and provisioning policy only. No individual grant or staff account is certified as active by this specification; no authentication provider or production session issuer exists.
