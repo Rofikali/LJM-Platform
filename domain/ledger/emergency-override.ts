@@ -4,11 +4,13 @@ import { INR_PAISE, isValidPaise } from './money'
 export interface EmergencyApproval {
   readonly actorId: string
   readonly officeRole: OfficeRole
+  readonly resourceScope: string
 }
 
 export interface EmergencyOverrideInput {
   readonly id: string
   readonly requesterId: string
+  readonly resourceScope: string
   readonly amountPaise: number
   readonly occurredAt: string
   readonly auditLoggedAt: string
@@ -33,8 +35,9 @@ export function validateEmergencyOverride(input: EmergencyOverrideInput): Emerge
   if (auditLoggedAt - occurredAt > 24 * 60 * 60 * 1000) {
     return { success: false, reason: 'AUDIT_MUST_BE_LOGGED_WITHIN_24_HOURS' }
   }
-  const president = input.approvals.find(item => item.officeRole === 'President')
-  const secretary = input.approvals.find(item => item.officeRole === 'Secretary')
+  const scopedApprovals = input.approvals.filter(item => item.resourceScope === input.resourceScope)
+  const president = scopedApprovals.find(item => item.officeRole === 'President')
+  const secretary = scopedApprovals.find(item => item.officeRole === 'Secretary')
   if (!president || !secretary) return { success: false, reason: 'JOINT_PRESIDENT_SECRETARY_AUTHORIZATION_REQUIRED' }
   const actors = [president.actorId, secretary.actorId]
   if (!assertDistinctActors(actors)) return { success: false, reason: 'APPROVERS_MUST_BE_DISTINCT' }
