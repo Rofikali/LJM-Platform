@@ -8,13 +8,13 @@ JSON over HTTPS. Use /api/v1. Validate body, params and query with runtime schem
 
 ## Proposed endpoint groups
 
-POST /api/v1/auth/login; POST /auth/logout; GET /auth/session.  
-GET/POST /families; GET/PATCH /families/:familyId; POST /families/:familyId/archive.  
-GET/PATCH /families/:familyId/hof — only explicitly approved HOF fields.  
-GET/PATCH /families/:familyId/member-count — aggregate count only; audit every change.  
-GET /families/:familyId/obligations; POST /obligations/generate.  
-POST /obligations/:obligationId/payments; POST /payments/:paymentId/reversals.  
-GET /payments/:paymentId/receipt; GET /reports/collections; GET /audit-events (restricted).  
+POST /api/v1/auth/login; POST /auth/logout; GET /auth/session.
+GET/POST /families; GET/PATCH /families/:familyId; POST /families/:familyId/archive.
+GET/PATCH /families/:familyId/hof — only explicitly approved HOF fields.
+GET/PATCH /families/:familyId/member-count — aggregate count only; audit every change.
+GET /families/:familyId/obligations; POST /obligations/generate.
+POST /obligations/:obligationId/payments; POST /payments/:paymentId/reversals.
+GET /payments/:paymentId/receipt; GET /reports/collections; GET /audit-events (restricted).
 GET/POST /governance/decisions; GET/POST /governance/delegations (restricted, permissioned).
 
 There are no member/person profile endpoints, member-login endpoints or /portal APIs in the initial product. No record-disposition or deletion-instruction endpoint is permitted under M0.
