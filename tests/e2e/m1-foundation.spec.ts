@@ -33,7 +33,7 @@ test('expense preview returns the required approval tier without posting a trans
 test('valid synthetic HOF payload is accepted without persistence', async ({ page }) => {
   const response = await page.request.post('/api/demo/hof', { data: syntheticHof })
   expect(response.status()).toBe(200)
-  const body = await response.json() as { persisted: boolean; familyId: string }
+  const body = await response.json() as { persisted: boolean, familyId: string }
   expect(body.persisted).toBe(false)
   expect(body.familyId).toBe('HOF_SYNTH_001')
 })
@@ -49,7 +49,7 @@ test('expense preview API returns Category A steps without persistence', async (
     }
   })
   expect(response.status()).toBe(200)
-  const body = await response.json() as { persisted: boolean; tier: string; requiredApprovals: string[] }
+  const body = await response.json() as { persisted: boolean, tier: string, requiredApprovals: string[] }
   expect(body.persisted).toBe(false)
   expect(body.tier).toBe('A')
   expect(body.requiredApprovals).toContain('Treasurer:APPROVE')
