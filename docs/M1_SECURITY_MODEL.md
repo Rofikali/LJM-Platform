@@ -1,6 +1,6 @@
 # M1 security model — non-production baseline
 
-**Status:** Implemented in the M1 scaffold; verification is pending CI on the exact PR head.  
+**Status:** Implemented in the M1 scaffold; verification is pending CI on the exact PR head.
 **Data class:** Synthetic only. No authentication provider, database, production data or payment integration is included.
 
 ## 1. Identity and authority separation
