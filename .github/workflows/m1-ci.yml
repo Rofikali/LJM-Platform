@@ -1,0 +1,56 @@
+name: M1 engineering foundation
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, feat/m1-engineering-foundation]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: m1-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Install, lint, typecheck, unit, E2E and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Activate pinned pnpm
+        run: |
+          npm install --global pnpm@9.12.0
+          pnpm --version
+
+      - name: Frozen dependency install
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Strict typecheck
+        run: pnpm typecheck
+
+      - name: Unit and policy tests
+        run: pnpm test:unit
+
+      - name: Production build verification
+        run: pnpm build
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Non-production browser smoke tests
+        run: pnpm test:e2e
