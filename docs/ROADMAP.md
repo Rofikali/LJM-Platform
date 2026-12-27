@@ -1,6 +1,6 @@
 # Engineering roadmap — M0 to M9
 
-Status: Planned. No milestone is complete until acceptance evidence is recorded and reviewed. Documentation-first; no production deployment or real family/financial data before M9 approval.
+Status: M0 formally closed by owner-reported E01–E08 evidence and E08 Committee decision effective 2026-12-27. M1 non-production engineering foundation is AUTHORIZED / IN PROGRESS. No production deployment or real family/financial data before the separate production release gate.
 
 ## M0 — Product specification and governance
 Goal: Resolve organization and business policy before code.
@@ -53,4 +53,4 @@ Work: migrate JSON to SQLite before production multi-admin financial use; verify
 Acceptance: all gates pass; no unresolved critical/high issue; tested restore and rollback; explicit human owner go/no-go. No automatic deployment/release from docs PR.
 
 ## Dependency order
-M0 → M1 → M2 → M3 → M4 → M5 → M6/M7 → M8 → M9. Security and privacy are continuous gates, not final-phase-only tasks.
+M0 (CLOSED) → M1 (IN PROGRESS; non-production only) → M2 → M3 → M4 → M5 → M6/M7 → M8 → M9. Security and privacy are continuous gates, not final-phase-only tasks.
