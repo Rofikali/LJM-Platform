@@ -10,6 +10,8 @@ export interface LedgerEntry {
   readonly recordedBy: string
   readonly relatedEntryId?: string
   readonly memoCode: string
+  readonly auditFlag?: 'EMERGENCY_OVERRIDE'
+  readonly auditLoggedAt?: string
 }
 
 export function appendLedgerEntry(
@@ -28,6 +30,13 @@ export function appendLedgerEntry(
   }
   if (entry.type === 'REVERSAL' && !entry.relatedEntryId) {
     throw new Error('Reversal must reference its original ledger entry')
+  }
+  if (entry.type === 'EMERGENCY_OVERRIDE') {
+    const occurredAt = Date.parse(entry.occurredAt)
+    const auditLoggedAt = entry.auditLoggedAt ? Date.parse(entry.auditLoggedAt) : Number.NaN
+    if (entry.auditFlag !== 'EMERGENCY_OVERRIDE' || !Number.isFinite(auditLoggedAt) || auditLoggedAt < occurredAt || auditLoggedAt - occurredAt > 24 * 60 * 60 * 1000) {
+      throw new Error('Emergency override requires an EMERGENCY_OVERRIDE audit flag within 24 hours')
+    }
   }
   const immutableEntry = Object.freeze({ ...entry })
   return Object.freeze([...entries, immutableEntry])
