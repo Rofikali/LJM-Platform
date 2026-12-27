@@ -1,6 +1,6 @@
 # M3 — Domain and persistence test strategy
 
-**Status:** Runtime schema and in-memory repository contracts are merged through PR #21. A separate test-only file-backed Node SQLite adapter adds persistence/reopen, SQL constraint, rollback and append-only trigger tests. SQLite API stability, cross-process concurrency, worker isolation, backup/restore and independent review remain outstanding.
+**Status:** Runtime schema and in-memory repository contracts are merged through PR #21; the test-only file-backed Node SQLite adapter is merged through PR #22. Exact-head CI #121 and post-merge main CI #122 passed. SQLite API stability, cross-process concurrency, worker isolation, backup/restore and independent review remain outstanding.
 
 ## Domain invariant tests
 

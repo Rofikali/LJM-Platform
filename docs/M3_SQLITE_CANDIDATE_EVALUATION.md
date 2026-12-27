@@ -1,6 +1,6 @@
 # M3 SQLite candidate evaluation
 
-**Status:** Non-production evaluation only. No production database or persistence technology is selected.
+**Status:** Test-only Node SQLite adapter merged through PR #22. Non-production evaluation only; no production database or persistence technology is selected.
 
 ## Evaluation summary
 

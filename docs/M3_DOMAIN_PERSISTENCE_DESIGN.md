@@ -1,6 +1,6 @@
 # M3 — Domain contracts and persistence boundary
 
-**Status:** Design baseline merged through PR #19; runtime schemas, repository ports and a test-only in-memory transaction reference adapter merged through PR #21. A separate non-production Node SQLite file-backed adapter is under contract test. No production database, production records or live write path is implemented. All fixtures remain synthetic.
+**Status:** Design baseline merged through PR #19; runtime schemas and repository ports merged through PR #21; test-only Node SQLite file-backed adapter merged through PR #22. Exact-head and post-merge CI/docs checks passed. No production database, production records or live write path is implemented. All fixtures remain synthetic.
 
 ## Scope and non-goals
 

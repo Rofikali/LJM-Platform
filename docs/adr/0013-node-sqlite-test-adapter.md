@@ -1,6 +1,6 @@
 # ADR-0013: Node built-in SQLite for non-production repository tests
 
-- Status: Accepted for test-only evaluation; not a production database decision
+- Status: Accepted and implemented for test-only evaluation through PR #22; not a production database decision
 - Date: 2026-12-27
 
 ## Context
