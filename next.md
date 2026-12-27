@@ -32,11 +32,11 @@ The repository contains redacted owner-reported statuses only. Signed opinions, 
 
 ## M1 engineering foundation — complete
 
-**Merged PR:** https://github.com/Rofikali/LJM-Platform/pull/17  
-**Merge commit:** `ec4f30ed249097c1fd34217e0f8a65615b024b96`  
-**Merged head:** `9c97a34f6cf4b966cec52ca8b2422c6a6e39b5c0`  
-**Source branch:** `feat/m1-foundation-clean` (merged; 9 commits, no base divergence)  
-**Exact-head M1 CI:** Run #93 SUCCESS — https://github.com/Rofikali/LJM-Platform/actions/runs/52082012839  
+**Merged PR:** https://github.com/Rofikali/LJM-Platform/pull/17
+**Merge commit:** `ec4f30ed249097c1fd34217e0f8a65615b024b96`
+**Merged head:** `9c97a34f6cf4b966cec52ca8b2422c6a6e39b5c0`
+**Source branch:** `feat/m1-foundation-clean` (merged; 9 commits, no base divergence)
+**Exact-head M1 CI:** Run #93 SUCCESS — https://github.com/Rofikali/LJM-Platform/actions/runs/52082012839
 **Documentation validation:** Run #137 SUCCESS — https://github.com/Rofikali/LJM-Platform/actions/runs/52082012869
 
 ### Implemented scaffold
