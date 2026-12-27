@@ -86,5 +86,12 @@ test('health endpoint reports all safety flags false', async ({ page }) => {
   const response = await page.request.get('/api/health')
   expect(response.ok()).toBe(true)
   const body = await response.json() as { safetyFlags: Record<string, boolean> }
+  expect(body.safetyFlags).toEqual({
+    ENABLE_PRODUCTION_DATA: false,
+    ENABLE_LIVE_PAYMENTS: false,
+    ENABLE_AUTO_DELETION: false,
+    ENABLE_BACKUP_EXPIRY: false,
+    ENABLE_CONTACT_MASKING: false
+  })
   expect(Object.values(body.safetyFlags).every(value => value === false)).toBe(true)
 })
