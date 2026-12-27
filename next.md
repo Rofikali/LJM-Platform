@@ -33,7 +33,7 @@ The repository contains redacted owner-reported statuses only. Signed opinions, 
 ## M1 engineering foundation
 
 **Branch:** feat/m1-engineering-foundation  
-**Latest recorded code commit:** 661adaffa5ae6d613dbf5092a4d7bbaa57c0eb76  
+**Latest M1 source verification commit:** `64cb627a7b112babd461d3ad532a61b6d12c0001` (Run #69 passed); PR #16 currently has a later documentation-only head.  
 **Technology pins:** Nuxt 4.3.0, Vue 3.5.27, TypeScript 5.9.3 strict, Tailwind CSS 4.1.18, Nitro node-server, Node 24.23.0, pnpm 9.12.0, Vitest 1.6.1, Playwright 1.58.1. Frozen pnpm lockfile committed.
 
 ### Implemented scaffold
@@ -57,8 +57,8 @@ The repository contains redacted owner-reported statuses only. Signed opinions, 
 - M1 run #54 failed at Node setup because pnpm caching was configured before pnpm installation; cache prerequisite removed.
 - M1 run #56: Node 24.23.0 setup and frozen pnpm install passed; lint exposed style-policy noise.
 - M1 run #58: Node setup and frozen install passed; lint reduced to one TypeError-style finding; corrected on the latest commit.
-- A new CI run for commit 661adaffa5ae6d613dbf5092a4d7bbaa57c0eb76 is expected; record its run ID and actual outcome before claiming validation.
-- Strict typecheck, unit tests, build and Playwright have not yet completed successfully on the current head.
+- Run #69 (`52078685910`) passed on source commit `64cb627a7b112babd461d3ad532a61b6d12c0001`: frozen install, lint, strict typecheck, unit/policy tests, Nuxt/Nitro build, Playwright Chromium install and browser smoke tests all succeeded.
+- PR #16: https://github.com/Rofikali/LJM-Platform/pull/16 — open, DRAFT, unmerged. The PR head is a later documentation-only commit; exact-head CI must pass before Draft status is removed or M1 is accepted.
 
 ## Not implemented / not authorized
 
@@ -70,8 +70,8 @@ The repository contains redacted owner-reported statuses only. Signed opinions, 
 
 ## Next actions
 
-1. Obtain a green M1 CI run on the exact latest branch head.
-2. Fix any lint, typecheck, unit, build or Playwright failures; do not bypass checks.
-3. Update docs/RELEASE_GATES.md and this checkpoint with exact passing run IDs.
-4. Open a separate M1 pull request for independent review.
+1. Trigger/obtain a green CI run on the exact current PR #16 head (the source-code run #69 passed before subsequent documentation-only commits).
+2. Obtain independent review of PR #16, especially authorization boundaries, threshold state machine, emergency approval, HOF privacy and append-only invariants.
+3. Resolve the branch's divergence from `main` before merge; do not force-push or bypass review/checks.
+4. Keep PR #16 DRAFT until exact-head CI and independent review are complete.
 5. Keep production use and all destructive/financial runtime flags disabled pending separate Committee authorization.
