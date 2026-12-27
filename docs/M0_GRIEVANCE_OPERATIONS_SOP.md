@@ -90,14 +90,12 @@ Escalate immediately to the appropriate independent authority where a complaint 
 
 ## 7. Activation checklist
 
-- [ ] Email ownership and organizational control verified.
-- [ ] MFA, recovery, custodians, monitoring and offboarding tested.
-- [ ] Synthetic end-to-end email test passed.
-- [ ] Physical container, two-person custody, secure storage and privacy inspected.
-- [ ] Alternative route for complaints about custodians/Secretary/President approved.
-- [ ] Case register custody, access and retention reviewed.
-- [ ] Secretary and backup/escalation roles appointed and privately documented.
-- [ ] Committee records activation decision and evidence IDs.
-- [ ] Public wording is approved and contains only verified channels.
+- [x] Official mailbox operational; Secretary-only access and send/receive test owner-reported complete (2026-12-27).
+- [x] Locked physical drop-box and confidential custody owner-reported inspected (2026-12-27).
+- [ ] Re-verify MFA/recovery, continuity custodian, monitoring and offboarding controls on the private evidence register.
+- [ ] Reconfirm two-person opening, transfer log and alternative complaint route on custodian succession or process review.
+- [ ] Confirm case-register custody, access and retention before any digital complaint case store is implemented.
+- [ ] Maintain Secretary and independent escalation appointments in the private register.
+- [ ] Keep public wording limited to the two verified channels and approved service standards.
 
-The owner reports the activation checks complete on 2026-12-27. Keep the channels limited to the stated purpose and custodian access. Re-verify after any custodian/office-holder change, suspected compromise, relocation or material process change.
+The owner reports E04/E05 channel verification complete on 2026-12-27. This does not remove the ongoing controls above. Keep the channels limited to the stated purpose and custodian access. Re-verify after any custodian/office-holder change, suspected compromise, relocation or material process change.
