@@ -35,3 +35,10 @@ M1 passing does not authorize production. A later release milestone must separat
 - Explicit deployment approval and rollback plan.
 
 No deployment workflow or production credentials are configured in M1.
+
+## Recorded M1 CI evidence
+
+- Run #69: [GitHub Actions](https://github.com/Rofikali/LJM-Platform/actions/runs/52078685910) — SUCCESS on source commit `64cb627a7b112babd461d3ad532a61b6d12c0001`.
+- Frozen install, lint, strict typecheck, Vitest unit/policy tests, Nuxt/Nitro production build, Playwright Chromium installation and non-production browser smoke tests all completed successfully.
+- This run verifies the application source at that commit. PR #16 currently points to a later documentation-only head; rerun CI on the exact current PR head before removing Draft status or treating M1 acceptance as complete.
+- PR #16: https://github.com/Rofikali/LJM-Platform/pull/16 — remains DRAFT and unmerged pending exact-head CI and independent review.
