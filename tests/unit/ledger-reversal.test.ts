@@ -91,4 +91,21 @@ describe('append-only ledger and reversal controls', () => {
     expect(result.success).toBe(false)
     expect(result.reason).toBe('REVERSAL_EXCEEDS_ORIGINAL')
   })
+  it('rejects cumulative reversals that exceed the remaining original balance', () => {
+    const result = createApprovedReversal({
+      id: 'REVERSAL-004',
+      original,
+      amountPaise: 5_001,
+      alreadyReversedPaise: 5_000,
+      requesterId: 'ADMIN-001',
+      recorder,
+      approver,
+      resourceScope: 'org:ljm',
+      occurredAt: '2026-12-02T10:00:00.000Z',
+      memoCode: 'SYNTHETIC-REVERSAL'
+    })
+    expect(result.success).toBe(false)
+    expect(result.reason).toBe('REVERSAL_EXCEEDS_REMAINING_BALANCE')
+  })
+
 })
