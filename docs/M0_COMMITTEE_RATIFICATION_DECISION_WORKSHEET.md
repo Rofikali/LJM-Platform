@@ -61,8 +61,8 @@ The Committee reports quorum satisfied with 150 present. The exact membership de
 ## GOV-06 — Privacy and grievance
 
 - Grievance Officer: Committee Secretary.
-- Official email designated by Committee; address withheld from this public record until mailbox ownership, access, monitoring and recovery are verified.
-- Physical channel: Masjid Office, Friday post-Jumu’ah; custody and privacy handling must be verified before activation.
+- Official grievance email: `ljmcommitte@gmail.com` (owner-reported operational and verified 2026-12-27; access restricted to the Secretary/Grievance Officer).
+- Physical channel: locked grievance drop-box at Lokampur Jame Masjid Office, Lakhimpur, Assam 787031, Fridays post-Jumu'ah (owner-reported inspected and custody/privacy verified 2026-12-27).
 - Acknowledge within 3 working days; target resolution within 15 working days. These are adopted operational targets, not statements of statutory deadlines.
 
 ## GOV-07 — Photograph consent/removal
@@ -102,4 +102,4 @@ Two Mahalla/Ward representatives verify jurisdiction and uniqueness at onboardin
 
 ## M0 closure status
 
-Committee ratification and owner-confirmation work is complete. **M0 formal closure remains OPEN** pending qualified CA/legal review of GOV-09, private appointment/delegation evidence and exact scoped grants, grievance-channel verification, HOF privacy review, and technical-control evidence. M1 remains gated. No permission is enabled by this document.
+Committee ratification and owner-confirmation work is complete. **M0 formal closure: COMPLETE (owner-reported Committee/Project Owner decision, resolution `LJM-RES-2026-12-26`, quorum 150, effective 2026-12-27). E01–E08 source evidence is held offline; no private source documents are committed. M1 non-production engineering foundation is authorized. This does not authorize production data, live payments, real-user permission activation, deletion, contact masking, backup expiry or deployment.
