@@ -66,7 +66,7 @@ Review each ratified field separately: `hof_full_name`, `family_id`, `ward_or_pa
 
 For each field document purpose, necessity, less intrusive alternative, classification, who sees it, whether it is exported, notice wording, correction route, retention trigger and abuse scenario. Confirm that family_member_count is an integer aggregate and no dependent rows/names are created.
 
-**Mandatory unresolved decision:** Define `contribution_category` exactly. If it reveals poverty, hardship, health, disability, caste, religion or another sensitive circumstance, remove it or redesign it as a neutral operational code that does not encode that circumstance. Do not collect explanatory free text.
+**M0-E06 acceptance:** `contribution_category` is accepted only as a neutral, non-sensitive operational code. Define the permitted code set and notice before any production collection. It must not reveal poverty, hardship, health, disability, caste, religion or another sensitive circumstance; do not collect explanatory free text.
 
 Check family_id generation is random/non-semantic and that public views reveal no family-level data or payment status. Approve a privacy notice in understandable languages and a verified contact route before collection.
 
@@ -78,7 +78,7 @@ Check family_id generation is random/non-semantic and that public views reveal n
 
 Email verification must inspect organization control, custodian identity, MFA, recovery, monitoring cadence, forwarding, access revocation, continuity and a synthetic receipt/acknowledgement test. Do not place the address in this runbook, GitHub, a public site or a test fixture.
 
-Physical desk verification must inspect the actual location, privacy from casual viewing, lockable tamper-evident container, two-person opening, custody log, sealed transfer to restricted storage, alternate route for complaints about custodians and accessible instructions. Proposed Masjid Office Friday post-Jumu'ah arrangements are not active until accepted.
+E05 is owner-reported COMPLETE (2026-12-27): the locked grievance drop-box at Lokampur Jame Masjid Office, Lakhimpur, Assam 787031, Fridays post-Jumu'ah, was inspected and confidential custody verified. Continue lock integrity, privacy, two-person opening, custody log, sealed transfer to restricted storage, alternative routing for complaints about custodians and accessible instructions; re-inspect after relocation or custodian change.
 
 **Acceptance evidence:** Signed inspection checklist, synthetic end-to-end test, custodian appointment references, defect/remediation log, Committee activation decision and redacted evidence IDs. Publish neither channel before acceptance.
 

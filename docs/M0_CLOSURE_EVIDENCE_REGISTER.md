@@ -2,7 +2,7 @@
 
 **Status:** COMPLETE — owner-reported offline evidence E01–E08; source documents remain restricted offline
 **Policy baseline:** Committee resolution `LJM-RES-2026-12-26`, effective 2026-12-26
-**Scope:** Evidence control only. This document does not grant permissions, close M0, authorize M1, or approve production use.
+**Scope:** Redacted evidence-status control. M0 formal closure is recorded COMPLETE by the owner-reported Committee/Project Owner decision effective 2026-12-27; M1 non-production engineering is authorized. This document does not grant application permissions or approve production use.
 
 ## 1. Purpose and control rules
 

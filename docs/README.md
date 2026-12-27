@@ -40,15 +40,16 @@ Read in order:
 37. BACKUP_RECOVERY.md
 38. TEST_STRATEGY.md
 39. M1_FOUNDATION_PLAN.md
-40. ROADMAP.md
-41. RELEASE_GATES.md
-42. adr/
+40. M1_SECURITY_MODEL.md
+41. ROADMAP.md
+42. RELEASE_GATES.md
+43. adr/
 
 Status terms: Proposed, Accepted, Implemented, Blocked, Not started. Documentation never implies implementation; implemented claims require code, tests, CI or operational evidence.
 
-The Committee ratification record and decision register document GOV-01–GOV-09 adopted under `LJM-RES-2026-12-26`. The owner reports all M0 exit evidence complete offline: E01 CA review, E02 legal review, E03 private appointments/scopes, E04 grievance mailbox, E05 physical grievance desk, E06 HOF privacy, E07 technical security assurance and E08 formal Committee closure. M0 formal closure is effective 2026-12-27. The public repository contains redacted status only; source evidence remains offline. M1 non-production engineering foundation is authorized; production permissions/data/payments/deployment remain gated.
+The Committee ratification record and decision register document GOV-01–GOV-09 adopted under `LJM-RES-2026-12-26`. The owner reports M0-E01–E08 complete offline and M0 formal closure effective 2026-12-27. The public repository contains redacted status only; source evidence remains offline. M1 non-production engineering foundation is authorized; production permissions/data/payments/deployment remain gated.
 
-The M0 closure package includes templates and a redacted owner-reported completion attestation for E01–E08. The repository does not independently authenticate offline professional opinions, appointment instruments, channel inspections or security reports. M0 closure is recorded as owner-reported COMPLETE; M1 is authorized for non-production foundation only.
+The M0 closure package includes a redacted owner-reported completion attestation for all exit items: E01 COMPLETE (CA), E02 COMPLETE (legal), E03 COMPLETE (appointments/scopes), E04 COMPLETE (mailbox), E05 COMPLETE (physical desk), E06 COMPLETE (HOF privacy), E07 COMPLETE (security assurance), E08 COMPLETE (Committee closure). All source evidence remains offline; the repository does not independently authenticate the private opinions, instruments, inspections or reports. M0 is recorded COMPLETE; M1 is authorized for non-production foundation only.
 
 ## Documentation validation
 
