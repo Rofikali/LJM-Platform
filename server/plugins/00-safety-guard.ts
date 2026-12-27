@@ -1,4 +1,4 @@
-import { SAFETY_FLAGS, assertSafetyFlagsLocked } from '../config/safety'
+import { assertSafetyFlagsLocked } from '../config/safety'
 
 export default defineNitroPlugin(() => {
   const runtime = useRuntimeConfig()
