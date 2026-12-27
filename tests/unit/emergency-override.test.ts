@@ -42,4 +42,11 @@ describe('emergency override', () => {
       requesterId: 'PRESIDENT-001'
     }).reason).toBe('SELF_APPROVAL_PROHIBITED')
   })
+  it('rejects approvals scoped to a different resource', () => {
+    expect(validateEmergencyOverride({
+      ...base,
+      approvals: base.approvals.map(item => ({ ...item, resourceScope: 'org:other' }))
+    }).reason).toBe('JOINT_PRESIDENT_SECRETARY_AUTHORIZATION_REQUIRED')
+  })
+
 })
