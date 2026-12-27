@@ -1,14 +1,27 @@
+import { authorize } from '../../domain/identity/access'
+import { resolvePrivateRoutePolicy } from '../utils/private-route-policy'
+
 export default defineEventHandler((event) => {
   const path = getRequestURL(event).pathname
   if (!path.startsWith('/api/private/')) return
 
-  // The M1 foundation intentionally has no production identity provider.
-  // Until a later approved authentication milestone supplies a verified principal,
-  // every private API request fails closed.
-  if (!event.context.principal) {
+  const policy = resolvePrivateRoutePolicy(path, getMethod(event))
+  if (!policy) {
+    throw createError({ statusCode: 403, statusMessage: 'No private route policy is defined' })
+  }
+
+  // M1 has no production identity provider. Until an approved authentication
+  // milestone supplies a verified principal, private requests fail closed.
+  const result = authorize(
+    event.context.principal,
+    policy.permission,
+    policy.resourceScope,
+    policy.operation
+  )
+  if (!result.allowed) {
     throw createError({
-      statusCode: 401,
-      statusMessage: 'Authentication required'
+      statusCode: result.reason === 'UNAUTHENTICATED' ? 401 : 403,
+      statusMessage: 'Forbidden'
     })
   }
 })
