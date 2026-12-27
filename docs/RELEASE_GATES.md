@@ -5,7 +5,7 @@
 - M0 formal closure: COMPLETE by owner-reported E01–E08 offline evidence and Committee decision LJM-RES-2026-12-26, effective 2026-12-27.
 - M1: COMPLETE — PR #17 merged; exact-head CI and documentation validation passed.
 - M2: BASELINE MERGED — PR #18; identity design and pure-policy scaffold only.
-- M3: runtime contracts merged through PR #21 and the test-only Node SQLite adapter merged through PR #22. Exact-head CI #121/docs #165 and post-merge main CI #122/docs #166 passed. No production database is connected.
+- M3: test-only runtime contracts and SQLite harnesses are merged through PR #25; PR #26 adds OS-process termination recovery testing. PR #25 exact-head CI #136/docs #180 and post-merge main CI #137/docs #181 passed. No production database is connected.
 - Production release: NOT AUTHORIZED.
 - No real family/HOF data, staff accounts, authentication provider, live payment execution, production deployment, deletion, contact masking or backup expiry.
 
