@@ -1,6 +1,6 @@
 # M1 — Engineering foundation
 
-**Status: GATED — planning/specification only.** M1 implementation must not begin until M0-E01 through M0-E07 are accepted or justified not-applicable, the Committee records formal M0 closure, and the Committee explicitly authorizes the M1 scope. This plan is not authorization to create a scaffold or start implementation.
+**Status: AUTHORIZED / IN PROGRESS — non-production engineering foundation only (2026-12-27).** The owner reports E01–E08 completed offline and formal M0 closure recorded by the Committee/Project Owner under `LJM-RES-2026-12-26`, effective 2026-12-27. This authorization does not permit production data, live payments, real-user access, deployment or disposition automation.
 
 ## 1. Purpose and scope after gate release
 
@@ -33,8 +33,9 @@ M1 is intended to establish a reproducible, secure, non-production development t
 
 - No real family/HOF data, member roster, photographs, payment data, credentials or production exports.
 - No member login, public self-registration or member portal.
-- No payment, contribution, receipt, expense, reversal or production authentication implementation in M1.
-- No database or live persistence. Any future domain/persistence milestone requires its own authorization.
+- Pure, framework-independent policy/domain modules for HOF schema validation, RBAC decisions, expense approval evaluation, reversal separation-of-duty and append-only in-memory ledger simulation are in scope for M1 tests only. These modules do not persist or execute real transactions.
+- No production authentication, account provisioning, live contribution/expense workflow, payment execution, receipt issuance or external payment integration in M1.
+- No database or live persistence. Any future persistence milestone requires its own authorization.
 - No production deployment, public media upload or external paid services.
 - No C/C++/Rust/native modules.
 - No deletion, masking, retention expiry or backup-rotation capability.
@@ -63,8 +64,8 @@ M1 is intended to establish a reproducible, secure, non-production development t
 
 ## 6. Gate relationship
 
-M1 cannot proceed while M0 remains open. A passing M1 build, when eventually authorized and completed, does not close M0 and does not authorize later domain persistence, production identity, real family records, financial transactions, destructive retention operations or production release. Each later milestone requires its own acceptance criteria and formal authorization.
+M0 is recorded closed by the owner-reported E08 decision. M1 is limited to the non-production foundation and synthetic policy simulations. A passing M1 build does not authorize later domain persistence, production identity, real family records, financial transactions, destructive retention operations or production release. Each later milestone requires its own acceptance criteria and formal authorization.
 
-## 7. Current execution status
+## 7. M1 implementation checkpoint
 
-No M1 implementation is authorized or claimed. No current application scaffold, package manifest, frozen lockfile, full application CI or passing build is certified by this plan. Do not mark M1 started or complete until the M0 closure decision and separate M1 authorization are recorded and the relevant evidence exists.
+M1 scaffold work is authorized and in progress. Exact package versions, frozen lockfile, CI run IDs and actual test/build results must be recorded only after they are produced. The repository previously had no application manifest or lockfile on the M0 branch; no pre-existing scaffold is claimed. Keep all five runtime safety flags hard-locked false. M1 completion requires clean frozen install, lint, strict typecheck, Vitest, Playwright smoke and production build on the exact PR head.
