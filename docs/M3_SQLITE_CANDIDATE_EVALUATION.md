@@ -1,6 +1,6 @@
 # M3 SQLite candidate evaluation
 
-**Status:** Test-only Node SQLite adapter and snapshot/restore harness merged through PRs #22–#24. PR #25 adds an abrupt worker-thread termination test. Non-production evaluation only; no production database or persistence technology is selected.
+**Status:** Test-only Node SQLite adapter, snapshot/restore harness and worker-thread termination test merged through PRs #22–#25. PR #26 adds an OS-process SIGKILL recovery test. Non-production evaluation only; no production database or persistence technology is selected.
 
 ## Evaluation summary
 
@@ -25,7 +25,7 @@ The adapter uses:
 
 ## Limitations and production blockers
 
-Node's v24.23.0 documentation labels node:sqlite Stability 1.2 (release candidate). DatabaseSync operations execute synchronously, so a production service must not run unbounded database work on the main HTTP event loop. The test adapter's one-connection serialization does not establish cross-process concurrency or safe multi-instance deployment. PR #23 merged a test using two independent SQLite connections in separate Node worker threads to exercise the write lock and prove a competing allocation cannot overrun the obligation. PR #24 adds a test-only snapshot/restore rehearsal using Node's sqlite.backup() API, a SHA-256 manifest, PRAGMA integrity_check, PRAGMA foreign_key_check and repository-level record verification after restore. PR #25 adds a worker-thread termination test that verifies an uncommitted transaction is rolled back and the database passes integrity checks after reopening. Neither the backup rehearsal nor worker-thread termination test is a production backup/recovery or OS-crash qualification.
+Node's v24.23.0 documentation labels node:sqlite Stability 1.2 (release candidate). DatabaseSync operations execute synchronously, so a production service must not run unbounded database work on the main HTTP event loop. The test adapter's one-connection serialization does not establish cross-process concurrency or safe multi-instance deployment. PR #23 merged a test using two independent SQLite connections in separate Node worker threads to exercise the write lock and prove a competing allocation cannot overrun the obligation. PR #24 adds a test-only snapshot/restore rehearsal using Node's sqlite.backup() API, a SHA-256 manifest, PRAGMA integrity_check, PRAGMA foreign_key_check and repository-level record verification after restore. PR #25 verifies rollback after worker-thread termination. PR #26 adds a separate child-process SIGKILL test and verifies rollback/integrity after reopen. Neither test qualifies host-crash, power-loss, storage-corruption, multi-host or production disaster recovery; the backup rehearsal is not a production backup policy.
 
 Before any production consideration, a separate design and independent review must establish:
 1. Worker/process isolation for synchronous database calls and a bounded request queue.

@@ -42,7 +42,8 @@
 - [x] Test-only file-backed Node SQLite adapter exercises reopen/persistence, rollback, uniqueness, foreign keys, idempotency, allocation limits and append-only triggers.
 - [x] PR #23 test-only qualification: independent-connection worker-thread contention, resource-scope isolation, complete append-only triggers and future-schema rejection. Exact-head CI #130/docs #174 and post-merge main CI #131/docs #175 passed.
 - [x] PR #24 test-only snapshot/restore rehearsal with checksum, integrity and foreign-key validation. Exact-head CI #133/docs #177 and post-merge main CI #134/docs #178 passed.
-- [ ] PR #25 test-only abrupt worker-thread termination rollback and database reopen/integrity check (CI pending).
+- [x] PR #25 test-only abrupt worker-thread termination rollback and database reopen/integrity check. Exact-head CI #136/docs #180 and post-merge main CI #137/docs #181 passed.
+- [ ] PR #26 test-only OS-process SIGKILL during an uncommitted write, followed by database reopen and integrity/foreign-key checks (CI pending).
 - [ ] Production persistence qualification: worker isolation, cross-process concurrency, backup/restore, crash recovery, migration and independent review.
 - [ ] Independent review of data model, authorization boundary and financial invariants.
 - [ ] Owner/Committee approval before any production data or financial write path.
