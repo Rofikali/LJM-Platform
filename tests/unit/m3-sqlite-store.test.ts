@@ -363,7 +363,7 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
 
   it('migrates schema v1 atomically and enforces database-level resource-scope guards', async () => {
     await withTemporaryStore(async (store, path) => {
-      await store.runInTransaction(async repositories => {
+      await store.runInTransaction(async (repositories) => {
         await seedBase(repositories)
         await repositories.families.create({ ...syntheticFamilyTwo, resourceScope: 'org:other' })
         await repositories.obligations.create({
@@ -458,8 +458,8 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
       const verification = new DatabaseSync(path, { enableForeignKeyConstraints: true, defensive: true })
       try {
         const version = verification.prepare('PRAGMA user_version').get() as { user_version: number }
-        const migrationTable = verification.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'schema_migrations'").get()
-        const scopeTrigger = verification.prepare("SELECT name FROM sqlite_master WHERE type = 'trigger' AND name = 'obligations_scope_guard'").get()
+        const migrationTable = verification.prepare('SELECT name FROM sqlite_master WHERE type = \'table\' AND name = \'schema_migrations\'').get()
+        const scopeTrigger = verification.prepare('SELECT name FROM sqlite_master WHERE type = \'trigger\' AND name = \'obligations_scope_guard\'').get()
         const invalidRows = verification.prepare('SELECT COUNT(*) AS total FROM obligations WHERE obligation_id = ?').get('OBLIGATION_SYNTH_BAD_SCOPE') as { total: number }
         expect(version.user_version).toBe(1)
         expect(migrationTable).toBeUndefined()

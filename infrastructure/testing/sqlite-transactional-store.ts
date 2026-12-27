@@ -648,7 +648,7 @@ export class SqliteTransactionalStore implements TransactionManager {
 
       const historyTable = queryOne<{ name: string }>(
         database,
-        "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'schema_migrations'"
+        'SELECT name FROM sqlite_master WHERE type = \'table\' AND name = \'schema_migrations\''
       )
       const migration = historyTable
         ? queryOne<{ version: number }>(database, 'SELECT version FROM schema_migrations WHERE version = ?', [SCHEMA_VERSION])
