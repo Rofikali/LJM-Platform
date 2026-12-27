@@ -1,6 +1,6 @@
 # M3 — Domain contracts and persistence boundary
 
-**Status:** Design baseline merged through PR #19; runtime schemas and repository ports merged through PR #21; test-only Node SQLite adapter and qualification slices merged through PRs #22–#26. Exact-head and post-merge CI/docs checks passed. PR #30 merged a test-only schema v1-to-v2 migration and SQL resource-scope guards; exact-head CI #146/docs #190 and post-merge main CI #148/docs #192 passed. No production database, production records or live write path is implemented. All fixtures remain synthetic.
+**Status:** Design baseline merged through PR #19; runtime schemas and repository ports merged through PR #21; test-only Node SQLite adapter and qualification slices merged through PRs #22–#26. Exact-head and post-merge CI/docs checks passed. PR #30 merged a test-only schema v1-to-v2 migration and SQL resource-scope guards; exact-head CI #146/docs #190 and post-merge main CI #148/docs #192 passed. PR #29 adds separate-process write contention/allocation serialization. No production database, production records or live write path is implemented. All fixtures remain synthetic.
 
 ## Scope and non-goals
 
