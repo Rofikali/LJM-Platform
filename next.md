@@ -4,9 +4,9 @@ Updated: 2026-12-27 — M0 closure evidence package added to PR #15; M0 remains 
 
 ## Repository and PR
 
-Repository: https://github.com/Rofikali/LJM-Platform  
-Default branch: main  
-M0 governance branch: docs/m0-governance-policy-ratification-draft  
+Repository: https://github.com/Rofikali/LJM-Platform
+Default branch: main
+M0 governance branch: docs/m0-governance-policy-ratification-draft
 PR #15: https://github.com/Rofikali/LJM-Platform/pull/15
 
 PR #15 contains the Phase B Committee ratification reconciliation and the documentation-only M0 closure evidence package. Keep the PR open, Ready for review and unmerged until independent review and repository gates are satisfied. No permission grant, production feature or M1 implementation is activated by these documents.
