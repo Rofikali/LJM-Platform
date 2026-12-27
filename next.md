@@ -33,7 +33,7 @@ The repository contains redacted owner-reported statuses only. Signed opinions, 
 ## M1 engineering foundation
 
 **Branch:** feat/m1-foundation-clean (clean branch based directly on current main)
-**M1 source verification:** Clean PR #17 head `ef8e75200ff5b8d7a4a46bca350d923220e5b6fd` passed full M1 CI run #86; documentation validation run #131 also passed. Independent review remains outstanding.
+**M1 source verification:** Clean PR #17 head `ef8e75200ff5b8d7a4a46bca350d923220e5b6fd` passed full M1 CI run #87; documentation validation run #131 also passed. Independent review remains outstanding.
 **Technology pins:** Nuxt 4.3.0, Vue 3.5.27, TypeScript 5.9.3 strict, Tailwind CSS 4.1.18, Nitro node-server, Node 24.23.0, pnpm 9.12.0, Vitest 1.6.1, Playwright 1.58.1. Frozen pnpm lockfile committed.
 
 ### Implemented scaffold
@@ -61,7 +61,7 @@ The repository contains redacted owner-reported statuses only. Signed opinions, 
 - Run #83 (`52080326143`) passed on exact source head `b84c50aa7e2656b20afd50645a4cf247beb7071e`: frozen install, lint, strict typecheck, unit/policy tests, Nuxt/Nitro build, Playwright Chromium install and browser smoke tests all succeeded.
 - Replacement Draft PR #17 uses clean branch `feat/m1-foundation-clean`, rebuilt directly on M0-closed main. Its new exact-head CI is pending.
 - `docs/RELEASE_GATES.md` records the previous exact-head run #80; run #82 is the newer full verification.
-- PR #17: https://github.com/Rofikali/LJM-Platform/pull/17 — open, DRAFT, unmerged; clean branch is 1 commit ahead / 0 behind main. Independent review remains outstanding; exact-head CI and documentation validation are green.
+- PR #17: https://github.com/Rofikali/LJM-Platform/pull/17 — open, DRAFT, unmerged; clean branch is 1 commit ahead / 0 behind main. Independent review remains outstanding; the prior exact-head CI and documentation validation passed, and the latest checkpoint-only update is awaiting fresh exact-head CI.
 - PR #16: https://github.com/Rofikali/LJM-Platform/pull/16 — historical draft, retained temporarily; not the merge target.
 
 ## Not implemented / not authorized
