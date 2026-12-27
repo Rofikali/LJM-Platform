@@ -1,6 +1,6 @@
 # M3 — Domain and persistence test strategy
 
-**Status:** Runtime schema and in-memory repository contracts are merged through PR #21; the test-only file-backed Node SQLite adapter is merged through PR #22. Exact-head CI #121 and post-merge main CI #122 passed. PR #23 worker-thread contention, scope, append-only and future-schema tests passed exact-head CI #130/docs #174 and post-merge main CI #131/docs #175. PR #24 adds a test-only snapshot/restore rehearsal. Production worker/process isolation, process-level deployment, scheduled/encrypted backup, crash recovery and independent review remain outstanding.
+**Status:** Runtime schema and in-memory repository contracts are merged through PR #21; the test-only file-backed Node SQLite adapter is merged through PR #22. Exact-head CI #121 and post-merge main CI #122 passed. PR #23 worker-thread contention, scope, append-only and future-schema tests passed exact-head CI #130/docs #174 and post-merge main CI #131/docs #175. PR #24 snapshot/restore tests passed exact-head CI #133/docs #177 and post-merge main CI #134/docs #178. PR #25 adds an abrupt worker-thread termination rollback/reopen test. Production worker/process isolation, OS-process crash recovery, scheduled/encrypted backup and independent review remain outstanding.
 
 ## Domain invariant tests
 
@@ -54,6 +54,13 @@ The initial suite validates strict family/HOF, contribution policy, monthly obli
 - A synthetic backup is hashed with SHA-256, checked with SQLite integrity_check and foreign_key_check, copied to a restore target, and reopened through the repository adapter.
 - Restored synthetic family, policy, obligation, payment, receipt and audit records are compared with expected values.
 - This is an isolated test rehearsal only. It does not establish encryption, key custody, offsite storage, backup scheduling, retention, restore-point objectives, recovery-time objectives, disaster recovery or production filesystem guarantees.
+
+## Abrupt termination recovery qualification in PR #25
+
+- A worker thread opens an independent SQLite connection, inserts a synthetic payment inside an uncommitted transaction and pauses while holding the write transaction.
+- The test forcibly terminates the worker, reopens the database with a bounded busy timeout, and verifies the uncommitted payment, receipt and audit rows were not committed.
+- SQLite integrity_check and foreign_key_check must pass after reopen.
+- This is worker-thread termination evidence only. It does not simulate an OS-process kill, host crash, power loss, filesystem failure or production disaster-recovery event.
 
 ## Acceptance evidence
 

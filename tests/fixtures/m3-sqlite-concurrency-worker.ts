@@ -3,7 +3,7 @@ import { SqliteTransactionalStore } from '../../infrastructure/testing/sqlite-tr
 import { syntheticPayment } from './m3-synthetic.ts'
 
 interface WorkerInput {
-  readonly mode: 'hold' | 'compete'
+  readonly mode: 'hold' | 'compete' | 'crash'
   readonly path: string
   readonly signalBuffer: SharedArrayBuffer
 }
@@ -25,7 +25,7 @@ async function run(): Promise<void> {
   const store = new SqliteTransactionalStore(input.path, 10_000)
   try {
     port.postMessage({ type: 'ready' })
-    if (input.mode === 'hold') {
+    if (input.mode === 'hold' || input.mode === 'crash') {
       waitForSignal(0)
       await store.runInTransaction(async (repositories) => {
         await repositories.payments.createOrReplay(syntheticPayment)

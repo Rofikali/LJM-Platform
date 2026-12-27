@@ -476,6 +476,65 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
     })
   }, 20_000)
 
+  it('rolls back uncommitted writes after abrupt worker-thread termination', async () => {
+    await withTemporaryStore(async (seedStore, path) => {
+      await seedStore.runInTransaction(repositories => seedBase(repositories))
+      seedStore.close()
+
+      const signal = new Int32Array(new SharedArrayBuffer(Int32Array.BYTES_PER_ELEMENT * 2))
+      const workerUrl = new URL('../fixtures/m3-sqlite-concurrency-worker.ts', import.meta.url)
+      const worker = new Worker(workerUrl, {
+        workerData: { mode: 'crash', path, signalBuffer: signal.buffer },
+        execArgv: ['--import', 'tsx']
+      })
+      const workerExit = waitForWorkerExit(worker)
+
+      try {
+        await waitForWorkerMessage(worker, 'ready')
+        const transactionHeld = waitForWorkerMessage(worker, 'transaction-held')
+        Atomics.store(signal, 0, 1)
+        Atomics.notify(signal, 0)
+        await transactionHeld
+
+        const terminationExitCode = await worker.terminate()
+        const observedExitCode = await workerExit
+        expect(terminationExitCode).not.toBe(0)
+        expect(observedExitCode).toBe(terminationExitCode)
+
+        const recovered = new SqliteTransactionalStore(path, 1_000)
+        try {
+          expect(recovered.countsForTests()).toMatchObject({
+            families: 1,
+            policies: 1,
+            obligations: 1,
+            payments: 0,
+            receipts: 0,
+            auditEvents: 0
+          })
+
+          const verification = new DatabaseSync(path, {
+            enableForeignKeyConstraints: true,
+            defensive: true
+          })
+          try {
+            expect(verification.prepare('PRAGMA integrity_check').get()).toMatchObject({ integrity_check: 'ok' })
+            expect(verification.prepare('PRAGMA foreign_key_check').all()).toHaveLength(0)
+          } finally {
+            verification.close()
+          }
+        } finally {
+          recovered.close()
+        }
+      } finally {
+        Atomics.store(signal, 1, 1)
+        Atomics.notify(signal, 1)
+        Atomics.store(signal, 0, 1)
+        Atomics.notify(signal, 0)
+        await worker.terminate().catch(() => 0)
+      }
+    })
+  }, 20_000)
+
   it('invalidates repository handles after the SQLite transaction closes', async () => {
     await withTemporaryStore(async (store) => {
       const captured: { repositories?: TransactionRepositories } = {}
