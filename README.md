@@ -10,10 +10,11 @@ The project is delivered through explicit milestones and review gates. M1 is a n
 
 ## Current status
 
-- M0 governance ratification: GOV-01–GOV-09 adopted under LJM-RES-2026-12-26; PR #15 ready for review, open and unmerged
-- M0 formal closure: OPEN — GOV-09 CA/legal review, private appointment/scoped-grant evidence, grievance-channel verification, HOF privacy review and technical-control evidence remain
-- M1 implementation: GATED — no engineering scaffold until M0 formal closure
-- Application scaffold and frozen dependency lockfile: not yet verified
+- M0 governance ratification: GOV-01–GOV-09 adopted under `LJM-RES-2026-12-26`.
+- M0 formal closure: COMPLETE — E01–E08 owner-reported verified offline; closure effective 2026-12-27.
+- PR #15: pending final CI/repository merge gates.
+- M1 implementation: AUTHORIZED — non-production engineering foundation only.
+- Production data, live payments, real-user permissions, deletion/masking/backup expiry and deployment: NOT authorized.
 - Production use: NOT authorized; no live data, payments or elevated permissions
 
 See [docs/README.md](docs/README.md) for the documentation index, [docs/COMMITTEE_RATIFICATION_SHEET.md](docs/COMMITTEE_RATIFICATION_SHEET.md) for the printable decision sheet, and [next.md](next.md) for the durable handoff checkpoint.
