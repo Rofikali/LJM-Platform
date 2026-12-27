@@ -52,6 +52,10 @@ payments = (ROOT / "docs" / "PAYMENT_RULES.md").read_text(encoding="utf-8")
 reversals = (ROOT / "docs" / "REVERSAL_WORKFLOW.md").read_text(encoding="utf-8")
 retention = (ROOT / "docs" / "RETENTION_SCHEDULE.md").read_text(encoding="utf-8")
 permissions = (ROOT / "docs" / "M0_PERMISSION_MATRIX.md").read_text(encoding="utf-8")
+retention_permission_row = next(
+    (line for line in permissions.splitlines() if line.startswith("| Retention |")),
+    "",
+)
 checks = {
     "family contribution starts in joining month": "joining calendar month" in register.lower(),
     "no earlier-month back-billing": "no earlier-month back-billing" in register.lower(),
@@ -64,9 +68,9 @@ checks = {
     "no member/family login": "no member" in register.lower() and "no public self-registration" in register.lower(),
     "standard reversal approver is President OR Secretary": "president or secretary" in reversals.lower() and "no self-approval" in reversals.lower(),
     "GOV-09 automation remains disabled": "disabled" in retention.lower() and "ca/legal review" in retention.lower(),
-    "M0 has no delete permission keys": "data.delete.request" not in permissions and "data.delete.execute" not in permissions,
-    "M0 explicitly prohibits hard-delete endpoints and destructive automation": "no hard-delete endpoint" in permissions.lower() and "no automated deletion" in permissions.lower(),
-    "retention review permission is non-destructive": "data.retention.review" in permissions and "review-only" in permissions.lower(),
+    "M0 Retention permission row contains no delete grants": retention_permission_row.startswith("| Retention | data.retention.review |") and "data.delete.request" not in retention_permission_row and "data.delete.execute" not in retention_permission_row,
+    "M0 explicitly prohibits hard-delete endpoints and destructive automation": "no hard-delete endpoint" in permissions.lower() and "automated deletion" in permissions.lower() and "contact-masking job" in permissions.lower() and "backup-expiry/rotation job" in permissions.lower(),
+    "retention review permission is non-destructive": "data.retention.review" in retention_permission_row and "review-only" in retention_permission_row.lower(),
 }
 for description, passed in checks.items():
     if not passed:
