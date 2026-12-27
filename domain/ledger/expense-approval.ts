@@ -78,13 +78,13 @@ export function evaluateExpenseApproval(input: ExpenseApprovalInput): ExpenseApp
   ) return reject('A', 'ANNUAL_BUDGET_EXCEEDED')
   const tier = determineExpenseTier(input)
   if (tier === 'INVALID') return reject('A', 'INVALID_INTEGER_PAISE_AMOUNT')
-  const approvals = approvals.filter(event => event.resourceScope === input.resourceScope)
+  const approvals = input.approvals.filter(event => event.resourceScope === input.resourceScope)
   if (approvals.some(event => event.actorId === input.requesterId && event.officeRole !== 'Committee')) {
     return reject(tier, 'SELF_APPROVAL_PROHIBITED')
   }
 
   if (tier === 'A') {
-    const approvers = input.approvals.filter(event => event.action === 'APPROVE' && event.officeRole === 'Treasurer')
+    const approvers = approvals.filter(event => event.action === 'APPROVE' && event.officeRole === 'Treasurer')
     const valid = approvers.filter(event => assertNotSelfApproval(input.requesterId, event.actorId))
     if (valid.length === 0) {
       return { tier, state: 'PENDING_APPROVAL', required: ['Treasurer:APPROVE'], missing: ['Treasurer:APPROVE'], reason: 'CATEGORY_A_WITHIN_MONTHLY_CAP_AND_BUDGET' }
@@ -116,15 +116,15 @@ export function evaluateExpenseApproval(input: ExpenseApprovalInput): ExpenseApp
   }
 
   if (tier === 'C') {
-    const president = input.approvals.find(event =>
+    const president = approvals.find(event =>
       event.action === 'APPROVE' && event.officeRole === 'President'
       && assertNotSelfApproval(input.requesterId, event.actorId)
     )
-    const secretary = input.approvals.find(event =>
+    const secretary = approvals.find(event =>
       event.action === 'APPROVE' && event.officeRole === 'Secretary'
       && assertNotSelfApproval(input.requesterId, event.actorId)
     )
-    const treasurer = input.approvals.find(event =>
+    const treasurer = approvals.find(event =>
       event.action === 'VERIFY' && event.officeRole === 'Treasurer'
       && assertNotSelfApproval(input.requesterId, event.actorId)
     )
@@ -141,7 +141,7 @@ export function evaluateExpenseApproval(input: ExpenseApprovalInput): ExpenseApp
     return { tier, state: 'PENDING_APPROVAL', required: ['President:APPROVE', 'Secretary:APPROVE', 'Treasurer:VERIFY'], missing, reason: 'TIER_C_APPROVALS_INCOMPLETE' }
   }
 
-  const resolution = input.approvals.find(event =>
+  const resolution = approvals.find(event =>
     event.action === 'RESOLVE'
     && event.officeRole === 'Committee'
     && event.actorId.startsWith('COMMITTEE:')
