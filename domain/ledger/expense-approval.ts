@@ -99,7 +99,7 @@ export function evaluateExpenseApproval(input: ExpenseApprovalInput): ExpenseApp
       && (event.officeRole === 'President' || event.officeRole === 'Secretary')
       && assertNotSelfApproval(input.requesterId, event.actorId)
     )
-    const treasurer = input.approvals.find(event =>
+    const treasurer = approvals.find(event =>
       event.action === 'COUNTERSIGN'
       && event.officeRole === 'Treasurer'
       && assertNotSelfApproval(input.requesterId, event.actorId)
