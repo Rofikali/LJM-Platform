@@ -1,0 +1,44 @@
+import { describe, expect, it } from 'vitest'
+import { validateEmergencyOverride } from '../../domain/ledger/emergency-override'
+
+const base = {
+  id: 'EMERGENCY-SYNTH-001',
+  requesterId: 'REQUESTER-001',
+  amountPaise: 2_500_000,
+  occurredAt: '2026-12-27T10:00:00.000Z',
+  auditLoggedAt: '2026-12-28T10:00:00.000Z',
+  approvals: [
+    { actorId: 'PRESIDENT-001', officeRole: 'President' as const },
+    { actorId: 'SECRETARY-001', officeRole: 'Secretary' as const }
+  ],
+  recordedBy: 'TREASURER-001'
+}
+
+describe('emergency override', () => {
+  it('accepts the ₹25,000 ceiling with joint distinct approval and audit at 24 hours', () => {
+    expect(validateEmergencyOverride(base).success).toBe(true)
+  })
+
+  it('rejects amounts above ₹25,000', () => {
+    expect(validateEmergencyOverride({ ...base, amountPaise: 2_500_100 }).success).toBe(false)
+  })
+
+  it('rejects audit logging later than 24 hours', () => {
+    expect(validateEmergencyOverride({
+      ...base,
+      auditLoggedAt: '2026-12-28T10:00:00.001Z'
+    }).reason).toBe('AUDIT_MUST_BE_LOGGED_WITHIN_24_HOURS')
+  })
+
+  it('rejects a missing joint approver', () => {
+    expect(validateEmergencyOverride({ ...base, approvals: [base.approvals[0]!] }).reason)
+      .toBe('JOINT_PRESIDENT_SECRETARY_AUTHORIZATION_REQUIRED')
+  })
+
+  it('rejects self-approval', () => {
+    expect(validateEmergencyOverride({
+      ...base,
+      requesterId: 'PRESIDENT-001'
+    }).reason).toBe('SELF_APPROVAL_PROHIBITED')
+  })
+})
