@@ -1,6 +1,6 @@
 # M0 grievance operations SOP
 
-**Status:** Operational design; channels are NOT VERIFIED and must not be published or activated yet.
+**Status:** GOV-06 channels owner-reported VERIFIED and approved for grievance intake on 2026-12-27. Source verification records remain offline; do not expose recovery details or complaint records.
 **Owner:** Secretary — designated Grievance Officer under GOV-06.
 **Escalation:** President or an independent Committee-designated person if the Secretary is implicated or conflicted.
 
@@ -16,7 +16,7 @@
 
 ### Official email
 
-The Committee-designated mailbox must remain unpublished and unused for official grievance intake until all checks below are completed:
+The Committee-designated mailbox is `ljmcommitte@gmail.com`. The owner reports organization control, Secretary-only access, MFA/recovery review and send/receive testing complete on 2026-12-27. Keep account recovery details offline. Maintain restricted access and review custody on every office-holder succession. The following are ongoing control requirements:
 
 - Confirm the mailbox is owned/controlled by the organization, not merely a personal account used informally.
 - Confirm at least one authorized primary custodian and an approved continuity custodian.
@@ -26,11 +26,11 @@ The Committee-designated mailbox must remain unpublished and unused for official
 - Test receipt, acknowledgement, secure storage and escalation using synthetic content.
 - Confirm no public repository, website or issue tracker exposes the address before approval.
 
-Record evidence ID and verification date in the private register. This public SOP deliberately contains no mailbox address.
+Record evidence ID and verification date in the private register. Do not publish recovery details, account credentials or personal identifiers.
 
 ### Physical grievance desk
 
-The proposed location is the Masjid Office on Friday after Jumu'ah. Do not advertise it as active until custody and privacy are verified:
+The verified physical channel is a locked grievance drop-box at Lokampur Jame Masjid Office, Lakhimpur, Assam 787031, Fridays post-Jumu'ah. The owner reports inspection and confidential custody verification complete on 2026-12-27. Maintain the following controls:
 
 - A lockable, tamper-evident collection container is available in a private, accessible location.
 - Two designated custodians are appointed; one person must not be able to open, remove or destroy submissions without detection.
@@ -100,4 +100,4 @@ Escalate immediately to the appropriate independent authority where a complaint 
 - [ ] Committee records activation decision and evidence IDs.
 - [ ] Public wording is approved and contains only verified channels.
 
-Until all applicable items are accepted, describe the channels as proposed/unverified and do not invite submissions through them.
+The owner reports the activation checks complete on 2026-12-27. Keep the channels limited to the stated purpose and custodian access. Re-verify after any custodian/office-holder change, suspected compromise, relocation or material process change.
