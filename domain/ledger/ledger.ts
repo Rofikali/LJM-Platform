@@ -19,7 +19,7 @@ export function appendLedgerEntry(
   entry: LedgerEntry
 ): readonly LedgerEntry[] {
   if (!entry.id || !entry.recordedBy || !entry.memoCode) {
-    throw new Error('Ledger entry requires id, actor and memo code')
+    throw new TypeError('Ledger entry requires id, actor and memo code')
   }
   assertPositivePaise(entry.amountPaise)
   if (entries.some(existing => existing.id === entry.id)) {
