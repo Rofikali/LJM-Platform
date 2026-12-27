@@ -1,7 +1,7 @@
 # M0 HOF field necessity and privacy assessment
 
-**Status:** Assessment template and control specification; not approval to collect production data.  
-**Decision reference:** GOV-08, `LJM-RES-2026-12-26`  
+**Status:** Assessment template and control specification; not approval to collect production data.
+**Decision reference:** GOV-08, `LJM-RES-2026-12-26`
 **Data rule:** Synthetic fixtures only until this assessment is completed and accepted.
 
 ## 1. Purpose and boundaries
