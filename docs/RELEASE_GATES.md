@@ -3,33 +3,35 @@
 ## Current status (2026-12-27)
 
 - M0 formal closure: COMPLETE by owner-reported E01–E08 offline evidence and Committee decision LJM-RES-2026-12-26, effective 2026-12-27.
-- M1: COMPLETE — PR #17 merged as `ec4f30ed249097c1fd34217e0f8a65615b024b96`; non-production foundation only.
+- M1: COMPLETE — PR #17 merged; exact-head CI and documentation validation passed.
+- M2 identity architecture: IN PROGRESS — design and pure-policy scaffold only.
 - Production release: NOT AUTHORIZED.
-- No real family/HOF data, real staff accounts, live payment execution, production deployment, deletion, contact masking or backup expiry.
+- No real family/HOF data, staff accounts, authentication provider, live payment execution, production deployment, deletion, contact masking or backup expiry.
 
 ## M1 foundation acceptance
 
-M1 implementation merge evidence (exact merged head):
-- [x] Node 24.23.0 and pnpm 9.12.0 pinned (source verification Runs #82/#83).
-- [x] pnpm install --frozen-lockfile succeeds from clean checkout (historical source verification Run #74).
-- [x] Strict TypeScript typecheck succeeds (Run #74).
-- [x] ESLint succeeds (Run #74).
-- [x] Vitest policy/unit tests succeed (Run #74).
-- [x] Playwright Chromium smoke tests succeed (Run #74).
-- [x] Nuxt/Nitro production build succeeds (Run #74; build artifact is not deployed).
-- [x] No-delete route/source invariant passes (Vitest, Run #74).
-- [x] All five safety flags are false and startup fails closed if overridden (Vitest + Playwright exact-value check, Run #74).
-- [x] Exact-head M1 CI passed on merged head `9c97a34f6cf4b966cec52ca8b2422c6a6e39b5c0` (Run #93).
-- [x] Documentation validation passed on merged head (Run #137).
-- [x] Owner-authorized merge completed via PR #17; merge commit `ec4f30ed249097c1fd34217e0f8a65615b024b96`.
-- [ ] Independent external application-security review complete — remains a mandatory gate before production identity, persistence, real data or live financial capabilities.
-- [ ] Independent secret/privacy review complete — no real personal data is present in M1; review remains a future pre-production gate.
+- [x] Strict TypeScript, pinned Node/pnpm and frozen lockfile.
+- [x] Lint, typecheck, unit tests, Nuxt/Nitro build and Playwright smoke tests passed on merged M1 head.
+- [x] No-delete route/source invariant and five false safety flags.
+- [x] Exact-head M1 CI and documentation validation passed.
+- [x] Owner-authorized merge completed via PR #17.
+- [ ] Independent external application-security review — mandatory before production identity, persistence, real data or live financial capabilities.
+- [ ] Independent secret/privacy review — mandatory before production data or deployment.
 
-**Review exception:** No independent external reviewer submitted a PR review. The repository owner explicitly authorized merging after the exact-head CI and documentation checks passed. Assistant code review identified and fixed the emergency-override principal/grant enforcement issue before merge. This is not an independent security audit.
+## M2 identity architecture gates
+
+- [x] Account categories, office roles and explicit grants remain separate.
+- [x] Individual identity, appointment, delegation, MFA, recovery and independent grant review are required provisioning evidence.
+- [x] Account lifecycle states and terminal revocation policy documented.
+- [x] Pure readiness evaluator and lifecycle transition policy have unit tests.
+- [ ] Independent security review of identity design and M1 authorization boundary.
+- [ ] Provider comparison and privacy/operational assessment accepted.
+- [ ] Owner/Committee approval of provider, recovery ownership and account operations.
+- [ ] No provider integration or real account activation in M2.
 
 ## Production release — separate future authorization
 
-M1 passing does not authorize production. A later release milestone must separately establish:
+A later release milestone must separately establish:
 - Committee-approved production scope and release resolution.
 - Verified individual appointment, login, MFA, scoped grants and offboarding.
 - Qualified privacy/legal review and accepted HOF field/value-set notices.
@@ -39,12 +41,4 @@ M1 passing does not authorize production. A later release milestone must separat
 - Separate Committee authorization for any retention disposition, masking, backup expiry or deletion; none is implied by GOV-09 review.
 - Explicit deployment approval and rollback plan.
 
-No deployment workflow or production credentials are configured in M1. M1 merge does not authorize deployment.
-
-## Recorded M1 CI evidence
-
-- Run #82: https://github.com/Rofikali/LJM-Platform/actions/runs/52080113447 — SUCCESS on previous source branch commit `73e7f9616d509bd02c7efd054ac355ff2d3f0eb9`.
-- Run #83: https://github.com/Rofikali/LJM-Platform/actions/runs/52080326143 — SUCCESS on previous source branch commit `b84c50aa7e2656b20afd50645a4cf247beb7071e`. All steps passed: frozen install, lint, strict typecheck, Vitest, Nuxt/Nitro build, Playwright Chromium installation and non-production browser smoke tests.
-- PR #17: https://github.com/Rofikali/LJM-Platform/pull/17 — MERGED; merge commit `ec4f30ed249097c1fd34217e0f8a65615b024b96`; exact-head M1 CI Run #93 and documentation validation Run #137 both passed.
-- Merged head: `9c97a34f6cf4b966cec52ca8b2422c6a6e39b5c0`.
-- PR #16: https://github.com/Rofikali/LJM-Platform/pull/16 — CLOSED without merge; superseded by PR #17. Old source branch retained for traceability.
+No deployment workflow or production credentials are configured. M1/M2 merges do not authorize deployment.
