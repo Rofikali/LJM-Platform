@@ -1,0 +1,94 @@
+# M0 closure evidence register
+
+**Status:** OPEN — evidence collection and independent review pending  
+**Policy baseline:** Committee resolution `LJM-RES-2026-12-26`, effective 2026-12-26  
+**Scope:** Evidence control only. This document does not grant permissions, close M0, authorize M1, or approve production use.
+
+## 1. Purpose and control rules
+
+This register is the single checklist for demonstrating that the remaining M0 conditions have been satisfied. A policy decision is not proof that an operational control exists. A drafted template is not a completed review. A passing documentation workflow is not security assurance.
+
+Rules:
+
+- Use role IDs in repository records. Keep names, signatures, attendance, appointment instruments, phone numbers, addresses, complaint content and private minutes in the restricted offline organizational register.
+- Do not place real family/member data, production exports, credentials, secrets, screenshots containing PII, or private correspondence in GitHub issues, pull requests, CI artifacts or this register.
+- Each evidence item must have an evidence ID, owner role, reviewer role, date, scope, outcome, limitations, and a reference to a restricted evidence location. Do not put private document links or paths here.
+- Record only status and non-sensitive evidence metadata in this repository. A Committee decision must be supported by the actual authorized decision record, not merely a software maintainer's assertion.
+- A gate may be marked accepted only by its authorized reviewer/decision-maker after inspecting the underlying evidence. Do not self-certify a control that requires independent review.
+- Keep destructive retention automation, production collection, live payment execution and elevated application grants disabled until their separate release conditions are satisfied.
+
+## 2. Status vocabulary
+
+| Status | Meaning |
+|---|---|
+| NOT STARTED | No evidence package has been assembled. |
+| IN PROGRESS | Evidence is being collected; not yet accepted. |
+| SUBMITTED | Complete package submitted to the designated reviewer. |
+| ACCEPTED | Reviewer recorded a dated acceptance and any conditions. |
+| BLOCKED | A dependency, deficiency or unresolved risk prevents acceptance. |
+| NOT APPLICABLE | Reviewer documented why the control does not apply. |
+
+Only ACCEPTED or justified NOT APPLICABLE can satisfy a closure item. "Submitted", "passed CI", "owner says complete" or "documented" do not mean accepted.
+
+## 3. Master evidence register
+
+| ID | Closure requirement | Evidence required | Evidence owner | Acceptance authority | Current status |
+|---|---|---|---|---|---|
+| M0-E01 | GOV-09 accounting retention review | Signed CA memorandum; record-category inventory; financial-year and event triggers; voucher/ledger/reconciliation treatment; retention matrix; open exceptions | Treasurer / records custodian | Qualified Indian CA; Committee accepts resulting policy changes | NOT STARTED |
+| M0-E02 | GOV-09 legal/privacy review | Written opinion from qualified Indian legal professional; applicable law and obligation analysis; legal holds; privacy and grievance implications; retention and masking conditions | Secretary / designated privacy owner | Qualified legal professional; Committee accepts resulting policy changes | NOT STARTED |
+| M0-E03 | Appointment and delegation evidence | Restricted appointment register; instrument and term verification; role mapping; exact permission keys/resource scopes; grantor; conflict declarations; review/revocation evidence | Secretary | President and authorized Committee authority, with independent review | NOT STARTED |
+| M0-E04 | Grievance email readiness | Organization ownership/control evidence; authorized account custodians; MFA/recovery verification; monitored intake; access/revocation procedure; test record | Secretary (Grievance Officer) | President or designated independent Committee authority | NOT STARTED |
+| M0-E05 | Physical grievance desk readiness | Secure container/storage inspection; custody and opening procedure; two-person control; transfer log; privacy and alternative-route check | Secretary / office custodians | President or designated independent Committee authority | NOT STARTED |
+| M0-E06 | HOF field necessity and privacy | Field-by-field assessment; purpose and necessity; classification; access map; notice; correction process; retention trigger; representative-verification process | Secretary / Data_Tech_Steward | President or Committee-designated privacy reviewer | NOT STARTED |
+| M0-E07 | Technical security assurance | Architecture/control evidence; threat model; test results; access-control tests; ledger-integrity tests; privacy review; backup/restore evidence; independent findings and remediation | Data_Tech_Steward | Independent competent reviewer and authorized Committee authority | NOT STARTED |
+| M0-E08 | Consolidated M0 acceptance | All mandatory evidence accepted; unresolved risks dispositioned; Committee closure decision recorded in restricted register; public redacted status updated | Secretary | Committee under adopted procedure | BLOCKED — dependent items open |
+
+## 4. Evidence package minimum contents
+
+Every submitted package should include:
+
+1. **Scope:** systems, records, roles, locations and time period covered.
+2. **Authority:** who commissioned the review and why the reviewer is qualified/authorized.
+3. **Method:** documents inspected, interviews, samples, tests and exclusions.
+4. **Findings:** pass, fail, observation, limitation, and risk severity.
+5. **Evidence index:** stable evidence IDs and restricted storage references.
+6. **Remediation:** owner role, due date, verification method and closure evidence for every finding.
+7. **Acceptance:** reviewer identity retained privately, role, date, decision, conditions and signature in restricted records.
+8. **Change control:** resulting policy/specification changes linked to a reviewed PR and fresh CI.
+
+Do not attach confidential reports to this public repository. Record a redacted summary and a private evidence reference only.
+
+## 5. Closure decision checklist
+
+M0 may be proposed for closure only when all are true:
+
+- [ ] M0-E01 accepted by qualified Indian CA.
+- [ ] M0-E02 accepted by qualified Indian legal professional; CA/legal conflicts reconciled.
+- [ ] Resulting retention matrix approved by the Committee; no automated deletion, masking or backup expiry unless separately authorized after review.
+- [ ] M0-E03 verified against actual appointment instruments and exact least-privilege grants; no shared accounts or implicit title-based grants.
+- [ ] M0-E04 and M0-E05 independently verified; no grievance channel is published or represented as active before verification.
+- [ ] M0-E06 accepted; no production HOF collection before necessity, notice, access and retention controls are approved.
+- [ ] M0-E07 independently reviewed; all critical/high findings closed or explicitly accepted by the authorized Committee with documented compensating controls and expiry dates.
+- [ ] Repository and application specifications agree with accepted governance.
+- [ ] All applicable CI, tests, review requirements and release gates pass on the exact proposed head.
+- [ ] Committee formally records M0 closure under the adopted Committee procedure.
+
+A software contributor cannot close M0 unilaterally. PR merge is not M0 closure.
+
+## 6. Explicitly disabled until separately approved
+
+- Production HOF/member data collection and imports.
+- Elevated or real-user application permissions.
+- Public grievance email publication or physical desk activation before channel checks.
+- Live payment gateway, UPI integration or payment execution.
+- Automatic deletion, contact masking, record expiry or backup expiry jobs.
+- Hard-delete endpoints or destructive migration scripts.
+- Production deployment and public operational claims.
+- M1/Phase C implementation until M0 closure is evidenced and authorized.
+
+## 7. Review log
+
+| Date | Evidence ID | Reviewer role | Decision | Conditions / restricted reference |
+|---|---|---|---|---|
+| Pending | — | — | No closure evidence accepted by this register yet | — |
+
