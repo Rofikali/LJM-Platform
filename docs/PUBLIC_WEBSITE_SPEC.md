@@ -12,7 +12,7 @@ The public website explains the organization, its purpose, activities, public no
 - **About** — organization background, objectives and governance overview.
 - **Activities / News** — approved public updates and events; no private family information.
 - **Gallery** — explicitly approved public photographs only, with documented permission and removal process.
-- **Contact** — verified public contact channels and controlled enquiry workflow.
+- **Contact** — verified public contact channels and controlled enquiry workflow. Official grievance email: ljmcommitte@gmail.com. Physical grievance drop-box: Lokampur Jame Masjid Office, Lakhimpur, Assam 787031, Fridays post-Jumu'ah. Grievance Officer: Secretary; do not publish private custodian or recovery details.
 - **Privacy** — plain-language privacy notice, data categories, purposes, retention and contact.
 - **Terms** — public website usage terms and acceptable-use rules.
 - **Staff sign-in** — entry point for eligible privileged staff only. It must not reveal whether a username/account exists.
@@ -48,7 +48,7 @@ These surfaces may share a Nuxt application and design system, but public and st
 - /staff/login
 - /staff/** — privileged staff console
 
-There is no /portal route. Exact public content and contact ownership remain subject to M0 governance decisions.
+There is no /portal route. Contact channels are owner-reported verified under M0-E04/E05 (2026-12-27); keep complaint content confidential and re-verify access/custody after any custodian succession. Public website contact publication still requires the separate content/privacy release gate.
 
 ## Acceptance criteria
 
