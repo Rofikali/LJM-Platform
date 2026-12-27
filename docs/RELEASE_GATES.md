@@ -9,9 +9,9 @@
 
 ## M1 foundation acceptance
 
-All must pass on the exact proposed M1 PR head:
-- [x] Node 24.23.0 and pnpm 9.12.0 pinned and reported (Run #80).
-- [x] pnpm install --frozen-lockfile succeeds from clean checkout (Run #74).
+All must pass on the exact proposed M1 PR head. Historical runs validate their recorded commits only; the clean PR #17 head must receive a fresh exact-head run:
+- [x] Node 24.23.0 and pnpm 9.12.0 pinned (source verification Runs #82/#83).
+- [x] pnpm install --frozen-lockfile succeeds from clean checkout (historical source verification Run #74).
 - [x] Strict TypeScript typecheck succeeds (Run #74).
 - [x] ESLint succeeds (Run #74).
 - [x] Vitest policy/unit tests succeed (Run #74).
@@ -19,7 +19,8 @@ All must pass on the exact proposed M1 PR head:
 - [x] Nuxt/Nitro production build succeeds (Run #74; build artifact is not deployed).
 - [x] No-delete route/source invariant passes (Vitest, Run #74).
 - [x] All five safety flags are false and startup fails closed if overridden (Vitest + Playwright exact-value check, Run #74).
-- [ ] Independent code review complete (CI passed; review remains outstanding).
+- [ ] Exact-head CI for clean PR #17 complete (pending after branch rebuild).
+- [ ] Independent code review complete (review remains outstanding).
 - [ ] Independent secret/privacy review complete; repository changes use synthetic fixtures only.
 
 ## Production release — separate future authorization
@@ -38,14 +39,8 @@ No deployment workflow or production credentials are configured in M1.
 
 ## Recorded M1 CI evidence
 
-- Run #69: [GitHub Actions](https://github.com/Rofikali/LJM-Platform/actions/runs/52078685910) — SUCCESS on source commit `64cb627a7b112babd461d3ad532a61b6d12c0001`.
-- Frozen install, lint, strict typecheck, Vitest unit/policy tests, Nuxt/Nitro production build, Playwright Chromium installation and non-production browser smoke tests all completed successfully.
-- This run verifies the application source at that commit. PR #16 currently points to a later documentation-only head; rerun CI on the exact current PR head before removing Draft status or treating M1 acceptance as complete.
-- PR #16: https://github.com/Rofikali/LJM-Platform/pull/16 — remains DRAFT and unmerged pending exact-head CI and independent review.
-
-### Exact-head CI result
-
-- **PASS:** Run #80 — https://github.com/Rofikali/LJM-Platform/actions/runs/52079881422
-- **Verified commit:** `80795c645724a4c8428e2b4f09b796f300ccfae8` (PR #16 head at verification).
-- All CI steps passed: frozen dependency install, lint, strict typecheck, Vitest, build, Chromium installation and Playwright smoke tests.
-- PR #16 remains DRAFT and unmerged pending independent review and resolution of branch divergence from `main`. The checkpoint documentation update was followed by Run #78 on the resulting PR head; all steps passed.
+- Run #82: https://github.com/Rofikali/LJM-Platform/actions/runs/52080113447 — SUCCESS on previous source branch commit `73e7f9616d509bd02c7efd054ac355ff2d3f0eb9`.
+- Run #83: https://github.com/Rofikali/LJM-Platform/actions/runs/52080326143 — SUCCESS on previous source branch commit `b84c50aa7e2656b20afd50645a4cf247beb7071e`. All steps passed: frozen install, lint, strict typecheck, Vitest, Nuxt/Nitro build, Playwright Chromium installation and non-production browser smoke tests.
+- Clean replacement branch: `feat/m1-foundation-clean`; current PR #17 head is expected to change as this checkpoint is committed. A fresh exact-head CI run is required.
+- PR #17: https://github.com/Rofikali/LJM-Platform/pull/17 — DRAFT, unmerged; branch rebuilt directly on main to remove inherited history divergence. Independent review remains outstanding.
+- PR #16: https://github.com/Rofikali/LJM-Platform/pull/16 — historical draft only; not the merge target.
