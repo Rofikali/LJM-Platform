@@ -1,6 +1,6 @@
 # M3 runtime domain and repository contracts
 
-**Status:** Runtime contracts and test-only Node SQLite reference adapter merged through PRs #21–#24. Exact-head and post-merge CI/docs checks passed. PR #25 adds an abrupt worker-thread termination recovery test. All data remains synthetic; none of these adapters is a production data service.
+**Status:** Runtime contracts and test-only Node SQLite reference adapter merged through PRs #21–#25. Exact-head and post-merge CI/docs checks passed, including abrupt worker-thread termination rollback. All data remains synthetic; none of these adapters is a production data service.
 
 ## Implemented runtime schemas
 
@@ -35,7 +35,7 @@ This adapter exists to test port semantics. It is not safe for multiple instance
 
 A second test adapter uses Node's built-in node:sqlite API against a temporary file. It exercises file reopen/persistence, foreign-key constraints, unique constraints, idempotency, allocation limits, transaction rollback, transaction-handle expiry and database triggers that reject update/delete attempts against immutable ledger/audit/receipt records. It uses one synchronous connection with serialized transactions, WAL for file-backed tests, FULL synchronous mode, a busy timeout, foreign-key enforcement, defensive mode and extension loading left disabled.
 
-The adapter merged through PR #22 is not wired into Nuxt server routes. Node 24.23.0 documents node:sqlite as Stability 1.2 (release candidate), and DatabaseSync operations are synchronous. This creates an event-loop blocking concern and prevents treating the adapter as a production-ready service. PR #23 merged test-only independent-connection worker-thread contention, resource-scope checks, complete append-only trigger coverage and future-schema rejection before file mutation. PR #24 merged a serialized test-only snapshot operation and a restore rehearsal using a checksum, SQLite integrity check and foreign-key check. PR #25 adds a test that terminates a worker while a write transaction is uncommitted, then reopens the file and verifies rollback/integrity. These are test harness checks only; they do not establish production worker/process architecture, OS-process crash recovery, scheduled/encrypted backups, disaster recovery or production filesystem guarantees.
+The adapter merged through PR #22 is not wired into Nuxt server routes. Node 24.23.0 documents node:sqlite as Stability 1.2 (release candidate), and DatabaseSync operations are synchronous. This creates an event-loop blocking concern and prevents treating the adapter as a production-ready service. PR #23 merged test-only independent-connection worker-thread contention, resource-scope checks, complete append-only trigger coverage and future-schema rejection before file mutation. PR #24 merged a serialized test-only snapshot operation and a restore rehearsal using a checksum, SQLite integrity check and foreign-key check. PR #25 merged a test that terminates a worker while a write transaction is uncommitted, then reopens the file and verifies rollback/integrity. These are test harness checks only; they do not establish production worker/process architecture, OS-process crash recovery, scheduled/encrypted backups, disaster recovery or production filesystem guarantees.
 
 ## Explicitly not implemented
 
@@ -49,7 +49,7 @@ The adapter merged through PR #22 is not wired into Nuxt server routes. Node 24.
 
 ## Remaining M3 gates
 
-1. Complete Node SQLite qualification for worker isolation, cross-process locking and API-stability strategy.
+1. Evaluate production worker/process isolation, cross-process locking, schema migration, OS-process crash recovery and API-stability strategy.
 2. Prove durable backup/restore, crash recovery, migration and reconciliation behavior before any production qualification.
 3. Obtain independent application-security review of M1/M2/M3 and remediate findings.
 4. Obtain explicit owner/Committee authorization before any production identity, storage, real records or live financial write path.

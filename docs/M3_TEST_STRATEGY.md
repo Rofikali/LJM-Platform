@@ -1,6 +1,6 @@
 # M3 — Domain and persistence test strategy
 
-**Status:** Runtime schema and in-memory repository contracts are merged through PR #21; the test-only file-backed Node SQLite adapter is merged through PR #22. Exact-head CI #121 and post-merge main CI #122 passed. PR #23 worker-thread contention, scope, append-only and future-schema tests passed exact-head CI #130/docs #174 and post-merge main CI #131/docs #175. PR #24 snapshot/restore tests passed exact-head CI #133/docs #177 and post-merge main CI #134/docs #178. PR #25 adds an abrupt worker-thread termination rollback/reopen test. Production worker/process isolation, OS-process crash recovery, scheduled/encrypted backup and independent review remain outstanding.
+**Status:** Runtime schema and in-memory repository contracts are merged through PR #21; the test-only file-backed Node SQLite adapter is merged through PR #22. Exact-head CI #121 and post-merge main CI #122 passed. PR #23 worker-thread contention, scope, append-only and future-schema tests passed exact-head CI #130/docs #174 and post-merge main CI #131/docs #175. PR #24 snapshot/restore tests passed exact-head CI #133/docs #177 and post-merge main CI #134/docs #178. PR #25 abrupt worker-thread termination rollback/reopen tests passed exact-head CI #136/docs #180 and post-merge main CI #137/docs #181. Production worker/process isolation, OS-process crash recovery, scheduled/encrypted backup and independent review remain outstanding.
 
 ## Domain invariant tests
 

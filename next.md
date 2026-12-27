@@ -7,7 +7,7 @@ Updated: 2026-12-27
 - **M0 formal closure:** COMPLETE — owner-reported E01–E08 accepted offline; Committee decision LJM-RES-2026-12-26, effective 2026-12-27.
 - **M1:** COMPLETE — PR #17 merged; exact-head CI and documentation validation passed.
 - **M2 identity architecture:** BASELINE MERGED — PR #18, merge commit 82f35b19a3ec1a74e0b6abb4db0a763f168a1978. Exact-head CI Run #101 and documentation validation Run #145 passed; post-merge main CI Run #102 and docs validation Run #146 passed.
-- **M3:** runtime contracts merged through PR #21; the test-only Node SQLite adapter merged through PR #22, merge commit `a29b02f6d17bca3cddc880f0edb36ae10aeaf72e`. Exact-head CI #121/docs #165 and post-merge main CI #122/docs #166 passed. PR #23 merged non-production worker-thread contention, scope, append-only and schema-version tests. Exact-head CI #130/docs #174 and post-merge main CI #131/docs #175 passed. PR #24 merged a test-only SQLite snapshot/restore rehearsal. Exact-head CI #133/docs #177 and post-merge main CI #134/docs #178 passed. PR #25 adds an abrupt worker-termination rollback test; production worker/process isolation, process-level crash recovery, backup/restore operations and independent review remain outstanding.
+- **M3:** runtime contracts merged through PR #21; the test-only Node SQLite adapter merged through PR #22, merge commit `a29b02f6d17bca3cddc880f0edb36ae10aeaf72e`. Exact-head CI #121/docs #165 and post-merge main CI #122/docs #166 passed. PR #23 merged non-production worker-thread contention, scope, append-only and schema-version tests. Exact-head CI #130/docs #174 and post-merge main CI #131/docs #175 passed. PR #24 merged a test-only SQLite snapshot/restore rehearsal. Exact-head CI #133/docs #177 and post-merge main CI #134/docs #178 passed. PR #25 merged the abrupt worker-termination rollback test. Exact-head CI #136/docs #180 and post-merge main CI #137/docs #181 passed. Production worker/process isolation, OS-process crash recovery, production backup/restore and independent review remain outstanding.
 - **Production:** NOT AUTHORIZED. No real HOF/family data, staff login, live payments, production deployment, deletion, contact masking or backup expiry.
 
 ## M0 evidence — redacted owner-reported status
@@ -50,7 +50,7 @@ The public repository contains redacted owner-reported statuses only. Signed opi
 - A test-only Node SQLite file-backed adapter merged through PR #22 exercises database reopen, SQL foreign-key/unique constraints, idempotency, allocation limits, rollback and append-only triggers.
 - PR #23: https://github.com/Rofikali/LJM-Platform/pull/23 — merged as `2b67a90fdd129737b986defdb2490371748f53f2`; independent-connection worker-thread contention, resource-scope checks, full append-only trigger coverage and future-schema rejection. Exact-head CI #130/docs #174 and post-merge main CI #131/docs #175 passed.
 - PR #24: https://github.com/Rofikali/LJM-Platform/pull/24 — merged as `09c723861f6fff8a7f2efad27ffaa682be378b5d`; test-only snapshot/restore using Node SQLite backup, SHA-256 checksum, integrity/foreign-key checks and synthetic record restoration. Exact-head CI #133/docs #177 and post-merge main CI #134/docs #178 passed.
-- PR #25: adds a test-only abrupt worker-thread termination scenario to verify an uncommitted payment is rolled back and the database reopens with clean integrity checks; CI pending.
+- PR #25: https://github.com/Rofikali/LJM-Platform/pull/25 — merged as `80931b75b452ab5d8d9c3ed751adacfc466b8267`; a synthetic payment is written inside an uncommitted worker-thread transaction, the worker is terminated, and the database is reopened with rollback/integrity checks. Exact-head CI #136/docs #180 and post-merge main CI #137/docs #181 passed.
 - PR #22 merge commit: `a29b02f6d17bca3cddc880f0edb36ae10aeaf72e`.
 - Exact-head CI #121: https://github.com/Rofikali/LJM-Platform/actions/runs/52120603682
 - Exact-head docs validation #165: https://github.com/Rofikali/LJM-Platform/actions/runs/52120603831
@@ -67,7 +67,7 @@ The public repository contains redacted owner-reported statuses only. Signed opi
 
 ## Next steps
 
-1. Complete PR #25 abrupt-termination recovery tests; then evaluate process-level locking, schema migration, process-level crash recovery and reconciliation.
+1. Evaluate a versioned schema-migration strategy, process-level locking and OS-process crash recovery; keep all tests synthetic and production activation disabled.
 2. Obtain independent application-security review of the M1/M2/M3 boundaries and remediate findings.
 3. Obtain owner/Committee approval before provider selection, production identity, durable persistence or live financial operations.
 4. Keep every production/payment/deletion/masking/backup-expiry flag false.
