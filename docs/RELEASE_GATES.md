@@ -5,7 +5,7 @@
 - M0 formal closure: COMPLETE by owner-reported E01–E08 offline evidence and Committee decision LJM-RES-2026-12-26, effective 2026-12-27.
 - M1: COMPLETE — PR #17 merged; exact-head CI and documentation validation passed.
 - M2: BASELINE MERGED — PR #18; identity design and pure-policy scaffold only.
-- M3: DESIGN SUBMISSION — domain/persistence architecture documents; no runtime schema, adapter or production database implemented.
+- M3: DESIGN DOCUMENTATION MERGED through PR #19; exact-head CI Run #104 and documentation validation Run #148 passed. No runtime schema, adapter or production database implemented.
 - Production release: NOT AUTHORIZED.
 - No real family/HOF data, staff accounts, authentication provider, live payment execution, production deployment, deletion, contact masking or backup expiry.
 
