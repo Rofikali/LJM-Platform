@@ -10,7 +10,7 @@
 ## M1 foundation acceptance
 
 All must pass on the exact proposed M1 PR head:
-- [x] Node 24.23.0 and pnpm 9.12.0 pinned and reported (Run #74).
+- [x] Node 24.23.0 and pnpm 9.12.0 pinned and reported (Run #76).
 - [x] pnpm install --frozen-lockfile succeeds from clean checkout (Run #74).
 - [x] Strict TypeScript typecheck succeeds (Run #74).
 - [x] ESLint succeeds (Run #74).
@@ -45,7 +45,7 @@ No deployment workflow or production credentials are configured in M1.
 
 ### Exact-head CI result
 
-- **PASS:** Run #74 — https://github.com/Rofikali/LJM-Platform/actions/runs/52079184071
-- **Verified commit:** `686ab2f14d5f5850890abe14558daa026e5e28db` (current PR #16 head at verification).
+- **PASS:** Run #76 — https://github.com/Rofikali/LJM-Platform/actions/runs/52079403136
+- **Verified commit:** `d87551049594f58a1cb37fdc6b6d9915e9317527` (PR #16 head at verification).
 - All CI steps passed: frozen dependency install, lint, strict typecheck, Vitest, build, Chromium installation and Playwright smoke tests.
-- PR #16 remains DRAFT and unmerged pending independent review and resolution of branch divergence from `main`.
+- PR #16 remains DRAFT and unmerged pending independent review and resolution of branch divergence from `main`. Subsequent checkpoint documentation updates do not alter application source; final CI is re-run on the updated PR head.
