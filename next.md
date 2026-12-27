@@ -33,7 +33,7 @@ The repository contains redacted owner-reported statuses only. Signed opinions, 
 ## M1 engineering foundation
 
 **Branch:** feat/m1-engineering-foundation  
-**Latest M1 source verification commit:** `64cb627a7b112babd461d3ad532a61b6d12c0001` (Run #69 passed); PR #16 currently has a later documentation-only head.  
+**M1 source verification:** Run #74 passed on `686ab2f14d5f5850890abe14558daa026e5e28db`. PR #16 latest head advances through documentation-only release-gate updates; run #75 is queued for that head.  
 **Technology pins:** Nuxt 4.3.0, Vue 3.5.27, TypeScript 5.9.3 strict, Tailwind CSS 4.1.18, Nitro node-server, Node 24.23.0, pnpm 9.12.0, Vitest 1.6.1, Playwright 1.58.1. Frozen pnpm lockfile committed.
 
 ### Implemented scaffold
@@ -57,8 +57,9 @@ The repository contains redacted owner-reported statuses only. Signed opinions, 
 - M1 run #54 failed at Node setup because pnpm caching was configured before pnpm installation; cache prerequisite removed.
 - M1 run #56: Node 24.23.0 setup and frozen pnpm install passed; lint exposed style-policy noise.
 - M1 run #58: Node setup and frozen install passed; lint reduced to one TypeError-style finding; corrected on the latest commit.
-- Run #69 (`52078685910`) passed on source commit `64cb627a7b112babd461d3ad532a61b6d12c0001`: frozen install, lint, strict typecheck, unit/policy tests, Nuxt/Nitro build, Playwright Chromium install and browser smoke tests all succeeded.
-- PR #16: https://github.com/Rofikali/LJM-Platform/pull/16 — open, DRAFT, unmerged. The PR head is a later documentation-only commit; exact-head CI must pass before Draft status is removed or M1 is accepted.
+- Run #74 (`52079184071`) passed on source commit `686ab2f14d5f5850890abe14558daa026e5e28db`: frozen install, lint, strict typecheck, unit/policy tests, Nuxt/Nitro build, Playwright Chromium install and browser smoke tests all succeeded.
+- Release gates were updated with the exact successful result. Run #75 (`52079378335`) was queued for the documentation-only follow-up head; its result must be checked before treating the latest PR head as green.
+- PR #16: https://github.com/Rofikali/LJM-Platform/pull/16 — open, DRAFT, unmerged. Independent review and branch synchronization remain outstanding.
 
 ## Not implemented / not authorized
 
@@ -70,7 +71,7 @@ The repository contains redacted owner-reported statuses only. Signed opinions, 
 
 ## Next actions
 
-1. Trigger/obtain a green CI run on the exact current PR #16 head (the source-code run #69 passed before subsequent documentation-only commits).
+1. Confirm run #75 passes on the latest documentation-only PR #16 head.
 2. Obtain independent review of PR #16, especially authorization boundaries, threshold state machine, emergency approval, HOF privacy and append-only invariants.
 3. Resolve the branch's divergence from `main` before merge; do not force-push or bypass review/checks.
 4. Keep PR #16 DRAFT until exact-head CI and independent review are complete.
