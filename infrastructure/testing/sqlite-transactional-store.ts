@@ -724,6 +724,96 @@ export class SqliteTransactionalStore implements TransactionManager {
   }
 
   /**
+   * Test-only financial control totals. This is an independent SQL aggregate
+   * over persisted synthetic rows, not an application reporting API.
+   */
+  financialControlTotalsForTests(resourceScope: string): Readonly<{
+    paymentCount: number
+    obligationCount: number
+    allocationCount: number
+    paymentAmountPaise: number
+    cashReceivedPaise: number
+    upiReceivedPaise: number
+    allocatedPaise: number
+    unallocatedCreditPaise: number
+    expectedPaise: number
+    outstandingPaise: number
+    overAllocatedPaise: number
+    overAllocatedObligationCount: number
+  }> {
+    if (this.closed) throw new Error('DATABASE_CLOSED')
+    if (!resourceScope.trim()) throw new TypeError('RESOURCE_SCOPE_REQUIRED')
+    if (this.pendingTransactions > 0) throw new Error('DATABASE_TRANSACTION_IN_PROGRESS')
+
+    const payments = queryOne<{
+      payment_count: number
+      payment_amount_paise: number
+      cash_received_paise: number
+      upi_received_paise: number
+      unallocated_credit_paise: number
+    }>(this.database, `SELECT
+      COUNT(*) AS payment_count,
+      COALESCE(SUM(amount_paise), 0) AS payment_amount_paise,
+      COALESCE(SUM(CASE WHEN json_extract(payload, '$.method') = 'CASH' THEN amount_paise ELSE 0 END), 0) AS cash_received_paise,
+      COALESCE(SUM(CASE WHEN json_extract(payload, '$.method') = 'UPI' THEN amount_paise ELSE 0 END), 0) AS upi_received_paise,
+      COALESCE(SUM(CAST(json_extract(payload, '$.unallocatedCreditPaise') AS INTEGER)), 0) AS unallocated_credit_paise
+      FROM payments WHERE resource_scope = ?`, [resourceScope])
+
+    const allocations = queryOne<{ allocation_count: number, allocated_paise: number }>(
+      this.database,
+      `SELECT COUNT(*) AS allocation_count, COALESCE(SUM(pa.amount_paise), 0) AS allocated_paise
+       FROM payment_allocations pa
+       INNER JOIN payments p ON p.payment_id = pa.payment_id
+       WHERE p.resource_scope = ?`,
+      [resourceScope]
+    )
+
+    const obligations = queryOne<{
+      obligation_count: number
+      expected_paise: number
+      outstanding_paise: number
+      over_allocated_paise: number
+      over_allocated_obligation_count: number
+    }>(this.database, `SELECT
+      COUNT(*) AS obligation_count,
+      COALESCE(SUM(o.expected_amount_paise), 0) AS expected_paise,
+      COALESCE(SUM(MAX(o.expected_amount_paise - COALESCE(a.allocated_paise, 0), 0)), 0) AS outstanding_paise,
+      COALESCE(SUM(MAX(COALESCE(a.allocated_paise, 0) - o.expected_amount_paise, 0)), 0) AS over_allocated_paise,
+      COALESCE(SUM(CASE WHEN COALESCE(a.allocated_paise, 0) > o.expected_amount_paise THEN 1 ELSE 0 END), 0) AS over_allocated_obligation_count
+      FROM obligations o
+      LEFT JOIN (
+        SELECT pa.obligation_id, SUM(pa.amount_paise) AS allocated_paise
+        FROM payment_allocations pa
+        INNER JOIN payments p ON p.payment_id = pa.payment_id
+        WHERE p.resource_scope = ?
+        GROUP BY pa.obligation_id
+      ) a ON a.obligation_id = o.obligation_id
+      WHERE o.resource_scope = ?`, [resourceScope, resourceScope])
+
+    const result = {
+      paymentCount: payments?.payment_count ?? 0,
+      obligationCount: obligations?.obligation_count ?? 0,
+      allocationCount: allocations?.allocation_count ?? 0,
+      paymentAmountPaise: payments?.payment_amount_paise ?? 0,
+      cashReceivedPaise: payments?.cash_received_paise ?? 0,
+      upiReceivedPaise: payments?.upi_received_paise ?? 0,
+      allocatedPaise: allocations?.allocated_paise ?? 0,
+      unallocatedCreditPaise: payments?.unallocated_credit_paise ?? 0,
+      expectedPaise: obligations?.expected_paise ?? 0,
+      outstandingPaise: obligations?.outstanding_paise ?? 0,
+      overAllocatedPaise: obligations?.over_allocated_paise ?? 0,
+      overAllocatedObligationCount: obligations?.over_allocated_obligation_count ?? 0
+    }
+    if (Object.values(result).some(value => !Number.isSafeInteger(value) || value < 0)) {
+      throw new RangeError('FINANCIAL_CONTROL_TOTAL_EXCEEDS_SAFE_INTEGER')
+    }
+    if (result.paymentAmountPaise !== result.allocatedPaise + result.unallocatedCreditPaise) {
+      throw new Error('PAYMENT_CONTROL_TOTAL_MISMATCH')
+    }
+    return Object.freeze(result)
+  }
+
+  /**
    * Test-only snapshot operation. It shares the transaction queue so the
    * backup starts only after earlier writes commit and blocks later writes.
    */
