@@ -5,7 +5,7 @@
 - M0 formal closure: COMPLETE by owner-reported E01–E08 offline evidence and Committee decision LJM-RES-2026-12-26, effective 2026-12-27.
 - M1: COMPLETE — PR #17 merged; exact-head CI and documentation validation passed.
 - M2: BASELINE MERGED — PR #18; identity design and pure-policy scaffold only.
-- M3: test-only runtime contracts and SQLite harnesses are merged through PR #34. PR #29 cross-process contention exact-head CI #152/docs #196 and post-merge main CI #154/docs #198 passed. PR #30 schema v1-to-v2 migration exact-head CI #146/docs #190 and post-merge main CI #148/docs #192 passed. PR #34 concurrent fresh-schema bootstrap and v1-to-v2 migration tests passed exact-head CI #158/docs #202 and post-merge main CI #159/docs #203. `M3_PRODUCTION_QUALIFICATION_PLAN.md` documents remaining production evidence requirements only; no production database is connected.
+- M3: test-only runtime contracts and SQLite harnesses are merged through PR #40. PR #29 cross-process contention, PR #30 schema migration and PR #34 concurrent startup/migration tests passed their exact-head and post-merge CI/docs checks. PR #40 committed-WAL recovery after abrupt OS-process termination passed exact-head engineering CI Run #173 and documentation validation Run #217; post-merge main checks remain pending verification. The test demonstrates same-host process recovery only, not host/kernel crash, power-loss or target-filesystem durability. `M3_PRODUCTION_QUALIFICATION_PLAN.md` remains a design/evidence checklist; no production database is connected.
 - Production release: NOT AUTHORIZED.
 - No real family/HOF data, staff accounts, authentication provider, live payment execution, production deployment, deletion, contact masking or backup expiry.
 
@@ -47,7 +47,7 @@
 - [x] PR #30 test-only schema v1-to-v2 migration, migration-history append-only ledger, resource-scope preflight, SQL-level scope guards and atomic rollback on invalid legacy rows. Exact-head CI #146/docs #190 and post-merge main CI #148/docs #192 passed.
 - [x] PR #29 test-only separate-process write contention and allocation serialization. Exact-head CI #152/docs #196 and post-merge main CI #154/docs #198 passed.
 - [x] PR #34 test-only concurrent fresh-schema bootstrap and v1-to-v2 migration re-checks across two OS processes. Exact-head CI #158 and docs #202 passed; post-merge docs #203 passed. Post-merge main CI #159 passed.
-- [ ] PR #40 test-only committed-WAL recovery after abrupt OS-process termination; exact-head CI pending. This does not qualify host/kernel crash or power-loss durability.
+- [x] PR #40 test-only committed-WAL recovery after abrupt OS-process termination; exact-head engineering CI Run #173 and documentation validation Run #217 passed. Post-merge checks remain pending. This does not qualify host/kernel crash or power-loss durability.
 - [ ] Execute `M3_PRODUCTION_QUALIFICATION_PLAN.md` Q1–Q5 on representative non-production infrastructure; production worker isolation, multi-host concurrency, target-filesystem durability, backup/restore, crash recovery, migration and independent review remain outstanding.
 - [ ] Independent review of data model, authorization boundary and financial invariants.
 - [ ] Owner/Committee approval before any production data or financial write path.
