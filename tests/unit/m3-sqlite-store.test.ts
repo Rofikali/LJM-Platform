@@ -1244,6 +1244,8 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
       if (!transaction) throw new Error('TRANSACTION_CONTEXT_NOT_CAPTURED')
       await expect(transaction.families.listByScope('org:ljm', 1)).rejects.toThrow('TRANSACTION_CLOSED')
 
+
+
   it.skipIf(process.platform === 'win32' || process.getuid?.() === 0)('fails closed when OS directory permissions deny SQLite WAL writes', async () => {
     const directory = mkdtempSync(join(tmpdir(), 'ljm-sqlite-permission-denial-'))
     const path = join(directory, 'ljm-test.sqlite')
@@ -1299,6 +1301,4 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
     }
   }, 20_000)
 
-    })
-  })
 })
