@@ -924,7 +924,7 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
         await waitForChildMessage(child, 'ready')
         await waitForChildMessage(child, 'committed')
 
-        const walPath = path + '-wal'
+        const walPath = `${path}-wal`
         expect(existsSync(walPath)).toBe(true)
         expect(statSync(walPath).size).toBeGreaterThan(0)
         expect(child.kill('SIGKILL')).toBe(true)
