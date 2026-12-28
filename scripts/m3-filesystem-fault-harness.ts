@@ -36,7 +36,7 @@ const resolvedRoot = resolve(configuredRoot)
 const campaignDirectory = resolve(resolvedRoot, '..')
 if (resolvedRoot !== join(campaignDirectory, 'mount')
   || resolve(campaignDirectory, '..') !== '/tmp'
-  || !/^ljm-m3-fs\\.[a-z0-9]+$/i.test(campaignDirectory.split('/').at(-1) ?? '')) {
+  || !/^ljm-m3-fs\.[a-z0-9]+$/i.test(campaignDirectory.split('/').at(-1) ?? '')) {
   throw new Error('M3_CAMPAIGN_ROOT_MUST_BE_THE_EXACT_DISPOSABLE_TMP_MOUNT')
 }
 if (process.getuid?.() === 0) throw new Error('M3_HARNESS_MUST_RUN_AS_NON_ROOT')
