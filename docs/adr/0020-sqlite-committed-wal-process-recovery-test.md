@@ -1,6 +1,6 @@
 # ADR-0020: Committed WAL recovery after process termination test
 
-- Status: Proposed for test-only evaluation in PR #40; not OS-crash or power-loss qualification
+- Status: Accepted as a test-only qualification slice; implemented and merged in PR #40. Exact-head engineering CI Run #173 and documentation validation Run #217 passed.
 - Date: 2026-12-28
 
 ## Context
