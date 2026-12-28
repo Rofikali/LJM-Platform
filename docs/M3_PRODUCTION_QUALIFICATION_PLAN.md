@@ -15,14 +15,14 @@ No real family/HOF/staff/financial records, production credentials, live payment
 | Runtime identity | Exact Node, SQLite library/engine, OS/kernel, build flags and lockfile | Reproducible pinned environment; dependency/license/security review | Test runtime only |
 | Atomicity | Fault injection at payment, allocation, receipt and audit write boundaries | All related records commit together or none do | Test adapter only |
 | Concurrency | Independent processes/connections contend on allocations, receipts, obligations, idempotency and migrations | No over-allocation, duplicate receipt, lost update or duplicate outcome | Same-host CI tests only |
-| Lock behavior | Long transactions, busy timeout/retry, lock contention and process termination | Bounded observable failures; safe idempotent retry; no weakened fallback | Production topology unqualified |
+| Lock behavior | Long transactions, busy timeout/retry, lock contention and process termination | Bounded observable failures; safe idempotent retry; no weakened fallback | PR #45 same-host 25 ms busy-timeout fail-closed test passed; production topology unqualified |
 | Crash recovery | Process crash, OS/kernel crash, VM reset and controlled power-loss/storage fault | Integrity and ledger invariants survive representative target conditions | Process termination only: PR #26 uncommitted rollback and PR #40 committed-WAL recovery on CI; OS/power-loss not tested |
 | Filesystem durability | Target filesystem, mount options, sync semantics, device cache and power-loss protection assumptions | Platform supports documented durability requirements; tests confirm behavior | Not qualified |
 | Backup consistency | Snapshot under representative read/write load and transaction boundaries | Consistent artifact; authenticated manifest and checksum verify | Test snapshot only |
 | Restore | Isolated clean restore, schema/integrity checks and independent financial reconciliation | Zero unexplained difference; explicit acceptance before cutover | Production drill absent |
 | Migration | Versioned preflight, dry run, atomic/recoverable migration, rollback and restore rehearsal | IDs, receipts, allocations, policy snapshots and audit history preserved | Test-only v1→v2 |
 | Access and secrets | Least privilege, encryption, key custody, rotation and access audit | No unauthorized host access; no secrets in repo/logs/backups | Design only |
-| Operations | Disk-full, read-only filesystem, corruption, lock and backup failure behavior | Fail closed, alert safely, documented escalation | Not implemented |
+| Operations | Disk-full, read-only filesystem, corruption, lock and backup failure behavior | Fail closed, alert safely, documented escalation | PR #46 SQLite max_page_count and query_only simulations passed; physical ENOSPC, OS read-only mount/permissions, production alerts and escalation remain unqualified |
 | Independent review | Schema, adapter, threat model, deployment and evidence review | No unresolved critical/high findings before go/no-go | Outstanding |
 
 ## 3. Required campaigns
