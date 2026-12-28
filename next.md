@@ -7,7 +7,7 @@ Updated: 2026-12-28
 - **M0 formal closure:** COMPLETE — owner-reported E01–E08 accepted offline; Committee decision LJM-RES-2026-12-26, effective 2026-12-27.
 - **M1:** COMPLETE — PR #17 merged; exact-head CI and documentation validation passed.
 - **M2 identity architecture:** BASELINE MERGED — PR #18, merge commit 82f35b19a3ec1a74e0b6abb4db0a763f168a1978. Exact-head CI Run #101 and documentation validation Run #145 passed; post-merge main CI Run #102 and docs validation Run #146 passed.
-- **M3:** Runtime/domain contracts and test-only SQLite qualification slices are merged through PR #50. PR #40 committed-WAL process recovery passed exact-head CI #173/docs #217 and post-merge main CI #174/docs #218. PR #43–#44 added synthetic integer-paise control-total and cross-record reconciliation tests; PR #45 added fail-closed lock-timeout coverage; PR #46 added SQLite page-quota and query-only write-failure simulations. PR #48 added the filesystem fault runbook. PR #49 added Linux/non-root OS directory-permission-denial coverage; exact-head CI #193/docs #230 and post-merge main CI #194/docs #231 passed. PR #50 corrected the evidence checkpoint; exact-head CI #195/docs #232 and post-merge main CI #196/docs #233 passed. A path-confined harness and manual-only ext4 loopback workflow are now prepared on the active M3 branch, but have not been independently reviewed or dispatched. Physical ENOSPC and read-only-mount results therefore remain NOT RUN. No production filesystem, host/power-loss durability, production backup/restore or production persistence is qualified.
+- **M3:** Runtime/domain contracts and test-only SQLite qualification slices are merged through PR #52. PR #40 committed-WAL process recovery passed exact-head CI #173/docs #217 and post-merge main CI #174/docs #218. PR #43–#44 added synthetic integer-paise control-total and cross-record reconciliation tests; PR #45 added fail-closed lock-timeout coverage; PR #46 added SQLite page-quota and query-only write-failure simulations. PR #48 added the filesystem fault runbook. PR #49 added Linux/non-root OS directory-permission-denial coverage; exact-head CI #193/docs #230 and post-merge main CI #194/docs #231 passed. PR #50 corrected the evidence checkpoint; exact-head CI #195/docs #232 and post-merge main CI #196/docs #233 passed. PR #51 merged the path-confined harness and manual-only ext4 loopback workflow; PR #52 added fsync-backed ENOSPC observation. The workflow has not been independently reviewed or dispatched. Physical ENOSPC and read-only-mount results therefore remain NOT RUN. No production filesystem, host/power-loss durability, production backup/restore or production persistence is qualified.
 - **Production:** NOT AUTHORIZED. No real HOF/family data, staff login, live payments, production deployment, deletion, contact masking or backup expiry.
 
 ## M0 evidence — redacted owner-reported status
@@ -102,6 +102,13 @@ PR #16 remains closed without merge; its source branch is retained for traceabil
 - Exact-head engineering CI #193 and documentation validation #230 passed. Post-merge engineering CI #194 and documentation validation #231 passed.
 - The Linux/non-root test denies write access to the disposable SQLite test directory, requires the adapter operation to fail, restores permissions, then verifies unchanged synthetic row counts, integer-paise control totals, SQLite integrity and foreign keys.
 - This is a real directory permission-denial test on the CI runner, not a read-only mount or physical ENOSPC test. Windows and root execution skip this case. The separate loopback filesystem campaign remains NOT RUN.
+
+## M3 filesystem harness checkpoint — PRs #51–#52 merged
+
+- PR #51 merged as `6b93f8fc403f7c84626f24fe8bdd90867a692ea0`; added a disposable ext4 loopback harness and manual-only workflow with path/mount guards and bounded cleanup.
+- PR #52 merged as `89e2147229ed6c0c2498a01c6945e103c2010b5a`; filler writes are fsync-backed so delayed-allocation/metadata ENOSPC is observed during the filler phase, not misclassified as a later database failure.
+- Exact-head CI #204/docs #240 passed. Post-merge CI #205/docs #241 were still running at the time this checkpoint was authored.
+- Independent review is still required before dispatch. Physical ENOSPC and read-only-mount campaign results remain NOT RUN.
 
 ## M3 evidence checkpoint — PR #50 merged
 
