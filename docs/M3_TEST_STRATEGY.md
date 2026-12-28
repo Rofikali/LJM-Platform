@@ -77,6 +77,13 @@ The initial suite validates strict family/HOF, contribution policy, monthly obli
 - The expected synthetic control totals are ₹250.00 received, ₹200.00 allocated, ₹50.00 unallocated credit, ₹200.00 obligations and ₹0.00 remaining due.
 - This is a test-only database query, not a production reconciliation service or independent CA reconciliation.
 
+## SQLite write-failure qualification in PR #45 and PR #46
+
+- PR #45 holds a write transaction from an independent SQLite connection while the test adapter uses a 25 ms busy timeout. The adapter fails at transaction acquisition, the repository callback is not entered, and no partial payment/receipt/audit state is written. Exact-head CI #183 and post-merge main CI #184 passed.
+- PR #46 uses SQLite `PRAGMA max_page_count` on an in-memory test database to force `SQLITE_FULL`-class page-quota exhaustion. The multi-row transaction rolls back and original synthetic control totals remain unchanged. This is not physical disk-full or filesystem ENOSPC testing.
+- PR #46 enables SQLite `PRAGMA query_only` on the test connection, attempts a payment write and verifies read-only rejection and unchanged synthetic control totals. This is not OS file permissions or a read-only mount test.
+- PR #46 exact-head CI #185 and post-merge main CI #186 passed. All controls are confined to the test-only adapter; no production failover or fallback is implemented.
+
 ## Committed WAL recovery qualification in PR #40
 
 - A child process opens the synthetic SQLite file, commits one synthetic payment while WAL mode is active, and deliberately keeps its connection open.
