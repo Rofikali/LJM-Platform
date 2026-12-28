@@ -243,6 +243,127 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
     })
   })
 
+  it('produces reconciled integer-paise control totals across payments, allocations, credit and obligations', async () => {
+    await withTemporaryStore(async (store, path) => {
+      const secondObligation = {
+        ...syntheticObligation,
+        id: 'OBLIGATION_SYNTH_002',
+        month: 2,
+        createdAt: '2026-02-01T00:00:00.000Z'
+      }
+      const secondPayment = {
+        ...syntheticPayment,
+        id: 'PAYMENT_SYNTH_002',
+        amountPaise: 15_000,
+        receivedAt: '2026-02-02T10:00:00.000Z',
+        recordedAt: '2026-02-02T10:01:00.000Z',
+        idempotencyKey: 'IDEMPOTENCY-SYNTH-002',
+        requestHash: 'sha256:synth-payment-002',
+        allocations: [{ obligationId: 'OBLIGATION_SYNTH_002', amountPaise: 10_000 }],
+        unallocatedCreditPaise: 5_000
+      }
+      const secondReceipt = {
+        ...syntheticReceipt,
+        id: 'RECEIPT_SYNTH_002',
+        receiptNumber: 'LJM-SYNTH-2026-0002',
+        paymentId: 'PAYMENT_SYNTH_002',
+        issuedAt: '2026-02-02T10:02:00.000Z'
+      }
+      const secondAudit = {
+        ...syntheticAuditEvent,
+        id: 'AUDIT_SYNTH_002',
+        targetId: 'PAYMENT_SYNTH_002',
+        occurredAt: '2026-02-02T10:01:00.000Z',
+        correlationId: 'CORRELATION-SYNTH-002'
+      }
+
+      await store.runInTransaction(async (repositories) => {
+        await seedBase(repositories)
+        await repositories.obligations.create(secondObligation)
+        await repositories.payments.createOrReplay(syntheticPayment)
+        await repositories.payments.createOrReplay(secondPayment)
+        await repositories.receipts.create(syntheticReceipt)
+        await repositories.receipts.create(secondReceipt)
+        await repositories.auditEvents.append(syntheticAuditEvent)
+        await repositories.auditEvents.append(secondAudit)
+      })
+      store.close()
+
+      const database = new DatabaseSync(path, { enableForeignKeyConstraints: true, defensive: true })
+      try {
+        const totals = database.prepare(`
+          SELECT
+            COALESCE((SELECT SUM(amount_paise) FROM payments), 0) AS payment_total_paise,
+            COALESCE((SELECT SUM(amount_paise) FROM payment_allocations), 0) AS allocated_total_paise,
+            COALESCE((SELECT SUM(CAST(json_extract(payload, '$.unallocatedCreditPaise') AS INTEGER)) FROM payments), 0) AS unallocated_credit_total_paise,
+            COALESCE((SELECT SUM(expected_amount_paise) FROM obligations), 0) AS obligation_total_paise,
+            COALESCE((SELECT SUM(o.expected_amount_paise - COALESCE((
+              SELECT SUM(a.amount_paise) FROM payment_allocations a WHERE a.obligation_id = o.obligation_id
+            ), 0)) FROM obligations o), 0) AS outstanding_due_total_paise
+        `).get() as {
+          payment_total_paise: number
+          allocated_total_paise: number
+          unallocated_credit_total_paise: number
+          obligation_total_paise: number
+          outstanding_due_total_paise: number
+        }
+        expect(totals).toEqual({
+          payment_total_paise: 25_000,
+          allocated_total_paise: 20_000,
+          unallocated_credit_total_paise: 5_000,
+          obligation_total_paise: 20_000,
+          outstanding_due_total_paise: 0
+        })
+
+        const paymentVariances = database.prepare(`
+          SELECT COUNT(*) AS total FROM payments p
+          WHERE p.amount_paise <> COALESCE((
+            SELECT SUM(a.amount_paise) FROM payment_allocations a WHERE a.payment_id = p.payment_id
+          ), 0) + CAST(json_extract(p.payload, '$.unallocatedCreditPaise') AS INTEGER)
+        `).get() as { total: number }
+        const overallocatedObligations = database.prepare(`
+          SELECT COUNT(*) AS total FROM obligations o
+          WHERE COALESCE((
+            SELECT SUM(a.amount_paise) FROM payment_allocations a WHERE a.obligation_id = o.obligation_id
+          ), 0) > o.expected_amount_paise
+        `).get() as { total: number }
+        const scopeViolations = database.prepare(`
+          SELECT COUNT(*) AS total
+          FROM payment_allocations a
+          JOIN payments p ON p.payment_id = a.payment_id
+          JOIN obligations o ON o.obligation_id = a.obligation_id
+          WHERE p.resource_scope <> o.resource_scope OR p.family_id <> o.family_id
+        `).get() as { total: number }
+        const unlinkedReceipts = database.prepare(`
+          SELECT COUNT(*) AS total FROM receipts r
+          LEFT JOIN payments p ON p.payment_id = r.payment_id AND p.resource_scope = r.resource_scope
+          WHERE p.payment_id IS NULL
+        `).get() as { total: number }
+        const paymentsWithoutAudit = database.prepare(`
+          SELECT COUNT(*) AS total FROM payments p
+          WHERE NOT EXISTS (
+            SELECT 1 FROM audit_events e
+            WHERE e.target_type = 'PAYMENT' AND e.target_id = p.payment_id AND e.resource_scope = p.resource_scope
+          )
+        `).get() as { total: number }
+        const receipts = database.prepare('SELECT COUNT(*) AS total FROM receipts').get() as { total: number }
+        const auditEvents = database.prepare('SELECT COUNT(*) AS total FROM audit_events').get() as { total: number }
+
+        expect(paymentVariances.total).toBe(0)
+        expect(overallocatedObligations.total).toBe(0)
+        expect(scopeViolations.total).toBe(0)
+        expect(unlinkedReceipts.total).toBe(0)
+        expect(paymentsWithoutAudit.total).toBe(0)
+        expect(receipts.total).toBe(2)
+        expect(auditEvents.total).toBe(2)
+        expect(database.prepare('PRAGMA integrity_check').get()).toMatchObject({ integrity_check: 'ok' })
+        expect(database.prepare('PRAGMA foreign_key_check').all()).toHaveLength(0)
+      } finally {
+        database.close()
+      }
+    })
+  })
+
   it('rolls back payment, receipt and audit rows atomically after injected failure', async () => {
     await withTemporaryStore(async (store) => {
       await store.runInTransaction(async (repositories) => {
