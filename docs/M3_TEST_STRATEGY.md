@@ -124,3 +124,8 @@ A future production persistence decision must attach exact-head CI, cross-proces
 The SQLite `max_page_count` test is a database page-quota simulation, and `PRAGMA query_only` is a connection-level read-only simulation. Neither exercises OS filesystem ENOSPC, read-only mounts or filesystem permissions.
 
 A separate campaign is specified in `docs/M3_FILESYSTEM_FAULT_QUALIFICATION_RUNBOOK.md`. It requires a dedicated synthetic integration harness and a disposable Linux loopback filesystem. The harness must prove fail-closed transaction behavior and unchanged integer-paise control totals after each fault. The campaign has not run; no physical filesystem reliability claim is made. CI remains limited to the existing SQLite-level simulations until a safe, reproducible harness and isolated environment are available.
+
+
+### OS directory-permission denial (automated CI test)
+
+A Linux-only, non-root test denies write access to the disposable SQLite test directory after seeding synthetic baseline records. It attempts the normal adapter write, requires an observable OS/SQLite read-only or permission failure, restores test-directory permissions, reopens the database and verifies unchanged row counts, integer-paise financial control totals, SQLite integrity and foreign keys. This is an OS filesystem permission test, not a read-only mount test. It is skipped on Windows and when the test process is root because root can bypass ordinary mode-bit denial. Passing CI does not qualify physical ENOSPC, mount semantics, target-host storage or production durability.

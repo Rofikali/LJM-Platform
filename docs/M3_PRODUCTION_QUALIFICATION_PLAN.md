@@ -84,3 +84,8 @@ Required evidence for each independent case:
 Acceptance: the adapter fails closed, no fallback database or in-memory success path is used, all related writes roll back, the failure is observable without PII/secrets, and the database remains recoverable where the underlying filesystem semantics permit it. Any filesystem-level behavior that cannot be reliably reproduced must remain explicitly unqualified.
 
 **Status: NOT RUN.** The runbook is preparatory documentation only. A dedicated harness, controlled disposable environment, execution evidence and independent review are still required. Do not infer physical ENOSPC/read-only/permission evidence from PR #45 or #46.
+
+
+### Q6-F4 — OS directory-permission denial (automated CI slice)
+
+A Linux/non-root unit-integration test now exercises a real OS directory write-permission denial against the test-only SQLite adapter. It restores permissions before reopening the database and checks unchanged synthetic row counts, financial control totals, integrity and foreign keys. The test is skipped on Windows and root execution. This is evidence for the exact CI runner's directory-permission behavior only; it is not evidence for a read-only mount, physical ENOSPC, production filesystem or target-host durability. The separate disposable loopback campaign remains required.

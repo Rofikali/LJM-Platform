@@ -1,7 +1,7 @@
 import { fork } from 'node:child_process'
 import type { ForkOptions } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { chmodSync, copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import process from 'node:process'
@@ -1245,4 +1245,60 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
       await expect(transaction.families.listByScope('org:ljm', 1)).rejects.toThrow('TRANSACTION_CLOSED')
     })
   })
+
+  it.skipIf(process.platform === 'win32' || process.getuid?.() === 0)('fails closed when OS directory permissions deny SQLite WAL writes', async () => {
+    const directory = mkdtempSync(join(tmpdir(), 'ljm-sqlite-permission-denial-'))
+    const path = join(directory, 'ljm-test.sqlite')
+    const store = new SqliteTransactionalStore(path)
+    let deniedStore: SqliteTransactionalStore | undefined
+
+    try {
+      await store.runInTransaction(repositories => seedBase(repositories))
+      const baselineCounts = store.countsForTests()
+      const baselineTotals = store.financialControlTotalsForTests('org:ljm')
+      store.close()
+
+      // The test runner must be unprivileged; chmod cannot constrain root.
+      chmodSync(directory, 0o500)
+      let writeError: unknown
+      try {
+        deniedStore = new SqliteTransactionalStore(path, 25)
+        await deniedStore.runInTransaction(repositories =>
+          repositories.payments.createOrReplay(syntheticPayment)
+        )
+      } catch (error) {
+        writeError = error
+      } finally {
+        deniedStore?.close()
+      }
+
+      expect(writeError).toBeInstanceOf(Error)
+      expect((writeError as Error).message).toMatch(/readonly|read-only|permission|unable to open database/i)
+      chmodSync(directory, 0o700)
+
+      const recovered = new SqliteTransactionalStore(path, 25)
+      try {
+        expect(recovered.countsForTests()).toEqual(baselineCounts)
+        expect(recovered.financialControlTotalsForTests('org:ljm')).toEqual(baselineTotals)
+
+        const verification = new DatabaseSync(path, {
+          enableForeignKeyConstraints: true,
+          defensive: true
+        })
+        try {
+          expect(verification.prepare('PRAGMA integrity_check').get()).toMatchObject({ integrity_check: 'ok' })
+          expect(verification.prepare('PRAGMA foreign_key_check').all()).toHaveLength(0)
+        } finally {
+          verification.close()
+        }
+      } finally {
+        recovered.close()
+      }
+    } finally {
+      chmodSync(directory, 0o700)
+      store.close()
+      rmSync(directory, { recursive: true, force: true })
+    }
+  }, 20_000)
+
 })
