@@ -134,6 +134,14 @@ A Linux-only, non-root test denies write access to the disposable SQLite test di
 ## OS directory-permission denial qualification in PR #49
 
 - PR #49 merged as `fc670b2e87d45c30f1f98ccbad14fbf5f1203e6c`.
-- Exact-head engineering CI #193 and documentation validation #230 passed. Post-merge documentation validation #231 passed; post-merge engineering CI #194 was still running at this checkpoint.
+- Exact-head engineering CI #193 and documentation validation #230 passed. Post-merge engineering CI #194 and documentation validation #231 passed.
 - The Linux/non-root integration test removes write permission from its disposable SQLite test directory, requires an observable adapter write failure, restores permissions, reopens the database, and verifies unchanged synthetic row counts, integer-paise financial control totals, `integrity_check = ok` and no foreign-key violations.
 - The test is skipped on Windows and root execution. It demonstrates directory permission denial on the CI runner only; it does not qualify read-only mounts, physical ENOSPC, production filesystems or target-host durability. The disposable loopback campaign remains NOT RUN.
+
+
+## Disposable filesystem fault harness — prepared, not executed
+
+- Added `scripts/m3-filesystem-fault-harness.ts` with explicit campaign ID/root inputs, non-root enforcement, exact ext4 mount validation, campaign-marker validation and a fixed database path confined to that mount.
+- Added manual-only `.github/workflows/m3-filesystem-fault-qualification.yml` to create a disposable 128 MiB ext4 loopback image and exercise baseline, physical ENOSPC, read-only remount, directory permission denial and post-fault reopen/control-total/integrity checks.
+- The workflow has not been dispatched. Independent review of path confinement, fault semantics and exact-resource cleanup is required before execution. No physical ENOSPC or read-only-mount result is claimed.
+- The harness is for the test-only SQLite adapter and synthetic fixtures only. It does not qualify production storage, target-host durability, power-loss behavior or disaster recovery.
