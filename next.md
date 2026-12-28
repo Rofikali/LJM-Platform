@@ -7,7 +7,7 @@ Updated: 2026-12-28
 - **M0 formal closure:** COMPLETE — owner-reported E01–E08 accepted offline; Committee decision LJM-RES-2026-12-26, effective 2026-12-27.
 - **M1:** COMPLETE — PR #17 merged; exact-head CI and documentation validation passed.
 - **M2 identity architecture:** BASELINE MERGED — PR #18, merge commit 82f35b19a3ec1a74e0b6abb4db0a763f168a1978. Exact-head CI Run #101 and documentation validation Run #145 passed; post-merge main CI Run #102 and docs validation Run #146 passed.
-- **M3:** Runtime/domain contracts and test-only SQLite qualification slices are merged through PR #46. PR #40 committed-WAL process recovery passed exact-head CI #173/docs #217 and post-merge main CI #174/docs #218. PR #43–#44 added synthetic integer-paise control-total and cross-record reconciliation tests; PR #45 added fail-closed lock-timeout coverage; PR #46 added SQLite page-quota and query-only write-failure simulations. Exact-head and post-merge CI passed for all four PRs; PR #44 documentation validation passed. These tests are limited to the pinned Node/SQLite test adapter and CI environment. They do not qualify physical disk-full, OS read-only filesystems, host/power-loss recovery, target-filesystem durability, production backup/restore or production persistence. Independent review and production approval remain outstanding.
+- **M3:** Runtime/domain contracts and test-only SQLite qualification slices are merged through PR #49. PR #40 committed-WAL process recovery passed exact-head CI #173/docs #217 and post-merge main CI #174/docs #218. PR #43–#44 added synthetic integer-paise control-total and cross-record reconciliation tests; PR #45 added fail-closed lock-timeout coverage; PR #46 added SQLite page-quota and query-only write-failure simulations. PR #48 added the physical-filesystem fault qualification runbook (preparatory only). PR #49 added a Linux/non-root OS directory-permission-denial test with fail-closed write, reopen, unchanged synthetic row counts and integer-paise control totals, SQLite integrity and foreign-key checks. PR #49 exact-head engineering CI #193 and documentation validation #230 passed; post-merge documentation validation #231 passed, while post-merge engineering CI #194 is pending at this checkpoint. These tests are limited to the pinned Node/SQLite test adapter and CI environment. They do not qualify physical disk-full, OS read-only mounts, host/power-loss recovery, target-filesystem durability, production backup/restore or production persistence. Independent review and production approval remain outstanding.
 - **Production:** NOT AUTHORIZED. No real HOF/family data, staff login, live payments, production deployment, deletion, contact masking or backup expiry.
 
 ## M0 evidence — redacted owner-reported status
@@ -96,8 +96,9 @@ PR #16 remains closed without merge; its source branch is retained for traceabil
 
 
 
-## M3 OS permission-denial test added — pending CI
+## M3 OS permission-denial test — PR #49 merged; post-merge CI checkpoint
 
-- Added a Linux/non-root integration test that denies write access to the disposable SQLite test directory, requires the adapter operation to fail, then restores permissions and verifies unchanged synthetic row counts, integer-paise control totals, SQLite integrity and foreign keys.
-- This is a real directory permission-denial test on the CI runner, not a read-only mount or physical ENOSPC test. Windows and root execution skip this case.
-- Exact-head lint/typecheck/unit/E2E/build and docs validation must pass before merge. The separate loopback filesystem campaign remains NOT RUN.
+- PR #49 merged as `fc670b2e87d45c30f1f98ccbad14fbf5f1203e6c`.
+- Exact-head engineering CI #193 and documentation validation #230 passed. Post-merge documentation validation #231 passed; post-merge engineering CI #194 was still running when this checkpoint was recorded.
+- The Linux/non-root test denies write access to the disposable SQLite test directory, requires the adapter operation to fail, restores permissions, then verifies unchanged synthetic row counts, integer-paise control totals, SQLite integrity and foreign keys.
+- This is a real directory permission-denial test on the CI runner, not a read-only mount or physical ENOSPC test. Windows and root execution skip this case. The separate loopback filesystem campaign remains NOT RUN.
