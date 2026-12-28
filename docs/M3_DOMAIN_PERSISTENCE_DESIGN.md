@@ -1,6 +1,6 @@
 # M3 — Domain contracts and persistence boundary
 
-**Status:** Design baseline merged through PR #19; runtime schemas and repository ports merged through PR #21; test-only Node SQLite adapter and qualification slices merged through PRs #22–#26. Exact-head and post-merge CI/docs checks passed. PR #30 merged a test-only schema v1-to-v2 migration and SQL resource-scope guards; exact-head CI #146/docs #190 and post-merge main CI #148/docs #192 passed. PR #29 merged separate-process write contention/allocation serialization; exact-head CI #152/docs #196 and post-merge main CI #154/docs #198 passed. No production database, production records or live write path is implemented. All fixtures remain synthetic.
+**Status:** Design baseline merged through PR #19; runtime schemas and repository ports merged through PR #21; test-only Node SQLite adapter and qualification slices merged through PRs #22–#26, #29, #30 and #34. PR #30's test-only schema v1-to-v2 migration and SQL resource-scope guards passed exact-head CI #146/docs #190 and post-merge main CI #148/docs #192. PR #29's separate-process write contention/allocation serialization passed exact-head CI #152/docs #196 and post-merge main CI #154/docs #198. PR #34's concurrent fresh-schema bootstrap and migration re-checks passed exact-head CI #158/docs #202 and post-merge docs #203; post-merge main CI #159 was pending at the 2026-12-28 checkpoint. No production database, production records or live write path is implemented. All fixtures remain synthetic.
 
 ## Scope and non-goals
 
@@ -68,6 +68,7 @@ No process-local mutex is considered a multi-instance concurrency control.
 - [x] Storage decision criteria and migration/restore controls documented.
 - [x] Typed runtime schemas and repository contract tests implemented against the test-only in-memory reference adapter.
 - [x] Test-only file-backed SQLite adapter with reopen, transaction rollback, uniqueness, idempotency, allocation and append-only trigger tests.
+- [x] Test-only separate-process allocation contention and schema migration qualification, including concurrent fresh-file bootstrap and concurrent v1-to-v2 migration re-checks (PRs #29, #30 and #34).
 - [ ] Production persistence qualification: worker isolation, cross-process concurrency, backup/restore, crash recovery, migrations and independent review.
 - [ ] Independent review of schema, access boundary and financial invariants.
 - [ ] Explicit owner/Committee approval before production data or live operations.
