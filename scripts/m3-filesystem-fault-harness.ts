@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process'
 import {
   closeSync,
   existsSync,
+  fsyncSync,
   lstatSync,
   openSync,
   readFileSync,
@@ -179,20 +180,29 @@ function exhaustAvailableSpace(): number {
   let observedEnospc = false
   try {
     while (bytesWritten < 512 * 1024 * 1024) {
+      let offset = 0
       try {
-        let offset = 0
         while (offset < chunk.length) {
           const written = writeSync(descriptor, chunk, offset, chunk.length - offset)
           if (written <= 0) throw new Error('M3_ENOSPC_FILLER_SHORT_WRITE')
           offset += written
         }
-        bytesWritten += chunk.length
       } catch (error) {
-        if ((error as NodeJS.ErrnoException).code === 'ENOSPC') {
-          observedEnospc = true
-          break
-        }
-        throw error
+        if ((error as NodeJS.ErrnoException).code !== 'ENOSPC') throw error
+        bytesWritten += offset
+        observedEnospc = true
+        break
+      }
+
+      bytesWritten += offset
+      // Force delayed-allocation and metadata errors to surface before declaring
+      // that the disposable filesystem has physically reached ENOSPC.
+      try {
+        fsyncSync(descriptor)
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== 'ENOSPC') throw error
+        observedEnospc = true
+        break
       }
     }
   } finally {

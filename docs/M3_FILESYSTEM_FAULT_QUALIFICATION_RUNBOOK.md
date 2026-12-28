@@ -36,7 +36,7 @@ Initialize the synthetic database on the disposable mount, seed fixtures and run
 
 ### F2 — Physical ENOSPC
 
-On the disposable filesystem only, the harness writes a separately named filler file in bounded 1 MiB chunks and stops on the first OS `ENOSPC` or at a 512 MiB hard cap. It then attempts a synthetic payment, allocation, receipt and audit transaction. The filler is removed before database close/reopen so recovery checks have free space. The harness requires a physical filesystem/SQLite full-disk error, unchanged counts and financial totals, and passing integrity/foreign-key checks. Distinguish this from SQLite page-quota exhaustion.
+On the disposable filesystem only, the harness writes a separately named filler file in bounded 1 MiB chunks, calls `fsync` after each complete chunk so delayed-allocation/metadata failures surface during the filler phase, and stops on the first OS `ENOSPC` from either write or flush or at a 512 MiB hard cap. It then attempts a synthetic payment, allocation, receipt and audit transaction. The filler is removed before database close/reopen so recovery checks have free space. The harness requires a physical filesystem/SQLite full-disk error, unchanged counts and financial totals, and passing integrity/foreign-key checks. Distinguish this from SQLite page-quota exhaustion.
 
 ### F3 — Read-only mount
 
