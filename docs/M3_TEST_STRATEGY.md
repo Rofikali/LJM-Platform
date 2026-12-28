@@ -118,3 +118,9 @@ The initial suite validates strict family/HOF, contribution policy, monthly obli
 ## Acceptance evidence
 
 A future production persistence decision must attach exact-head CI, cross-process concurrency and worker-isolation evidence, migration dry-run, backup/restore rehearsal, reconciliation report, crash-recovery evidence and independent review findings. Passing unit tests alone is insufficient for production qualification.
+
+## Physical filesystem fault qualification — planned, not executed
+
+The SQLite `max_page_count` test is a database page-quota simulation, and `PRAGMA query_only` is a connection-level read-only simulation. Neither exercises OS filesystem ENOSPC, read-only mounts or filesystem permissions.
+
+A separate campaign is specified in `docs/M3_FILESYSTEM_FAULT_QUALIFICATION_RUNBOOK.md`. It requires a dedicated synthetic integration harness and a disposable Linux loopback filesystem. The harness must prove fail-closed transaction behavior and unchanged integer-paise control totals after each fault. The campaign has not run; no physical filesystem reliability claim is made. CI remains limited to the existing SQLite-level simulations until a safe, reproducible harness and isolated environment are available.
