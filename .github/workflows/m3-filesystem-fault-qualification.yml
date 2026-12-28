@@ -1,0 +1,133 @@
+name: M3 disposable filesystem fault qualification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: m3-filesystem-fault-qualification
+  cancel-in-progress: false
+
+jobs:
+  qualify:
+    name: Disposable ext4 ENOSPC, read-only mount and permission faults
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .nvmrc
+
+      - name: Activate pinned pnpm and install frozen dependencies
+        run: |
+          npm install --global pnpm@9.12.0
+          pnpm --version
+          pnpm install --frozen-lockfile
+
+      - name: Qualify on a disposable loopback ext4 filesystem
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          for command in truncate mkfs.ext4 mount findmnt mountpoint losetup; do
+            command -v "$command" >/dev/null || {
+              echo "Required loopback filesystem utility is missing: $command" >&2
+              exit 1
+            }
+          done
+
+          WORKDIR="$(mktemp -d /tmp/ljm-m3-fs.XXXXXX)"
+          IMAGE="$WORKDIR/campaign.img"
+          MOUNT="$WORKDIR/mount"
+          CAMPAIGN_ID="ljm-m3-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          mkdir -m 0700 "$MOUNT"
+          MOUNTED=0
+
+          cleanup() {
+            set +e
+            chmod 0700 "$MOUNT" 2>/dev/null
+            if [ "$MOUNTED" -eq 1 ]; then
+              CURRENT_TARGET="$(findmnt -n -o TARGET --mountpoint "$MOUNT" 2>/dev/null)"
+              CURRENT_SOURCE="$(findmnt -n -o SOURCE --mountpoint "$MOUNT" 2>/dev/null)"
+              if [ "$CURRENT_TARGET" = "$MOUNT" ] && [[ "$CURRENT_SOURCE" = /dev/loop* ]]; then
+                sudo umount "$MOUNT" || {
+                  echo "Cleanup stopped: the exact campaign mount could not be unmounted. Retaining $WORKDIR." >&2
+                  return 1
+                }
+              else
+                echo "Cleanup stopped: mount identity no longer matches the campaign. Retaining $WORKDIR." >&2
+                return 1
+              fi
+            fi
+            if [[ "$WORKDIR" == /tmp/ljm-m3-fs.* ]] && [ "$(dirname "$WORKDIR")" = /tmp ]; then
+              rm -rf -- "$WORKDIR"
+            else
+              echo "Cleanup stopped: campaign directory failed its exact-path guard." >&2
+              return 1
+            fi
+          }
+          trap cleanup EXIT
+
+          truncate -s 128M "$IMAGE"
+          mkfs.ext4 -F -m 0 "$IMAGE"
+          sudo mount -o loop "$IMAGE" "$MOUNT"
+          MOUNTED=1
+
+          TARGET="$(findmnt -n -o TARGET --mountpoint "$MOUNT")"
+          SOURCE="$(findmnt -n -o SOURCE --mountpoint "$MOUNT")"
+          FSTYPE="$(findmnt -n -o FSTYPE --mountpoint "$MOUNT")"
+          if [ "$TARGET" != "$MOUNT" ] || [[ "$SOURCE" != /dev/loop* ]] || [ "$FSTYPE" != ext4 ]; then
+            echo "Campaign mount identity verification failed; refusing to run." >&2
+            exit 1
+          fi
+
+          sudo chown "$(id -u):$(id -g)" "$MOUNT"
+          printf '{"campaignId":"%s"}\n' "$CAMPAIGN_ID" > "$MOUNT/.ljm-m3-campaign.json"
+          chmod 0600 "$MOUNT/.ljm-m3-campaign.json"
+
+          export LJM_M3_CAMPAIGN_ID="$CAMPAIGN_ID"
+          export LJM_M3_CAMPAIGN_ROOT="$MOUNT"
+
+          echo "### Baseline"
+          pnpm exec tsx scripts/m3-filesystem-fault-harness.ts baseline
+
+          echo "### Physical filesystem ENOSPC"
+          pnpm exec tsx scripts/m3-filesystem-fault-harness.ts enospc
+
+          echo "### Read-only mount"
+          sudo mount -o remount,ro "$MOUNT"
+          pnpm exec tsx scripts/m3-filesystem-fault-harness.ts readonly-attempt
+          sudo mount -o remount,rw "$MOUNT"
+          pnpm exec tsx scripts/m3-filesystem-fault-harness.ts verify
+
+          echo "### Directory permission denial"
+          chmod 0500 "$MOUNT"
+          if pnpm exec tsx scripts/m3-filesystem-fault-harness.ts permission-attempt; then
+            chmod 0700 "$MOUNT"
+          else
+            chmod 0700 "$MOUNT"
+            exit 1
+          fi
+          pnpm exec tsx scripts/m3-filesystem-fault-harness.ts verify
+
+          {
+            echo "## M3 disposable filesystem fault qualification"
+            echo
+            echo "- Commit: `$GITHUB_SHA`"
+            echo "- Runner: `ubuntu-24.04`"
+            echo "- Kernel: `$(uname -sr)`"
+            echo "- Node: `$(node --version)`"
+            echo "- SQLite: `$(node -p 'process.versions.sqlite ?? "unknown"')`"
+            echo "- Filesystem: `$FSTYPE`"
+            echo "- Mount source: disposable loop device (redacted)"
+            echo "- Scenarios: baseline, physical ENOSPC, read-only mount, directory permission denial"
+            echo "- Scope: synthetic fixtures on a disposable 128 MiB loopback image; no production data or host root filesystem"
+            echo
+            echo "This workflow is manual-only. A passing run is evidence for this runner/kernel/filesystem combination, not production storage or target-host durability qualification."
+          } >> "$GITHUB_STEP_SUMMARY"

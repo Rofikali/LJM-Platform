@@ -7,7 +7,7 @@ Updated: 2026-12-28
 - **M0 formal closure:** COMPLETE — owner-reported E01–E08 accepted offline; Committee decision LJM-RES-2026-12-26, effective 2026-12-27.
 - **M1:** COMPLETE — PR #17 merged; exact-head CI and documentation validation passed.
 - **M2 identity architecture:** BASELINE MERGED — PR #18, merge commit 82f35b19a3ec1a74e0b6abb4db0a763f168a1978. Exact-head CI Run #101 and documentation validation Run #145 passed; post-merge main CI Run #102 and docs validation Run #146 passed.
-- **M3:** Runtime/domain contracts and test-only SQLite qualification slices are merged through PR #49. PR #40 committed-WAL process recovery passed exact-head CI #173/docs #217 and post-merge main CI #174/docs #218. PR #43–#44 added synthetic integer-paise control-total and cross-record reconciliation tests; PR #45 added fail-closed lock-timeout coverage; PR #46 added SQLite page-quota and query-only write-failure simulations. PR #48 added the physical-filesystem fault qualification runbook (preparatory only). PR #49 added a Linux/non-root OS directory-permission-denial test with fail-closed write, reopen, unchanged synthetic row counts and integer-paise control totals, SQLite integrity and foreign-key checks. PR #49 exact-head engineering CI #193 and documentation validation #230 passed; post-merge documentation validation #231 passed, while post-merge engineering CI #194 is pending at this checkpoint. These tests are limited to the pinned Node/SQLite test adapter and CI environment. They do not qualify physical disk-full, OS read-only mounts, host/power-loss recovery, target-filesystem durability, production backup/restore or production persistence. Independent review and production approval remain outstanding.
+- **M3:** Runtime/domain contracts and test-only SQLite qualification slices are merged through PR #50. PR #40 committed-WAL process recovery passed exact-head CI #173/docs #217 and post-merge main CI #174/docs #218. PR #43–#44 added synthetic integer-paise control-total and cross-record reconciliation tests; PR #45 added fail-closed lock-timeout coverage; PR #46 added SQLite page-quota and query-only write-failure simulations. PR #48 added the filesystem fault runbook. PR #49 added Linux/non-root OS directory-permission-denial coverage; exact-head CI #193/docs #230 and post-merge main CI #194/docs #231 passed. PR #50 corrected the evidence checkpoint; exact-head CI #195/docs #232 and post-merge main CI #196/docs #233 passed. A path-confined harness and manual-only ext4 loopback workflow are now prepared on the active M3 branch, but have not been independently reviewed or dispatched. Physical ENOSPC and read-only-mount results therefore remain NOT RUN. No production filesystem, host/power-loss durability, production backup/restore or production persistence is qualified.
 - **Production:** NOT AUTHORIZED. No real HOF/family data, staff login, live payments, production deployment, deletion, contact masking or backup expiry.
 
 ## M0 evidence — redacted owner-reported status
@@ -86,19 +86,25 @@ The public repository contains redacted owner-reported statuses only. Signed opi
 
 PR #16 remains closed without merge; its source branch is retained for traceability. No production deployment is authorized.
 
-## M3 filesystem qualification — runbook prepared; execution remains blocked
+## M3 filesystem qualification — harness prepared; execution gated by independent review
 
-- Added `docs/M3_FILESYSTEM_FAULT_QUALIFICATION_RUNBOOK.md` to define a disposable Linux loopback-filesystem campaign for physical ENOSPC, read-only remount and permission denial.
-- This is a test procedure, not evidence that the campaign has run. No target filesystem, mount, storage device or production topology has been qualified.
-- Before executing the campaign, implement a dedicated synthetic integration harness that points the existing test-only SQLite adapter at a caller-supplied disposable database path and verifies transaction rollback, reopen integrity and unchanged financial control totals after each injected OS-level failure.
-- Execute only in a disposable Linux VM/runner with root access and a dedicated loopback image. Never use the host root filesystem, personal files, production data or a production database. Capture filesystem/mount/kernel details, command exit codes and sanitized output.
-- Do not promote the SQLite adapter or advance to M4 authentication/production persistence based on this documentation-only change. Physical ENOSPC, OS read-only mount, non-root permission-denial and independent review remain open.
+- Added `scripts/m3-filesystem-fault-harness.ts`. It requires an explicit campaign ID and root path, rejects root execution and symlink roots, requires an exact ext4 mount and matching campaign marker, and uses a fixed database path inside that mount.
+- Added manual-only `.github/workflows/m3-filesystem-fault-qualification.yml`. It creates a unique 128 MiB ext4 loopback image under `/tmp/ljm-m3-fs.*`, verifies the loop device/mount identity, runs synthetic baseline/ENOSPC/read-only/permission scenarios as the unprivileged runner, and only unmounts/removes the exact campaign resources after identity checks.
+- The workflow has not been dispatched. A separate reviewer must inspect path confinement, fault semantics and cleanup before it is run. No physical ENOSPC or read-only-mount result is claimed.
+- No host root filesystem, user files, production data, production database or production mount may be used. Capture sanitized environment fingerprints and scenario outcomes only.
+- Do not promote the SQLite adapter or advance to M4 authentication/production persistence based on this harness. Physical filesystem evidence, target-host durability, backup/restore and independent review remain open.
 
 
 
-## M3 OS permission-denial test — PR #49 merged; post-merge CI checkpoint
+## M3 OS permission-denial test — PR #49 merged; post-merge CI passed
 
 - PR #49 merged as `fc670b2e87d45c30f1f98ccbad14fbf5f1203e6c`.
-- Exact-head engineering CI #193 and documentation validation #230 passed. Post-merge documentation validation #231 passed; post-merge engineering CI #194 was still running when this checkpoint was recorded.
+- Exact-head engineering CI #193 and documentation validation #230 passed. Post-merge engineering CI #194 and documentation validation #231 passed.
 - The Linux/non-root test denies write access to the disposable SQLite test directory, requires the adapter operation to fail, restores permissions, then verifies unchanged synthetic row counts, integer-paise control totals, SQLite integrity and foreign keys.
 - This is a real directory permission-denial test on the CI runner, not a read-only mount or physical ENOSPC test. Windows and root execution skip this case. The separate loopback filesystem campaign remains NOT RUN.
+
+## M3 evidence checkpoint — PR #50 merged
+
+- PR #50 merged as `4f46ceeaa36259256e89752e2e2d66f19bd23231`.
+- Exact-head engineering CI #195 and documentation validation #232 passed; post-merge engineering CI #196 and documentation validation #233 passed.
+- Updated the runbook, documentation index and M3 test strategy to record PR #49 OS directory-permission evidence and its limitations.
