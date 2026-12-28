@@ -967,7 +967,7 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
 
   it('reconciles synthetic cash, UPI, allocations, credit and obligation control totals without counting idempotent replay twice', async () => {
     await withTemporaryStore(async (store) => {
-      await store.runInTransaction(async repositories => {
+      await store.runInTransaction(async (repositories) => {
         await seedBase(repositories)
         await repositories.payments.createOrReplay({
           ...syntheticPayment,
