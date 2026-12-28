@@ -49,17 +49,18 @@ Read in order:
 46. M3_TEST_STRATEGY.md
 47. M3_RUNTIME_CONTRACTS.md
 48. M3_SQLITE_CANDIDATE_EVALUATION.md
-49. ROADMAP.md
-50. RELEASE_GATES.md
-51. adr/
-52. adr/0012-in-memory-transaction-contract-test-adapter.md
-53. adr/0013-node-sqlite-test-adapter.md
-54. adr/0014-node-sqlite-test-backup.md
-55. adr/0015-sqlite-worker-termination-recovery-test.md
-56. adr/0016-sqlite-process-termination-recovery-test.md
-57. adr/0017-sqlite-schema-v2-scope-guards.md
-58. adr/0018-sqlite-cross-process-contention-test.md
-59. adr/0019-sqlite-concurrent-startup-migration.md
+49. M3_PRODUCTION_QUALIFICATION_PLAN.md
+50. ROADMAP.md
+51. RELEASE_GATES.md
+52. adr/
+53. adr/0012-in-memory-transaction-contract-test-adapter.md
+54. adr/0013-node-sqlite-test-adapter.md
+55. adr/0014-node-sqlite-test-backup.md
+56. adr/0015-sqlite-worker-termination-recovery-test.md
+57. adr/0016-sqlite-process-termination-recovery-test.md
+58. adr/0017-sqlite-schema-v2-scope-guards.md
+59. adr/0018-sqlite-cross-process-contention-test.md
+60. adr/0019-sqlite-concurrent-startup-migration.md
 
 Status terms: Proposed, Accepted, Implemented, Blocked, Not started. Documentation never implies implementation; implemented claims require code, tests, CI or operational evidence.
 
