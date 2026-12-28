@@ -723,6 +723,29 @@ export class SqliteTransactionalStore implements TransactionManager {
     }
   }
 
+  /** SQLite connection-level read-only simulation for isolated tests only. */
+  setQueryOnlyForTests(enabled: boolean): void {
+    if (this.closed) throw new Error('DATABASE_CLOSED')
+    if (this.pendingTransactions > 0) throw new Error('DATABASE_TRANSACTION_IN_PROGRESS')
+    this.database.exec(`PRAGMA query_only = ${enabled ? 'ON' : 'OFF'}`)
+  }
+
+  /** Current SQLite page count, exposed only to construct bounded quota tests. */
+  pageCountForTests(): number {
+    if (this.closed) throw new Error('DATABASE_CLOSED')
+    if (this.pendingTransactions > 0) throw new Error('DATABASE_TRANSACTION_IN_PROGRESS')
+    return queryOne<{ page_count: number }>(this.database, 'PRAGMA page_count')?.page_count ?? 0
+  }
+
+  /** Apply a SQLite page quota to this test connection; this is not OS disk exhaustion. */
+  setMaxPageCountForTests(maxPageCount: number): number {
+    if (this.closed) throw new Error('DATABASE_CLOSED')
+    if (this.pendingTransactions > 0) throw new Error('DATABASE_TRANSACTION_IN_PROGRESS')
+    if (!Number.isSafeInteger(maxPageCount) || maxPageCount < 1) throw new RangeError('MAX_PAGE_COUNT_INVALID')
+    this.database.exec(`PRAGMA max_page_count = ${maxPageCount}`)
+    return queryOne<{ max_page_count: number }>(this.database, 'PRAGMA max_page_count')?.max_page_count ?? 0
+  }
+
   /**
    * Test-only financial control totals. This is an independent SQL aggregate
    * over persisted synthetic rows, not an application reporting API.
