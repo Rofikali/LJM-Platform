@@ -72,10 +72,11 @@ The public repository contains redacted owner-reported statuses only. Signed opi
 
 ## Next steps
 
-1. Complete and record the post-merge main CI result for PR #34; investigate and repair any regression before further milestone work.
-2. Continue M3 design-only qualification for production migration/reconciliation, host/power-loss recovery, target-filesystem durability, and backup/restore requirements; do not connect production storage.
-3. Obtain independent application-security review of the M1/M2/M3 boundaries and remediate findings.
-4. Obtain owner/Committee approval before provider selection, production identity, durable persistence or live financial operations.
-5. Keep every production/payment/deletion/masking/backup-expiry flag false.
+1. PR #35 merged after documentation validation and full CI passed; merge commit `834b436898a1580537e4f9c6aee1ed2c691502c4`.
+2. Continue M3 design-only production persistence qualification using `docs/M3_PRODUCTION_QUALIFICATION_PLAN.md`; do not connect production storage or import real data.
+3. Resolve deployment topology, target filesystem, database candidate criteria, RPO/RTO and backup/key-custody ownership through explicit decisions; do not invent operational targets.
+4. Obtain independent application-security review of the M1/M2/M3 boundaries and remediate findings.
+5. Obtain owner/Committee approval before provider selection, production identity, durable persistence or live financial operations.
+6. Keep every production/payment/deletion/masking/backup-expiry flag false.
 
 PR #16 remains closed without merge; its source branch is retained for traceability. No production deployment is authorized.
