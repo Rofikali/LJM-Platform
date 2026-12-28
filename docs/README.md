@@ -62,6 +62,7 @@ Read in order:
 59. adr/0018-sqlite-cross-process-contention-test.md
 60. adr/0019-sqlite-concurrent-startup-migration.md
 61. adr/0020-sqlite-committed-wal-process-recovery-test.md
+62. adr/0021-sqlite-reconciliation-control-totals-test.md
 
 Status terms: Proposed, Accepted, Implemented, Blocked, Not started. Documentation never implies implementation; implemented claims require code, tests, CI or operational evidence.
 
