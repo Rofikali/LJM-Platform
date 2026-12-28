@@ -6,8 +6,8 @@ Status: Required across all milestones.
 Unit: domain calculations, transitions, permissions.
 Integration: repositories, atomicity, API, sessions.
 Security: cross-family isolation, privilege escalation, CSRF, replay, upload abuse, leakage.
-E2E: administrator and family-member journeys.
-Operational: restart, interrupted write, backup/restore, migration, graceful shutdown.
+E2E: anonymous public journeys and authorized staff workflows only; no family/member login, portal or self-registration.
+Operational: restart, interrupted write, backup/restore, migration, graceful shutdown, lock contention, disk-full/read-only behavior and fail-closed recovery. Distinguish process termination from OS crash and power-loss durability; process-kill CI does not prove host/storage durability.
 
 ## Domain cases
 ₹40+₹60 settles ₹100; zero is UNPAID; ₹40 is PARTIAL with ₹60 outstanding; ₹150 is OVERPAID with ₹50 unallocated; reversal reduces net received without deleting original; duplicate family/year/month rejected; obligation generation idempotent; policy change affects only effective period; joining rule follows approved policy; integer paise has no floating drift.
