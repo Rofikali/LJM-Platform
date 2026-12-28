@@ -93,3 +93,11 @@ PR #16 remains closed without merge; its source branch is retained for traceabil
 - Before executing the campaign, implement a dedicated synthetic integration harness that points the existing test-only SQLite adapter at a caller-supplied disposable database path and verifies transaction rollback, reopen integrity and unchanged financial control totals after each injected OS-level failure.
 - Execute only in a disposable Linux VM/runner with root access and a dedicated loopback image. Never use the host root filesystem, personal files, production data or a production database. Capture filesystem/mount/kernel details, command exit codes and sanitized output.
 - Do not promote the SQLite adapter or advance to M4 authentication/production persistence based on this documentation-only change. Physical ENOSPC, OS read-only mount, non-root permission-denial and independent review remain open.
+
+
+
+## M3 OS permission-denial test added — pending CI
+
+- Added a Linux/non-root integration test that denies write access to the disposable SQLite test directory, requires the adapter operation to fail, then restores permissions and verifies unchanged synthetic row counts, integer-paise control totals, SQLite integrity and foreign keys.
+- This is a real directory permission-denial test on the CI runner, not a read-only mount or physical ENOSPC test. Windows and root execution skip this case.
+- Exact-head lint/typecheck/unit/E2E/build and docs validation must pass before merge. The separate loopback filesystem campaign remains NOT RUN.
