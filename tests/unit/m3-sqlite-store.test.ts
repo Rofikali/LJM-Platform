@@ -965,6 +965,62 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
     })
   }, 20_000)
 
+  it('reconciles synthetic cash, UPI, allocations, credit and obligation control totals without counting idempotent replay twice', async () => {
+    await withTemporaryStore(async (store) => {
+      await store.runInTransaction(async (repositories) => {
+        await seedBase(repositories)
+        await repositories.payments.createOrReplay({
+          ...syntheticPayment,
+          amountPaise: 8_000,
+          method: 'CASH',
+          allocations: [{ obligationId: syntheticObligation.id, amountPaise: 6_000 }],
+          unallocatedCreditPaise: 2_000
+        })
+      })
+
+      const secondPayment = {
+        ...syntheticPayment,
+        id: 'PAYMENT_SYNTH_002',
+        amountPaise: 4_000,
+        method: 'UPI' as const,
+        idempotencyKey: 'IDEMPOTENCY-SYNTH-002',
+        requestHash: 'sha256:synth-payment-002',
+        allocations: [{ obligationId: syntheticObligation.id, amountPaise: 4_000 }],
+        unallocatedCreditPaise: 0
+      }
+      await store.runInTransaction(repositories => repositories.payments.createOrReplay(secondPayment))
+      const replay = await store.runInTransaction(repositories => repositories.payments.createOrReplay({
+        ...syntheticPayment,
+        amountPaise: 8_000,
+        method: 'CASH',
+        allocations: [{ obligationId: syntheticObligation.id, amountPaise: 6_000 }],
+        unallocatedCreditPaise: 2_000
+      }))
+      expect(replay.outcome).toBe('REPLAYED')
+
+      expect(store.financialControlTotalsForTests('org:ljm')).toEqual({
+        paymentCount: 2,
+        obligationCount: 1,
+        allocationCount: 2,
+        paymentAmountPaise: 12_000,
+        cashReceivedPaise: 8_000,
+        upiReceivedPaise: 4_000,
+        allocatedPaise: 10_000,
+        unallocatedCreditPaise: 2_000,
+        expectedPaise: 10_000,
+        outstandingPaise: 0,
+        overAllocatedPaise: 0,
+        overAllocatedObligationCount: 0
+      })
+      expect(store.financialControlTotalsForTests('org:other')).toMatchObject({
+        paymentCount: 0,
+        obligationCount: 0,
+        paymentAmountPaise: 0,
+        expectedPaise: 0
+      })
+    })
+  })
+
   it('invalidates repository handles after the SQLite transaction closes', async () => {
     await withTemporaryStore(async (store) => {
       const captured: { repositories?: TransactionRepositories } = {}
