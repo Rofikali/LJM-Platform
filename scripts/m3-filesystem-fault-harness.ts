@@ -187,17 +187,22 @@ function exhaustAvailableSpace(): number {
           if (written <= 0) throw new Error('M3_ENOSPC_FILLER_SHORT_WRITE')
           offset += written
         }
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== 'ENOSPC') throw error
         bytesWritten += offset
-        // Force delayed-allocation and metadata errors to surface before declaring
-        // that the disposable filesystem has physically reached ENOSPC.
+        observedEnospc = true
+        break
+      }
+
+      bytesWritten += offset
+      // Force delayed-allocation and metadata errors to surface before declaring
+      // that the disposable filesystem has physically reached ENOSPC.
+      try {
         fsyncSync(descriptor)
       } catch (error) {
-        if ((error as NodeJS.ErrnoException).code === 'ENOSPC') {
-          bytesWritten += offset
-          observedEnospc = true
-          break
-        }
-        throw error
+        if ((error as NodeJS.ErrnoException).code !== 'ENOSPC') throw error
+        observedEnospc = true
+        break
       }
     }
   } finally {
