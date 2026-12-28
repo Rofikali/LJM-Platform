@@ -1,3 +1,4 @@
+import { Buffer } from 'node:buffer'
 import { execFileSync } from 'node:child_process'
 import {
   closeSync,
@@ -27,7 +28,7 @@ const campaignId = process.env.LJM_M3_CAMPAIGN_ID
 const configuredRoot = process.env.LJM_M3_CAMPAIGN_ROOT
 const scenario = process.argv[2]
 
-if (!campaignId || !/^[a-zA-Z0-9-]{1,64}$/.test(campaignId)) {
+if (!campaignId || !/^[a-z0-9-]{1,64}$/i.test(campaignId)) {
   throw new Error('M3_CAMPAIGN_ID_INVALID')
 }
 if (!configuredRoot || !resolve(configuredRoot).startsWith('/tmp/ljm-m3-fs.')) {
@@ -39,13 +40,25 @@ const root = realpathSync(configuredRoot)
 if (root !== resolve(configuredRoot)) throw new Error('M3_CAMPAIGN_ROOT_MUST_NOT_BE_A_SYMLINK')
 
 const mountTarget = execFileSync('findmnt', [
-  '--noheadings', '--output', 'TARGET', '--mountpoint', root
+  '--noheadings',
+  '--output',
+  'TARGET',
+  '--mountpoint',
+  root
 ], { encoding: 'utf8' }).trim()
 const filesystem = execFileSync('findmnt', [
-  '--noheadings', '--output', 'FSTYPE', '--mountpoint', root
+  '--noheadings',
+  '--output',
+  'FSTYPE',
+  '--mountpoint',
+  root
 ], { encoding: 'utf8' }).trim()
 const mountOptions = execFileSync('findmnt', [
-  '--noheadings', '--output', 'OPTIONS', '--mountpoint', root
+  '--noheadings',
+  '--output',
+  'OPTIONS',
+  '--mountpoint',
+  root
 ], { encoding: 'utf8' }).trim().split(',')
 
 if (mountTarget !== root || filesystem !== 'ext4') {
@@ -143,13 +156,13 @@ async function baseline(): Promise<void> {
     store.close()
   }
   verifyDatabase()
-  process.stdout.write(JSON.stringify({ scenario: 'baseline', campaignId, result: 'passed' }) + '\n')
+  process.stdout.write(`${JSON.stringify({ scenario: 'baseline', campaignId, result: 'passed' })}\n`)
 }
 
 function exhaustAvailableSpace(): number {
   if (existsSync(fillerPath)) throw new Error('M3_ENOSPC_FILLER_ALREADY_EXISTS')
   const descriptor = openSync(fillerPath, 'wx', 0o600)
-  const chunk = Buffer.alloc(1024 * 1024, 0x5a)
+  const chunk = Buffer.alloc(1024 * 1024, 0x5A)
   let bytesWritten = 0
   let observedEnospc = false
   try {
@@ -208,14 +221,14 @@ async function enospcAttempt(): Promise<void> {
     store.close()
   }
   verifyDatabase()
-  process.stdout.write(JSON.stringify({
+  process.stdout.write(`${JSON.stringify({
     scenario: 'physical-enospc',
     campaignId,
     result: 'passed',
     callbackEntered,
     failureClass: 'ENOSPC',
     fillerBytes
-  }) + '\n')
+  })}\n`)
 }
 
 async function deniedWriteAttempt(mode: 'readonly' | 'permission'): Promise<void> {
@@ -248,7 +261,7 @@ async function deniedWriteAttempt(mode: 'readonly' | 'permission'): Promise<void
   if (!/readonly|read-only|permission|unable to open database|disk i\/o|attempt to write a readonly database/i.test(message)) {
     throw new Error(`M3_UNEXPECTED_${mode.toUpperCase()}_FAILURE_CLASS:${message}`)
   }
-  process.stdout.write(JSON.stringify({
+  process.stdout.write(`${JSON.stringify({
     scenario: mode === 'readonly' ? 'read-only-mount' : 'directory-permission-denial',
     campaignId,
     result: 'write-rejected',
@@ -265,7 +278,7 @@ async function main(): Promise<void> {
   if (scenario === 'verify') {
     requireMountMode('rw')
     verifyDatabase()
-    process.stdout.write(JSON.stringify({ scenario: 'post-fault-reopen', campaignId, result: 'passed' }) + '\n')
+    process.stdout.write(`${JSON.stringify({ scenario: 'post-fault-reopen', campaignId, result: 'passed' })}\n`)
     return
   }
   throw new Error('M3_HARNESS_SCENARIO_INVALID')
