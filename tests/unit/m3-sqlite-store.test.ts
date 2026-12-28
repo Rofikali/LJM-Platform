@@ -1,7 +1,7 @@
 import { fork } from 'node:child_process'
 import type { ForkOptions } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import process from 'node:process'
@@ -904,6 +904,63 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
         }
       } finally {
         if (child.exitCode === null && child.signalCode === null) child.kill('SIGKILL')
+      }
+    })
+  }, 20_000)
+
+  it.skipIf(process.platform === 'win32')('recovers a committed WAL transaction after the owning OS process is killed before graceful close', async () => {
+    await withTemporaryStore(async (seedStore, path) => {
+      await seedStore.runInTransaction(repositories => seedBase(repositories))
+      seedStore.close()
+
+      const child = fork(
+        fileURLToPath(new URL('../fixtures/m3-sqlite-process-committed.ts', import.meta.url)),
+        [path],
+        { execArgv: ['--import', 'tsx'], stdio: ['ignore', 'ignore', 'ignore', 'ipc'] }
+      )
+      const childExit = waitForChildExit(child)
+
+      try {
+        await waitForChildMessage(child, 'ready')
+        await waitForChildMessage(child, 'committed')
+
+        const walPath = `${path}-wal`
+        expect(existsSync(walPath)).toBe(true)
+        expect(statSync(walPath).size).toBeGreaterThan(0)
+        expect(child.kill('SIGKILL')).toBe(true)
+        expect(await childExit).toEqual({ code: null, signal: 'SIGKILL' })
+
+        const recovered = new SqliteTransactionalStore(path, 1_000)
+        try {
+          expect(recovered.countsForTests()).toMatchObject({
+            families: 1,
+            policies: 1,
+            obligations: 1,
+            payments: 1,
+            receipts: 0,
+            auditEvents: 0
+          })
+          const payment = await recovered.runInTransaction(repositories =>
+            repositories.payments.getById('PAYMENT_SYNTH_001', 'org:ljm')
+          )
+          expect(payment).toMatchObject({ id: 'PAYMENT_SYNTH_001', amountPaise: 10_000 })
+
+          const verification = new DatabaseSync(path, {
+            enableForeignKeyConstraints: true,
+            defensive: true
+          })
+          try {
+            expect(verification.prepare('PRAGMA integrity_check').get()).toMatchObject({ integrity_check: 'ok' })
+            expect(verification.prepare('PRAGMA foreign_key_check').all()).toHaveLength(0)
+          } finally {
+            verification.close()
+          }
+        } finally {
+          recovered.close()
+        }
+      } finally {
+        if (child.exitCode === null && child.signalCode === null) child.kill('SIGKILL')
+        await childExit
       }
     })
   }, 20_000)
