@@ -72,7 +72,7 @@ The public repository contains redacted owner-reported statuses only. Signed opi
 
 ## Next steps
 
-1. Complete and record the post-merge main CI result for PR #34; investigate and repair any regression before further milestone work.
+1. Continue test-only persistence qualification: committed-WAL recovery after abrupt OS-process termination, reconciliation control totals, and a target-filesystem/host-recovery evidence plan. Do not enable production storage.
 2. Continue M3 design-only qualification for production migration/reconciliation, host/power-loss recovery, target-filesystem durability, and backup/restore requirements; do not connect production storage.
 3. Obtain independent application-security review of the M1/M2/M3 boundaries and remediate findings.
 4. Obtain owner/Committee approval before provider selection, production identity, durable persistence or live financial operations.
