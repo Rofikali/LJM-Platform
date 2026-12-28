@@ -1175,6 +1175,65 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
     }
   }, 20_000)
 
+  it('rolls back all synthetic writes when SQLite reaches a configured page quota', async () => {
+    const store = new SqliteTransactionalStore(':memory:')
+    try {
+      await store.runInTransaction(repositories => seedBase(repositories))
+      const currentPageCount = store.pageCountForTests()
+      expect(currentPageCount).toBeGreaterThan(0)
+      expect(store.setMaxPageCountForTests(currentPageCount)).toBe(currentPageCount)
+
+      await expect(store.runInTransaction(async (repositories) => {
+        for (let index = 0; index < 2_000; index += 1) {
+          await repositories.families.create({
+            ...syntheticFamily,
+            hof: {
+              ...syntheticFamily.hof,
+              family_id: `FAM_QUOTA_${String(index).padStart(4, '0')}`,
+              hof_full_name: `Synthetic quota family ${index}`,
+              primary_phone: `SYNTHETIC-DO-NOT-CALL-${index}`
+            },
+            verificationEvidenceRef: `SYNTH-QUOTA-EVIDENCE-${index}`
+          })
+        }
+      })).rejects.toThrow(/database or disk is full/i)
+
+      expect(store.countsForTests()).toMatchObject({
+        families: 1,
+        policies: 1,
+        obligations: 1,
+        payments: 0,
+        receipts: 0,
+        auditEvents: 0
+      })
+    } finally {
+      store.close()
+    }
+  }, 20_000)
+
+  it('rejects writes in SQLite query-only mode without persisting a partial payment', async () => {
+    const store = new SqliteTransactionalStore(':memory:')
+    try {
+      await store.runInTransaction(repositories => seedBase(repositories))
+      store.setQueryOnlyForTests(true)
+      await expect(store.runInTransaction(repositories =>
+        repositories.payments.createOrReplay(syntheticPayment)
+      )).rejects.toThrow(/readonly database/i)
+      store.setQueryOnlyForTests(false)
+
+      expect(store.countsForTests()).toMatchObject({
+        families: 1,
+        policies: 1,
+        obligations: 1,
+        payments: 0,
+        receipts: 0,
+        auditEvents: 0
+      })
+    } finally {
+      store.close()
+    }
+  })
+
   it('invalidates repository handles after the SQLite transaction closes', async () => {
     await withTemporaryStore(async (store) => {
       const captured: { repositories?: TransactionRepositories } = {}
