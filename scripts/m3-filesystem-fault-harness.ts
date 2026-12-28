@@ -31,8 +31,13 @@ const scenario = process.argv[2]
 if (!campaignId || !/^[a-z0-9-]{1,64}$/i.test(campaignId)) {
   throw new Error('M3_CAMPAIGN_ID_INVALID')
 }
-if (!configuredRoot || !resolve(configuredRoot).startsWith('/tmp/ljm-m3-fs.')) {
-  throw new Error('M3_CAMPAIGN_ROOT_MUST_BE_A_DISPOSABLE_TMP_CAMPAIGN')
+if (!configuredRoot) throw new Error('M3_CAMPAIGN_ROOT_REQUIRED')
+const resolvedRoot = resolve(configuredRoot)
+const campaignDirectory = resolve(resolvedRoot, '..')
+if (resolvedRoot !== join(campaignDirectory, 'mount')
+  || resolve(campaignDirectory, '..') !== '/tmp'
+  || !/^ljm-m3-fs\\.[a-z0-9]+$/i.test(campaignDirectory.split('/').at(-1) ?? '')) {
+  throw new Error('M3_CAMPAIGN_ROOT_MUST_BE_THE_EXACT_DISPOSABLE_TMP_MOUNT')
 }
 if (process.getuid?.() === 0) throw new Error('M3_HARNESS_MUST_RUN_AS_NON_ROOT')
 
@@ -95,7 +100,14 @@ function captureBaseline(store: SqliteTransactionalStore) {
   }
 }
 
+function assertRegularCampaignFile(path: string, errorCode: string): void {
+  const metadata = lstatSync(path)
+  if (metadata.isSymbolicLink() || !metadata.isFile()) throw new Error(errorCode)
+}
+
 function loadBaseline(): ReturnType<typeof captureBaseline> {
+  assertRegularCampaignFile(baselinePath, 'M3_BASELINE_MUST_BE_A_REGULAR_CAMPAIGN_FILE')
+  assertRegularCampaignFile(databasePath, 'M3_DATABASE_MUST_BE_A_REGULAR_CAMPAIGN_FILE')
   const parsed = JSON.parse(readFileSync(baselinePath, 'utf8')) as {
     campaignId?: string
     counts?: ReturnType<SqliteTransactionalStore['countsForTests']>
