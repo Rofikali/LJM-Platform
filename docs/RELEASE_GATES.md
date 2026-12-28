@@ -5,7 +5,7 @@
 - M0 formal closure: COMPLETE by owner-reported E01–E08 offline evidence and Committee decision LJM-RES-2026-12-26, effective 2026-12-27.
 - M1: COMPLETE — PR #17 merged; exact-head CI and documentation validation passed.
 - M2: BASELINE MERGED — PR #18; identity design and pure-policy scaffold only.
-- M3: test-only runtime contracts and SQLite harnesses are merged through PR #34. PR #29 cross-process contention exact-head CI #152/docs #196 and post-merge main CI #154/docs #198 passed. PR #30 schema v1-to-v2 migration exact-head CI #146/docs #190 and post-merge main CI #148/docs #192 passed. PR #34 concurrent fresh-schema bootstrap and v1-to-v2 migration tests passed exact-head CI #158 and docs #202; post-merge docs #203 passed, while post-merge main CI #159 was still running at this checkpoint. No production database is connected.
+- M3: test-only runtime contracts and SQLite harnesses are merged through PR #34. PR #29 cross-process contention exact-head CI #152/docs #196 and post-merge main CI #154/docs #198 passed. PR #30 schema v1-to-v2 migration exact-head CI #146/docs #190 and post-merge main CI #148/docs #192 passed. PR #34 concurrent fresh-schema bootstrap and v1-to-v2 migration tests passed exact-head CI #158 and docs #202; post-merge docs #203 passed, post-merge main CI #159 passed. No production database is connected.
 - Production release: NOT AUTHORIZED.
 - No real family/HOF data, staff accounts, authentication provider, live payment execution, production deployment, deletion, contact masking or backup expiry.
 
