@@ -1142,6 +1142,39 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
     })
   })
 
+  it('fails closed when an independent writer holds the SQLite lock beyond the configured busy timeout', async () => {
+    const directory = mkdtempSync(join(tmpdir(), 'ljm-sqlite-lock-timeout-'))
+    const path = join(directory, 'ljm-test.sqlite')
+    const store = new SqliteTransactionalStore(path, 25)
+    const blocker = new DatabaseSync(path, { enableForeignKeyConstraints: true, defensive: true })
+    let callbackInvoked = false
+    try {
+      await store.runInTransaction(repositories => seedBase(repositories))
+      blocker.exec('BEGIN IMMEDIATE')
+
+      await expect(store.runInTransaction(async (repositories) => {
+        callbackInvoked = true
+        await repositories.payments.createOrReplay(syntheticPayment)
+      })).rejects.toThrow(/database is locked/i)
+
+      expect(callbackInvoked).toBe(false)
+      blocker.exec('ROLLBACK')
+      expect(store.countsForTests()).toMatchObject({
+        families: 1,
+        policies: 1,
+        obligations: 1,
+        payments: 0,
+        receipts: 0,
+        auditEvents: 0
+      })
+    } finally {
+      if (blocker.isTransaction) blocker.exec('ROLLBACK')
+      blocker.close()
+      store.close()
+      rmSync(directory, { recursive: true, force: true })
+    }
+  }, 20_000)
+
   it('invalidates repository handles after the SQLite transaction closes', async () => {
     await withTemporaryStore(async (store) => {
       const captured: { repositories?: TransactionRepositories } = {}
