@@ -267,7 +267,7 @@ async function deniedWriteAttempt(mode: 'readonly' | 'permission'): Promise<void
     result: 'write-rejected',
     callbackEntered,
     failureClass: mode
-  }) + '\n')
+  })}\n`)
 }
 
 async function main(): Promise<void> {
