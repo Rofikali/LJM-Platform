@@ -1,13 +1,13 @@
 # LJM Platform — execution checkpoint
 
-Updated: 2026-12-27
+Updated: 2026-12-28
 
 ## Governance and release status
 
 - **M0 formal closure:** COMPLETE — owner-reported E01–E08 accepted offline; Committee decision LJM-RES-2026-12-26, effective 2026-12-27.
 - **M1:** COMPLETE — PR #17 merged; exact-head CI and documentation validation passed.
 - **M2 identity architecture:** BASELINE MERGED — PR #18, merge commit 82f35b19a3ec1a74e0b6abb4db0a763f168a1978. Exact-head CI Run #101 and documentation validation Run #145 passed; post-merge main CI Run #102 and docs validation Run #146 passed.
-- **M3:** runtime contracts and test-only SQLite adapters are merged through PR #30. PR #23 worker-thread contention/scope/append-only/schema tests, PR #24 snapshot/restore rehearsal, and PR #25 abrupt worker-thread termination recovery all passed exact-head and post-merge CI/docs validation. PR #25 merge: `80931b75b452ab5d8d9c3ed751adacfc466b8267`; exact-head CI #136/docs #180 and post-merge main CI #137/docs #181 passed. PR #26 merged the separate OS-process SIGKILL recovery test. Exact-head CI #138/docs #182 and post-merge main CI #140/docs #184 passed. PR #30 merged the test-only v1-to-v2 SQLite schema migration with database-level resource-scope guards and rollback on invalid legacy data. Exact-head CI #146/docs #190 and post-merge main CI #148/docs #192 passed. PR #29 merged separate-process write contention/allocation serialization. Exact-head CI #152/docs #196 and post-merge main CI #154/docs #198 passed (89 tests across 12 files and 8 Playwright smoke tests). PR #32 was closed without merge as a duplicate of PR #29; its branch is retained for traceability. Production migration, host/power-loss recovery, production backup/restore, target-filesystem durability and independent review remain outstanding.
+- **M3:** domain/runtime contracts and test-only SQLite qualification are merged through PR #34. PR #29 added separate-process write contention/allocation serialization; exact-head CI #152/docs #196 and post-merge main CI #154/docs #198 passed (89 tests across 12 files and 8 Playwright smoke tests). PR #30 added test-only v1-to-v2 migration, append-only migration history, resource-scope preflight and SQL guards; exact-head CI #146/docs #190 and post-merge main CI #148/docs #192 passed. PR #33 synchronized the cross-process contention evidence. PR #34 added two-process fresh-schema bootstrap and v1-to-v2 migration race tests; exact-head CI #158 and docs #202 passed, post-merge docs #203 passed, and post-merge main CI #159 was still running at this checkpoint. The tests establish only pinned Node/CI-filesystem behavior, not production or multi-host durability. Production migration, host/power-loss recovery, production backup/restore, target-filesystem durability and independent review remain outstanding.
 - **Production:** NOT AUTHORIZED. No real HOF/family data, staff login, live payments, production deployment, deletion, contact masking or backup expiry.
 
 ## M0 evidence — redacted owner-reported status
@@ -54,6 +54,8 @@ The public repository contains redacted owner-reported statuses only. Signed opi
 - PR #26: https://github.com/Rofikali/LJM-Platform/pull/26 — merged as `5b993d9ef654eef9c04cde0fcea71b56f2224977`; a separate Node child process is SIGKILLed during an uncommitted write, then the SQLite file is reopened and rollback/integrity/foreign-key checks pass. Exact-head CI #138/docs #182 and post-merge main CI #140/docs #184 passed.
 - PR #30: https://github.com/Rofikali/LJM-Platform/pull/30 — merged as `30105b9182814144179591275b7104fab493bece`; test-only schema v1-to-v2 migration, append-only migration history, resource-scope preflight, SQL-level family/payment/allocation/receipt guards, and rollback on invalid legacy data. Exact-head CI #146/docs #190 and post-merge main CI #148/docs #192 passed.
 - PR #29: https://github.com/Rofikali/LJM-Platform/pull/29 — merged as `fb3d90edbb032e14339b98fa7c44ccbd9d134511`; two independent Node processes contend for the same SQLite obligation allocation; exactly one payment commits and the competing process rejects the over-allocation. Exact-head CI #152/docs #196 and post-merge main CI #154/docs #198 passed.
+- PR #33: https://github.com/Rofikali/LJM-Platform/pull/33 — merged; documentation records PR #29 cross-process contention evidence and preserves production limitations.
+- PR #34: https://github.com/Rofikali/LJM-Platform/pull/34 — merged as `e7672cc86e7b26d1cb8aa22e82bd5fab55767f67`; two independent OS processes concurrently open a fresh database and a schema-v1 database. The implementation re-reads `PRAGMA user_version` after acquiring `BEGIN IMMEDIATE`, preventing duplicate bootstrap DDL or duplicate v1-to-v2 migration. Tests verify schema v2, one migration-history row, retained synthetic data, SQLite integrity and foreign-key integrity. Exact-head CI #158 and docs #202 passed; post-merge docs #203 passed; post-merge main CI #159 was in progress at checkpoint.
 - PR #22 merge commit: `a29b02f6d17bca3cddc880f0edb36ae10aeaf72e`.
 - Exact-head CI #121: https://github.com/Rofikali/LJM-Platform/actions/runs/52120603682
 - Exact-head docs validation #165: https://github.com/Rofikali/LJM-Platform/actions/runs/52120603831
@@ -70,9 +72,10 @@ The public repository contains redacted owner-reported statuses only. Signed opi
 
 ## Next steps
 
-1. Design production schema migration, reconciliation, host/power-loss recovery and target-filesystem durability evidence without enabling production storage.
-2. Obtain independent application-security review of the M1/M2/M3 boundaries and remediate findings.
-3. Obtain owner/Committee approval before provider selection, production identity, durable persistence or live financial operations.
-4. Keep every production/payment/deletion/masking/backup-expiry flag false.
+1. Complete and record the post-merge main CI result for PR #34; investigate and repair any regression before further milestone work.
+2. Continue M3 design-only qualification for production migration/reconciliation, host/power-loss recovery, target-filesystem durability, and backup/restore requirements; do not connect production storage.
+3. Obtain independent application-security review of the M1/M2/M3 boundaries and remediate findings.
+4. Obtain owner/Committee approval before provider selection, production identity, durable persistence or live financial operations.
+5. Keep every production/payment/deletion/masking/backup-expiry flag false.
 
 PR #16 remains closed without merge; its source branch is retained for traceability. No production deployment is authorized.
