@@ -129,3 +129,11 @@ A separate campaign is specified in `docs/M3_FILESYSTEM_FAULT_QUALIFICATION_RUNB
 ### OS directory-permission denial (automated CI test)
 
 A Linux-only, non-root test denies write access to the disposable SQLite test directory after seeding synthetic baseline records. It attempts the normal adapter write, requires an observable OS/SQLite read-only or permission failure, restores test-directory permissions, reopens the database and verifies unchanged row counts, integer-paise financial control totals, SQLite integrity and foreign keys. This is an OS filesystem permission test, not a read-only mount test. It is skipped on Windows and when the test process is root because root can bypass ordinary mode-bit denial. Passing CI does not qualify physical ENOSPC, mount semantics, target-host storage or production durability.
+
+
+## OS directory-permission denial qualification in PR #49
+
+- PR #49 merged as `fc670b2e87d45c30f1f98ccbad14fbf5f1203e6c`.
+- Exact-head engineering CI #193 and documentation validation #230 passed. Post-merge documentation validation #231 passed; post-merge engineering CI #194 was still running at this checkpoint.
+- The Linux/non-root integration test removes write permission from its disposable SQLite test directory, requires an observable adapter write failure, restores permissions, reopens the database, and verifies unchanged synthetic row counts, integer-paise financial control totals, `integrity_check = ok` and no foreign-key violations.
+- The test is skipped on Windows and root execution. It demonstrates directory permission denial on the CI runner only; it does not qualify read-only mounts, physical ENOSPC, production filesystems or target-host durability. The disposable loopback campaign remains NOT RUN.
