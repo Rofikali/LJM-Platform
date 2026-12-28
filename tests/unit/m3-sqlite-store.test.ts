@@ -181,6 +181,33 @@ function waitForChildExit(child: ReturnType<typeof fork>): Promise<{
   })
 }
 
+
+async function openWithConcurrentProcesses(path: string): Promise<void> {
+  const fixturePath = fileURLToPath(new URL('../fixtures/m3-sqlite-startup-race.ts', import.meta.url))
+  const options: ForkOptions = { execArgv: ['--import', 'tsx'], stdio: ['ignore', 'ignore', 'ignore', 'ipc'] }
+  const children = [
+    fork(fixturePath, [path], options),
+    fork(fixturePath, [path], options)
+  ]
+  const exits = children.map(waitForChildExit)
+
+  try {
+    await Promise.all(children.map(child => waitForChildMessage(child, 'ready')))
+    const opened = children.map(child => waitForChildMessage(child, 'opened'))
+    for (const child of children) child.send({ type: 'open' })
+    await Promise.all(opened)
+    expect(await Promise.all(exits)).toEqual([
+      { code: 0, signal: null },
+      { code: 0, signal: null }
+    ])
+  } finally {
+    for (const child of children) {
+      if (child.exitCode === null && child.signalCode === null) child.kill('SIGKILL')
+    }
+    await Promise.all(exits)
+  }
+}
+
 describe('M3 Node SQLite non-production adapter contracts', () => {
   it('persists validated family, policy, obligation, payment, receipt and audit records after reopen', async () => {
     await withTemporaryStore(async (store, path) => {
@@ -361,6 +388,50 @@ describe('M3 Node SQLite non-production adapter contracts', () => {
       rmSync(directory, { recursive: true, force: true })
     }
   })
+
+  it('serializes concurrent first-open schema initialization across OS processes', async () => {
+    const directory = mkdtempSync(join(tmpdir(), 'ljm-sqlite-startup-'))
+    const path = join(directory, 'fresh.sqlite')
+    try {
+      await openWithConcurrentProcesses(path)
+      const verification = new DatabaseSync(path, { enableForeignKeyConstraints: true, defensive: true })
+      try {
+        const version = verification.prepare('PRAGMA user_version').get() as { user_version: number }
+        const migrations = verification.prepare('SELECT COUNT(*) AS total FROM schema_migrations').get() as { total: number }
+        expect(version.user_version).toBe(2)
+        expect(migrations.total).toBe(1)
+        expect(verification.prepare('PRAGMA integrity_check').get()).toMatchObject({ integrity_check: 'ok' })
+        expect(verification.prepare('PRAGMA foreign_key_check').all()).toHaveLength(0)
+      } finally {
+        verification.close()
+      }
+    } finally {
+      rmSync(directory, { recursive: true, force: true })
+    }
+  }, 20_000)
+
+  it('serializes concurrent v1-to-v2 migrations across OS processes', async () => {
+    await withTemporaryStore(async (store, path) => {
+      await store.runInTransaction(repositories => seedBase(repositories))
+      store.close()
+      resetDatabaseToSchemaV1(path)
+
+      await openWithConcurrentProcesses(path)
+      const verification = new DatabaseSync(path, { enableForeignKeyConstraints: true, defensive: true })
+      try {
+        const version = verification.prepare('PRAGMA user_version').get() as { user_version: number }
+        const migrations = verification.prepare('SELECT COUNT(*) AS total FROM schema_migrations').get() as { total: number }
+        const families = verification.prepare('SELECT COUNT(*) AS total FROM families').get() as { total: number }
+        expect(version.user_version).toBe(2)
+        expect(migrations.total).toBe(1)
+        expect(families.total).toBe(1)
+        expect(verification.prepare('PRAGMA integrity_check').get()).toMatchObject({ integrity_check: 'ok' })
+        expect(verification.prepare('PRAGMA foreign_key_check').all()).toHaveLength(0)
+      } finally {
+        verification.close()
+      }
+    })
+  }, 20_000)
 
   it('migrates schema v1 atomically and enforces database-level resource-scope guards', async () => {
     await withTemporaryStore(async (store, path) => {

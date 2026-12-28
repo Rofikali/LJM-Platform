@@ -210,7 +210,13 @@ function execute(database: DatabaseSyncInstance, sql: string, params: SqlParamet
 function initializeSchemaV1(database: DatabaseSyncInstance): void {
   database.exec('BEGIN IMMEDIATE')
   try {
-    database.exec(SCHEMA_V1)
+    // Another process may have initialized or even migrated the file while
+    // this connection waited for the write lock. Never replay v1 DDL over v2.
+    const currentVersion = queryOne<{ user_version: number }>(database, 'PRAGMA user_version')?.user_version ?? 0
+    if (currentVersion === 0) database.exec(SCHEMA_V1)
+    else if (currentVersion !== 1 && currentVersion !== SCHEMA_VERSION) {
+      throw new Error('DATABASE_SCHEMA_VERSION_CHANGED_DURING_INITIALIZATION')
+    }
     database.exec('COMMIT')
   } catch (error) {
     if (database.isTransaction) database.exec('ROLLBACK')
@@ -250,6 +256,16 @@ function countScopeViolations(database: DatabaseSyncInstance): number {
 function migrateV1ToV2(database: DatabaseSyncInstance): void {
   database.exec('BEGIN IMMEDIATE')
   try {
+    // Re-read after acquiring the write lock: another process may have
+    // completed this migration while this connection was waiting.
+    const currentVersion = queryOne<{ user_version: number }>(database, 'PRAGMA user_version')?.user_version ?? 0
+    if (currentVersion === SCHEMA_VERSION) {
+      database.exec('COMMIT')
+      return
+    }
+    if (currentVersion !== 1) {
+      throw new Error('DATABASE_SCHEMA_VERSION_CHANGED_DURING_MIGRATION')
+    }
     if (countScopeViolations(database) > 0) {
       throw new Error('DATABASE_SCOPE_INTEGRITY_MIGRATION_FAILED')
     }

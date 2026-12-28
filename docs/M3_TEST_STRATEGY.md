@@ -1,6 +1,6 @@
 # M3 — Domain and persistence test strategy
 
-**Status:** Runtime schema and in-memory repository contracts are merged through PR #21; the test-only file-backed Node SQLite adapter is merged through PR #22. Exact-head CI #121 and post-merge main CI #122 passed. PR #23 worker-thread contention, scope, append-only and future-schema tests passed exact-head CI #130/docs #174 and post-merge main CI #131/docs #175. PR #24 snapshot/restore tests passed exact-head CI #133/docs #177 and post-merge main CI #134/docs #178. PR #25 worker-thread termination rollback/reopen passed exact-head CI #136/docs #180 and post-merge main CI #137/docs #181. PR #26 OS-process SIGKILL rollback/reopen tests passed exact-head CI #138/docs #182 and post-merge main CI #140/docs #184. PR #30 test-only schema v1-to-v2 migration, migration-history immutability, preflight rejection of invalid legacy scope relationships, and SQL-level insert guards passed exact-head CI #146/docs #190 and post-merge main CI #148/docs #192. PR #29 separate-process write contention/allocation serialization passed exact-head CI #152/docs #196 and post-merge main CI #154/docs #198 (89 tests across 12 files; 8 Playwright smoke tests). Production worker isolation, host/power-loss recovery, scheduled/encrypted backup, production migration and independent review remain outstanding.
+**Status:** Runtime schema and in-memory repository contracts are merged through PR #21; the test-only file-backed Node SQLite adapter is merged through PR #22. Exact-head CI #121 and post-merge main CI #122 passed. PR #23 worker-thread contention, scope, append-only and future-schema tests passed exact-head CI #130/docs #174 and post-merge main CI #131/docs #175. PR #24 snapshot/restore tests passed exact-head CI #133/docs #177 and post-merge main CI #134/docs #178. PR #25 worker-thread termination rollback/reopen passed exact-head CI #136/docs #180 and post-merge main CI #137/docs #181. PR #26 OS-process SIGKILL rollback/reopen tests passed exact-head CI #138/docs #182 and post-merge main CI #140/docs #184. PR #30 test-only schema v1-to-v2 migration, migration-history immutability, preflight rejection of invalid legacy scope relationships, and SQL-level insert guards passed exact-head CI #146/docs #190 and post-merge main CI #148/docs #192. PR #29 separate-process write contention/allocation serialization passed exact-head CI #152/docs #196 and post-merge main CI #154/docs #198 (89 tests across 12 files; 8 Playwright smoke tests). PR #34 adds simultaneous fresh-database bootstrap and schema-v1 migration tests across two independent OS processes. Production worker isolation, host/power-loss recovery, scheduled/encrypted backup, production migration and independent review remain outstanding.
 
 ## Domain invariant tests
 
@@ -68,6 +68,14 @@ The initial suite validates strict family/HOF, contribution policy, monthly obli
 - The test sends SIGKILL to the child process, waits for the OS process exit, reopens the SQLite file and verifies that the uncommitted payment and dependent rows were not committed.
 - SQLite integrity_check and foreign_key_check must pass after reopen.
 - The SIGKILL test is skipped on Windows runners; CI validation uses the supported Linux runner. It does not simulate host restart, power loss, filesystem corruption, kernel failure, multi-host storage or a production disaster-recovery event.
+
+## Concurrent startup and migration qualification in PR #34
+
+- Two independent Node OS processes are released together to open the same new SQLite file; both must complete without duplicate or partial schema creation.
+- Two independent Node OS processes are released together to open the same schema-v1 file; both must complete without replaying the migration.
+- The final database must report schema version 2, exactly one migration-history row, preserved synthetic legacy rows, `integrity_check = ok` and no foreign-key violations.
+- The adapter re-reads `PRAGMA user_version` after acquiring `BEGIN IMMEDIATE`; it only initializes a version-0 database and only applies the v1-to-v2 migration when the locked version is still 1.
+- This is test-adapter concurrency evidence on the CI filesystem, not production multi-host or network-filesystem qualification.
 
 ## Cross-process contention qualification in PR #29
 
