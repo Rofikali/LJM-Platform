@@ -196,7 +196,6 @@ async function openWithConcurrentProcesses(path: string): Promise<void> {
     const opened = children.map(child => waitForChildMessage(child, 'opened'))
     for (const child of children) child.send({ type: 'open' })
     await Promise.all(opened)
-    for (const child of children) child.disconnect()
     expect(await Promise.all(exits)).toEqual([
       { code: 0, signal: null },
       { code: 0, signal: null }
