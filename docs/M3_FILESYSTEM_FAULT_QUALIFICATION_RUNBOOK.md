@@ -63,6 +63,10 @@ If the filesystem failure makes the database unreadable, record that outcome hon
 
 Publish only a redacted summary: scenario ID, environment fingerprint, exact commit, harness version, pass/fail, exit status, integrity result, control-total result, known limitations and reviewer status. Keep full machine paths and operational logs in restricted test custody if they reveal host details.
 
-## 8. Current status and blockers
+## 8. Automated permission-denial coverage
+
+The repository's Linux CI suite includes a non-root directory-mode denial test. It seeds synthetic state, removes write permission from its disposable test directory, requires the adapter write to fail, restores permissions, reopens the database and checks unchanged counts, integer-paise control totals, integrity and foreign keys. It is skipped on Windows and when CI runs as root. This covers an OS-level directory permission failure in that CI environment only; it does not simulate a read-only mount or physical ENOSPC. Record the exact CI run and process identity when reporting this slice.
+
+## 9. Current status and blockers
 
 **NOT RUN.** The repository currently has SQLite-level page-quota and query-only simulations only. A path-confined synthetic integration harness, disposable Linux loopback environment, execution evidence and independent review remain outstanding. No production filesystem, database or storage topology has been qualified.
