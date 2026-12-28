@@ -49,21 +49,22 @@ Read in order:
 46. M3_TEST_STRATEGY.md
 47. M3_RUNTIME_CONTRACTS.md
 48. M3_SQLITE_CANDIDATE_EVALUATION.md
-49. ROADMAP.md
-50. RELEASE_GATES.md
-51. adr/
-52. adr/0012-in-memory-transaction-contract-test-adapter.md
-53. adr/0013-node-sqlite-test-adapter.md
-54. adr/0014-node-sqlite-test-backup.md
-55. adr/0015-sqlite-worker-termination-recovery-test.md
-56. adr/0016-sqlite-process-termination-recovery-test.md
-57. adr/0017-sqlite-schema-v2-scope-guards.md
-58. adr/0018-sqlite-cross-process-contention-test.md
-59. adr/0019-sqlite-concurrent-startup-migration.md
+49. M3_PRODUCTION_QUALIFICATION_PLAN.md
+50. ROADMAP.md
+51. RELEASE_GATES.md
+52. adr/
+53. adr/0012-in-memory-transaction-contract-test-adapter.md
+54. adr/0013-node-sqlite-test-adapter.md
+55. adr/0014-node-sqlite-test-backup.md
+56. adr/0015-sqlite-worker-termination-recovery-test.md
+57. adr/0016-sqlite-process-termination-recovery-test.md
+58. adr/0017-sqlite-schema-v2-scope-guards.md
+59. adr/0018-sqlite-cross-process-contention-test.md
+60. adr/0019-sqlite-concurrent-startup-migration.md
 
 Status terms: Proposed, Accepted, Implemented, Blocked, Not started. Documentation never implies implementation; implemented claims require code, tests, CI or operational evidence.
 
-The Committee ratification record and decision register document GOV-01–GOV-09 adopted under LJM-RES-2026-12-26. The owner reports M0-E01–E08 complete offline and M0 formal closure effective 2026-12-27. The public repository contains redacted status only; source evidence remains offline. M1 is a non-production engineering foundation. M2 is identity architecture and pure policy evaluation; it does not activate staff accounts or authentication. M3 design/runtime contracts and test-only Node SQLite adapters are merged through PR #34. PR #29 added separate-process allocation contention tests (exact-head CI #152/docs #196; post-merge main CI #154/docs #198). PR #30 added test-only schema v1-to-v2 migration and database-level scope guards (exact-head CI #146/docs #190; post-merge main CI #148/docs #192). PR #34 added concurrent fresh-schema bootstrap and migration re-check tests across two OS processes (exact-head CI #158/docs #202; post-merge docs #203; post-merge main CI #159 passed). These are test-only results on the pinned Node runtime and GitHub CI filesystem. No production database, server write API or live financial operation is implemented.
+The Committee ratification record and decision register document GOV-01–GOV-09 adopted under LJM-RES-2026-12-26. The owner reports M0-E01–E08 complete offline and M0 formal closure effective 2026-12-27. The public repository contains redacted status only; source evidence remains offline. M1 is a non-production engineering foundation. M2 is identity architecture and pure policy evaluation; it does not activate staff accounts or authentication. M3 design/runtime contracts and test-only Node SQLite adapters are merged through PR #34. PR #29 added separate-process allocation contention tests (exact-head CI #152/docs #196; post-merge main CI #154/docs #198). PR #30 added test-only schema v1-to-v2 migration and database-level scope guards (exact-head CI #146/docs #190; post-merge main CI #148/docs #192). PR #34 added concurrent fresh-schema bootstrap and migration re-check tests across two OS processes (exact-head CI #158/docs #202; post-merge docs #203; post-merge main CI #159 passed). These are test-only results on the pinned Node runtime and GitHub CI filesystem. The production persistence qualification plan is design-only; it does not select a database or authorize production data. No production database, server write API or live financial operation is implemented.
 
 ## Documentation validation
 

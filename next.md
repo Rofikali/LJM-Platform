@@ -72,10 +72,11 @@ The public repository contains redacted owner-reported statuses only. Signed opi
 
 ## Next steps
 
-1. Continue test-only persistence qualification: committed-WAL recovery after abrupt OS-process termination, reconciliation control totals, and a target-filesystem/host-recovery evidence plan. Do not enable production storage.
-2. Continue M3 design-only qualification for production migration/reconciliation, host/power-loss recovery, target-filesystem durability, and backup/restore requirements; do not connect production storage.
-3. Obtain independent application-security review of the M1/M2/M3 boundaries and remediate findings.
-4. Obtain owner/Committee approval before provider selection, production identity, durable persistence or live financial operations.
-5. Keep every production/payment/deletion/masking/backup-expiry flag false.
+1. Use `docs/M3_PRODUCTION_QUALIFICATION_PLAN.md` as the design-only evidence matrix for production persistence qualification; do not connect production storage or import real data.
+2. Continue test-only persistence qualification: committed-WAL recovery after abrupt OS-process termination, reconciliation control totals, and target-filesystem/host-recovery evidence planning.
+3. Resolve deployment topology, target filesystem, database candidate criteria, RPO/RTO and backup/key-custody ownership through explicit decisions; do not invent operational targets.
+4. Obtain independent application-security review of the M1/M2/M3 boundaries and remediate findings.
+5. Obtain owner/Committee approval before provider selection, production identity, durable persistence or live financial operations.
+6. Keep every production/payment/deletion/masking/backup-expiry flag false.
 
 PR #16 remains closed without merge; its source branch is retained for traceability. No production deployment is authorized.
