@@ -1,6 +1,6 @@
 # M3 — Physical filesystem fault qualification runbook
 
-**Status: PREPARATORY ONLY — NOT EXECUTED.** This document defines a future controlled test. It is not evidence of physical ENOSPC, read-only-mount or permission-denial behavior. The existing SQLite `max_page_count` and `PRAGMA query_only` tests are separate database/connection-level simulations.
+**Status: HARNESS IMPLEMENTED; CAMPAIGN NOT RUN.** The repository now contains a path-confined synthetic harness at `scripts/m3-filesystem-fault-harness.ts` and a manual-only GitHub Actions workflow at `.github/workflows/m3-filesystem-fault-qualification.yml`. Neither implementation nor workflow dispatch is evidence that physical ENOSPC or read-only-mount qualification has run. The existing SQLite `max_page_count` and `PRAGMA query_only` tests remain separate database/connection-level simulations.
 
 ## 1. Objective and safety boundary
 
@@ -10,11 +10,11 @@ No production persistence, deployment, real identity, live payments, retention d
 
 ## 2. Prerequisites — do not execute until all are true
 
-1. A dedicated integration harness accepts an explicit database path and synthetic fixture seed; it has no default path and refuses paths outside the campaign mount.
-2. The harness can report whether the transaction callback was entered, whether payment/allocation/receipt/audit rows changed, and the before/after integer-paise control totals.
+1. Use only `scripts/m3-filesystem-fault-harness.ts`; it has no default database path and accepts only the exact ext4 mount identified by `LJM_M3_CAMPAIGN_ROOT`, a matching campaign marker and a validated campaign ID.
+2. The harness reports whether the transaction callback was entered, captures baseline row counts and integer-paise control totals, and checks them after the failed operation.
 3. The harness reopens the database after the injected failure and runs SQLite `integrity_check` and `foreign_key_check`.
-4. A disposable Linux VM/runner is available with root privileges, loopback filesystem support and no valuable data on the test image.
-5. A reviewer has checked the harness's path validation and cleanup behavior before destructive filesystem tests.
+4. Use the manual-only `.github/workflows/m3-filesystem-fault-qualification.yml` on its disposable Ubuntu runner. It creates a 128 MiB ext4 loopback image below a unique `/tmp/ljm-m3-fs.*` directory, verifies exact mount target/source/type, and runs as the unprivileged runner account.
+5. An independent reviewer must inspect the harness path guards, scenario semantics and workflow cleanup before dispatching the manual workflow.
 
 If the harness is absent, stop. Do not substitute a hand-written command that points the application at an arbitrary path.
 
@@ -24,7 +24,7 @@ Record the exact commit, Node version, SQLite engine version, kernel, distributi
 
 ## 4. Disposable loopback filesystem setup
 
-Use a disposable VM and create a uniquely named campaign directory under a known scratch location. Create a loopback image inside that directory, format it as ext4, and mount it at a dedicated mount point. The operator must verify the mount source and target with `findmnt` before any test. The campaign script must track the exact image, mount and directory it created.
+The manual workflow creates a unique `/tmp/ljm-m3-fs.*` directory, a 128 MiB image and a `mount` child directory. It formats only that image as ext4, mounts it through a loop device, and verifies that `findmnt` reports the exact mount target, a `/dev/loop*` source and ext4 before invoking the harness. The harness independently checks the mount target, filesystem type, campaign marker and unprivileged process identity. The workflow tracks the exact image, mount and directory it created.
 
 Do not copy/paste a generic cleanup command such as recursive deletion of a variable path. Cleanup must unmount only the mount created by this run, then remove only the exact image and directory recorded by the campaign. If mount identity cannot be verified, stop and leave cleanup for a human operator.
 
@@ -36,7 +36,7 @@ Initialize the synthetic database on the disposable mount, seed fixtures and run
 
 ### F2 — Physical ENOSPC
 
-On the disposable filesystem only, consume the remaining free space using a separately named filler file until the harness observes a controlled write failure. Do not use an unbounded fill loop; calculate a conservative bound from the image size and stop on the first expected failure. Run the synthetic transaction through the harness. Verify the callback/commit boundary, no partial dependent records, reopen behavior, integrity and unchanged financial totals. Distinguish filesystem ENOSPC from SQLite page-quota exhaustion.
+On the disposable filesystem only, the harness writes a separately named filler file in bounded 1 MiB chunks and stops on the first OS `ENOSPC` or at a 512 MiB hard cap. It then attempts a synthetic payment, allocation, receipt and audit transaction. The filler is removed before database close/reopen so recovery checks have free space. The harness requires a physical filesystem/SQLite full-disk error, unchanged counts and financial totals, and passing integrity/foreign-key checks. Distinguish this from SQLite page-quota exhaustion.
 
 ### F3 — Read-only mount
 
@@ -69,4 +69,4 @@ The repository's Linux CI suite includes a non-root directory-mode denial test. 
 
 ## 9. Current status and blockers
 
-**NOT RUN.** The repository currently has SQLite-level page-quota and query-only simulations only. A path-confined synthetic integration harness, disposable Linux loopback environment, execution evidence and independent review remain outstanding. No production filesystem, database or storage topology has been qualified.
+**PHYSICAL CAMPAIGN NOT RUN.** The path-confined harness and manual-only disposable ext4 workflow are implemented, but have not been dispatched. The workflow covers baseline, physical ENOSPC, read-only remount, directory permission denial and post-fault reopen checks. An independent reviewer must first inspect path confinement, error classification and cleanup. Until a reviewed workflow run produces evidence, physical ENOSPC/read-only-mount qualification remains outstanding. No production filesystem, database or storage topology has been qualified.
