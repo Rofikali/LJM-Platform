@@ -1,11 +1,11 @@
 # Release gates
 
-## Current status (2026-12-27)
+## Current status (2026-12-28)
 
 - M0 formal closure: COMPLETE by owner-reported E01–E08 offline evidence and Committee decision LJM-RES-2026-12-26, effective 2026-12-27.
 - M1: COMPLETE — PR #17 merged; exact-head CI and documentation validation passed.
 - M2: BASELINE MERGED — PR #18; identity design and pure-policy scaffold only.
-- M3: test-only runtime contracts and SQLite harnesses are merged through PRs #21–#30. PR #25 worker-thread termination exact-head CI #136/docs #180 and post-merge main CI #137/docs #181 passed. PR #26 OS-process termination exact-head CI #138/docs #182 and post-merge main CI #140/docs #184 passed. PR #30 schema v1-to-v2 migration exact-head CI #146/docs #190 and post-merge main CI #148/docs #192 passed. PR #29 cross-process contention exact-head CI #152/docs #196 and post-merge main CI #154/docs #198 passed. No production database is connected.
+- M3: test-only runtime contracts and SQLite harnesses are merged through PR #34. PR #29 cross-process contention exact-head CI #152/docs #196 and post-merge main CI #154/docs #198 passed. PR #30 schema v1-to-v2 migration exact-head CI #146/docs #190 and post-merge main CI #148/docs #192 passed. PR #34 concurrent fresh-schema bootstrap and v1-to-v2 migration tests passed exact-head CI #158 and docs #202; post-merge docs #203 passed, post-merge main CI #159 passed. No production database is connected.
 - Production release: NOT AUTHORIZED.
 - No real family/HOF data, staff accounts, authentication provider, live payment execution, production deployment, deletion, contact masking or backup expiry.
 
@@ -46,6 +46,7 @@
 - [x] PR #26 test-only OS-process SIGKILL during an uncommitted write, followed by database reopen and integrity/foreign-key checks. Exact-head CI #138/docs #182 and post-merge main CI #140/docs #184 passed.
 - [x] PR #30 test-only schema v1-to-v2 migration, migration-history append-only ledger, resource-scope preflight, SQL-level scope guards and atomic rollback on invalid legacy rows. Exact-head CI #146/docs #190 and post-merge main CI #148/docs #192 passed.
 - [x] PR #29 test-only separate-process write contention and allocation serialization. Exact-head CI #152/docs #196 and post-merge main CI #154/docs #198 passed.
+- [x] PR #34 test-only concurrent fresh-schema bootstrap and v1-to-v2 migration re-checks across two OS processes. Exact-head CI #158 and docs #202 passed; post-merge docs #203 passed. Post-merge main CI #159 passed.
 - [ ] Production persistence qualification: worker isolation, cross-process concurrency, backup/restore, crash recovery, migration and independent review.
 - [ ] Independent review of data model, authorization boundary and financial invariants.
 - [ ] Owner/Committee approval before any production data or financial write path.
